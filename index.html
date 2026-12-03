@@ -14,12 +14,12 @@
 </head>
 <body>
 
-  <!-- Thanh Taskbar đầu trang gọn gàng: Kỳ thi luyện tập & Phương pháp bấm máy Casio -->
+  <!-- Thanh Taskbar đầu trang: Kỳ thi luyện tập & Luyện lại câu/dạng còn yếu -->
   <header class="portal-topnav">
     <div class="portal-topnav-left">
       <button type="button" class="portal-nav-item" id="sidebar-toggle-btn" title="Ẩn/Hiện Bảng câu hỏi" style="display: none; font-size: 16px;">×</button>
       <button type="button" class="portal-nav-item active" id="nav-home-btn">Kỳ thi luyện tập</button>
-      <button type="button" class="portal-nav-item" id="nav-casio-btn">Phương pháp bấm máy Casio</button>
+      <button type="button" class="portal-nav-item" id="nav-retry-btn">Luyện lại</button>
       <span id="active-exam-header-label" style="display: inline-flex; align-items: center; padding: 0 14px; font-size: 13.5px; color: #dbeafe;"></span>
     </div>
 
@@ -33,7 +33,7 @@
     </div>
   </header>
 
-  <!-- MÀN HÌNH CHÍNH (SẢNH CHIA THEO TỪNG KHỐI & THỐNG KÊ / LỊCH HỌC) -->
+  <!-- MÀN HÌNH CHÍNH (SẢNH ĐỀ THI CHIA KHỐI HOẶC TRUNG TÂM LUYỆN LẠI) -->
   <div id="lobby-view" class="lobby-wrapper">
     <!-- Render tự động bởi app.js -->
   </div>
@@ -49,17 +49,6 @@
     </aside>
 
     <main class="moodle-main" id="moodle-main"></main>
-  </div>
-
-  <!-- Modal 6 Phương pháp bấm máy cố định (Mở sẵn toàn bộ) -->
-  <div class="modal-overlay" id="casio-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">6 Phương pháp bấm máy CASIO cố định (Áp dụng cho 4 chương)</div>
-        <button type="button" class="modal-close" id="close-casio-modal-btn">×</button>
-      </div>
-      <div id="modal-methods-body"></div>
-    </div>
   </div>
 
   <script src="questions_bank.js"></script>

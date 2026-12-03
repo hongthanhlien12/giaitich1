@@ -1,8 +1,13 @@
-// Hệ thống Luyện thi Giải tích 1 - Giao diện chia từng khối, Phương pháp Casio trên Taskbar, Thống kê & Lịch học
+// Hệ thống Luyện thi Giải tích 1 - Giao diện chia từng khối, Mục Luyện lại (1 PP đồng bộ), Biến thể Random, Thống kê & Lịch học
 (function () {
   const BANK_MAP = {};
   (window.QUESTION_BANK || []).forEach((q) => {
     BANK_MAP[q.id] = q;
+  });
+
+  const METHOD_MAP = {};
+  (window.METHOD_CATALOG || []).forEach((m) => {
+    METHOD_MAP[m.id] = m;
   });
 
   const CHAPTER_NAMES = {
@@ -14,93 +19,13 @@
 
   const LETTERS = ["a", "b", "c", "d"];
 
-  const CASIO_METHODS = [
-    {
-      id: "m1",
-      title: "1. Giới hạn hàm số & Tìm m để hàm liên tục (Ch.1 & Ch.2)",
-      content: `
-        <p><b>Phương pháp CALC cố định (Chế độ Radian <code>Rad</code>):</b></p>
-        <ul style="margin-left: 18px; margin-top: 6px;">
-          <li>Nhập biểu thức \\(f(X)\\) vào máy rồi bấm <code>CALC</code>:</li>
-          <li>Khi \\(x \\to x_0^+\\): nhập \\(X = x_0 + 10^{-5}\\) (nếu có mũ \\(e^{1/x}\\) hoặc căn bậc cao dễ tràn số thì nhập \\(X = x_0 + 0,01\\)).</li>
-          <li>Khi \\(x \\to x_0^-\\): nhập \\(X = x_0 - 10^{-5}\\) (hoặc \\(x_0 - 0,01\\)).</li>
-          <li>Khi \\(x \\to +\\infty\\): nhập \\(X = 10^5\\) (nếu có hàm mũ \\(e^x, 3^x, 7^x\\) thì nhập \\(X = 50\\)). Khi \\(x \\to -\\infty\\): nhập \\(X = -10^5\\) (hoặc \\(-50\\)).</li>
-          <li><b>Tìm \\(m\\) để hàm liên tục tại \\(x_0\\):</b> Bấm <code>CALC</code> giới hạn hai phía ra số \\(L\\), rồi giải phương trình \\(f(x_0) = L\\). Nếu 2 phía khác nhau hoặc ra \\(\\infty\\) \\(\\Rightarrow\\) chọn <i>Không tồn tại \\(m\\)</i>.</li>
-        </ul>
-      `
-    },
-    {
-      id: "m2",
-      title: "2. Vô cùng bé tương đương f(x) ~ g(x) khi x → 0 (Ch.1)",
-      content: `
-        <p><b>Phương pháp CALC tỉ số bằng 1:</b></p>
-        <ul style="margin-left: 18px; margin-top: 6px;">
-          <li>Hai VCB tương đương khi \\(\\lim_{x\\to 0}\\frac{f(x)}{g(x)} = 1\\).</li>
-          <li>Nhập phân thức \\(\\frac{f(X)}{\\text{Đáp án}}\\) vào máy (chế độ <code>Rad</code>), bấm <code>CALC</code> tại \\(X = 10^{-4}\\).</li>
-          <li>Đáp án nào cho kết quả xấp xỉ <b>\\(1\\)</b> (ví dụ \\(0,9999\\) hoặc \\(1,0001\\)) là đáp án đúng.</li>
-        </ul>
-      `
-    },
-    {
-      id: "m3",
-      title: "3. Đạo hàm, Vi phân & Hàm tham số x(t), y(t) (Ch.2)",
-      content: `
-        <p><b>Phương pháp phím \\(\\frac{d}{dx}\\) cố định:</b></p>
-        <ul style="margin-left: 18px; margin-top: 6px;">
-          <li><b>Đạo hàm & Vi phân cấp 1:</b> Chọn \\(X = 1,5\\). Bấm \\(\\left.\\frac{d}{dx}(f(X))\\right|_{X=1,5}\\) để lấy kết quả số \\(A\\), rồi thay \\(X = 1,5\\) vào 4 đáp án để đối chiếu. (Với đạo hàm cấp \\(n\\), cho \\(n = 1\\) để đưa về đạo hàm cấp 1).</li>
-          <li><b>Hàm tham số \\(x = x(t), y = y(t)\\):</b> Bấm trực tiếp phân số \\(y'_x = \\frac{\\left.\\frac{d}{dx}(y(X))\\right|_{X=t_0}}{\\left.\\frac{d}{dx}(x(X))\\right|_{X=t_0}}\\).</li>
-        </ul>
-      `
-    },
-    {
-      id: "m4",
-      title: "4. Tích phân bất định ∫f(x)dx = F(x) + C (Ch.3)",
-      content: `
-        <p><b>Phương pháp Đạo hàm đáp án bằng hàm dưới tích phân:</b></p>
-        <ul style="margin-left: 18px; margin-top: 6px;">
-          <li>Chọn \\(X = 1,5\\) (nếu đề có tham số \\(a\\) thì cho \\(a = 2\\)). Tính giá trị \\(f(1,5)\\).</li>
-          <li>Bấm \\(\\left.\\frac{d}{dx}(\\text{Đáp án})\\right|_{X=1,5}\\), đáp án nào cho kết quả trùng khớp với \\(f(1,5)\\) là đáp án đúng.</li>
-          <li><i>Lưu ý:</i> Nguyên hàm \\(\\int\\frac{du}{u} = \\ln|u| + C\\) luôn phải có dấu giá trị tuyệt đối \\(|u|\\).</li>
-        </ul>
-      `
-    },
-    {
-      id: "m5",
-      title: "5. Tính giá trị Tích phân suy rộng (Ch.3)",
-      content: `
-        <p><b>Phương pháp Xấp xỉ cận tích phân trên máy:</b></p>
-        <ul style="margin-left: 18px; margin-top: 6px;">
-          <li>Dùng phím tích phân xác định \\(\\int_a^b f(X)dX\\) trên máy tính:</li>
-          <li>Nếu cận là \\(+\\infty\\): thay bằng \\(100\\) (hoặc \\(50\\)). Nếu cận là \\(-\\infty\\): thay bằng \\(-100\\).</li>
-          <li>Nếu hàm không xác định (kỳ dị) tại cận \\(a\\): thay \\(a\\) bằng \\(a + 10^{-4}\\) (hoặc cận trên \\(b\\) bằng \\(b - 10^{-4}\\)).</li>
-          <li>Đối chiếu kết quả số thập phân với 4 đáp án A, B, C, D.</li>
-        </ul>
-      `
-    },
-    {
-      id: "m6",
-      title: "6. Xét hội tụ Tích phân suy rộng & Chuỗi (Ch.3 & Ch.4)",
-      content: `
-        <p><b>Quy tắc Bậc chuẩn & Kiểm tra điều kiện cần:</b></p>
-        <ul style="margin-left: 18px; margin-top: 6px;">
-          <li><b>Tại \\(\\infty\\) (Tích phân loại 1 & Chuỗi số dương):</b> Giữ lại số hạng bậc lớn nhất. Hội tụ \\(\\Leftrightarrow \\alpha = \\text{Bậc mẫu} - \\text{Bậc tử} > 1\\).</li>
-          <li><b>Tại điểm kỳ dị \\(x_0\\) (Tích phân loại 2):</b> Giữ lại VCB bậc thấp nhất. Hội tụ \\(\\Leftrightarrow \\alpha = \\text{Bậc mẫu} - \\text{Bậc tử} < 1\\).</li>
-          <li><b>Chuỗi đan dấu \\(\\sum(-1)^n u_n\\):</b> Tính \\(\\alpha = \\text{Bậc mẫu} - \\text{Bậc tử}\\):
-            <br>• Nếu \\(\\alpha > 1 \\Rightarrow\\) <b>Hội tụ tuyệt đối</b>.
-            <br>• Nếu \\(0 < \\alpha \\le 1 \\Rightarrow\\) <b>Bán hội tụ (hội tụ tương đối)</b>.
-            <br>• Nếu \\(\\alpha \\le 0\\) (hoặc bấm <code>CALC</code> \\(u_{100} \\ne 0\\)) \\(\\Rightarrow\\) <b>Phân kỳ</b>.
-          </li>
-        </ul>
-      `
-    }
-  ];
-
   const STORAGE_KEYS = {
     HISTORY: "gt1_exam_history_v3",
     CUSTOM_EXAMS: "gt1_custom_exams_v3",
     CHAPTER_STATS: "gt1_chapter_stats_v3",
     STUDY_DAYS: "gt1_study_days_v3",
-    DARK_MODE: "gt1_dark_mode_v3"
+    DARK_MODE: "gt1_dark_mode_v3",
+    QUESTION_STATS: "gt1_question_stats_v1"
   };
 
   function loadJson(key, fallback) {
@@ -121,12 +46,14 @@
   const nowInit = new Date();
   let state = {
     mode: "lobby", // "lobby" | "taking" | "submitted" | "review"
-    topTab: "exams", // "exams" | "casio" (trên thanh Taskbar)
+    topTab: "exams", // "exams" | "retry" (trên thanh Taskbar)
     blockFilter: "all", // "all" | "practice" | "ch1" | "ch2" | "ch3" | "ch4"
     selectedExamId: "de_1",
     currentExamId: "de_1",
     currentExamTitle: "Giải tích 1 - Đề tổng hợp số 1",
     isCurrentRandomNew: false,
+    isCurrentRetry: false,
+    currentRetryQuestionIds: [],
     currentRandomChapter: null,
     courseCode: "BS0.101.3-1-1-26(N60)",
     durationMinutes: 50,
@@ -136,6 +63,11 @@
     singlePageMode: false,
     currentSingleIndex: 0,
     reviewFilter: "all",
+    retryScope: "unresolved", // "unresolved" | "frequent" | "all_wrong"
+    retryChapter: "all", // "all" | "1" | "2" | "3" | "4"
+    retryLimit: 0, // 0 = tất cả, 10, 20
+    retryOpenDetailId: null,
+    retryPlaybookChapter: "1",
     startTime: null,
     endTime: null,
     remainingSec: 50 * 60,
@@ -152,6 +84,7 @@
       4: { answered: 0, correct: 0 }
     }),
     studyDays: loadJson(STORAGE_KEYS.STUDY_DAYS, {}),
+    questionStats: loadJson(STORAGE_KEYS.QUESTION_STATS, null),
     darkMode: loadJson(STORAGE_KEYS.DARK_MODE, false)
   };
 
@@ -315,26 +248,307 @@
     return counts;
   }
 
-  // Chọn câu hỏi ngẫu nhiên thông minh: ưu tiên câu chưa gặp hoặc ít gặp nhất để giảm trùng lặp
-  function pickSmartRandomQuestions(pool, count, usageCounts) {
+  // Xáo trộn đều theo methodId (round-robin) để một đề random phủ đều mọi dạng của chương
+  function interleaveByMethod(items) {
+    const byMethod = new Map();
+    shuffleArray(items).forEach((q) => {
+      const mid = q.methodId || "other";
+      if (!byMethod.has(mid)) byMethod.set(mid, []);
+      byMethod.get(mid).push(q);
+    });
+    const keys = shuffleArray(Array.from(byMethod.keys()));
+    const result = [];
+    let added = true;
+    while (added) {
+      added = false;
+      keys.forEach((k) => {
+        const arr = byMethod.get(k);
+        if (arr && arr.length > 0) {
+          result.push(arr.pop());
+          added = true;
+        }
+      });
+    }
+    return result;
+  }
+
+  // Chọn câu hỏi ngẫu nhiên thông minh:
+  // Khi preferVariants=true (đề random), ưu tiên tuyệt đối kho câu biến thể mới chưa gặp trước,
+  // sau đó mới tới biến thể ít gặp nhất rồi mới tới câu gốc chưa gặp.
+  function pickSmartRandomQuestions(pool, count, usageCounts, preferVariants) {
     if (!Array.isArray(pool) || pool.length === 0 || count <= 0) return [];
     const counts = usageCounts || getQuestionUsageCounts();
 
-    const buckets = new Map();
+    const groups = new Map();
     pool.forEach((q) => {
       const c = counts[q.id] || 0;
-      if (!buckets.has(c)) buckets.set(c, []);
-      buckets.get(c).push(q);
+      let tier = 0;
+      if (preferVariants) {
+        if (q.isVariant && c === 0) tier = 0;
+        else if (q.isVariant) tier = 1;
+        else if (c === 0) tier = 2;
+        else tier = 3;
+      }
+      const key = `${tier}_${String(c).padStart(4, "0")}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q);
     });
 
     const ordered = [];
-    Array.from(buckets.keys())
-      .sort((a, b) => a - b)
-      .forEach((level) => {
-        ordered.push(...shuffleArray(buckets.get(level)));
+    Array.from(groups.keys())
+      .sort()
+      .forEach((key) => {
+        ordered.push(...interleaveByMethod(groups.get(key)));
       });
 
     return ordered.slice(0, Math.min(count, ordered.length));
+  }
+
+  // Khởi tạo / đồng bộ lịch sử câu sai từ các bài thi cũ trong localStorage (chạy 1 lần nếu chưa có)
+  function ensureQuestionStatsBackfilled() {
+    if (state.questionStats && typeof state.questionStats === "object") return;
+    const stats = {};
+    const descriptorById = new Map(getAllExamDescriptors().map((d) => [d.id, d]));
+    const entries = Object.entries(state.completedHistory || {}).sort((a, b) => {
+      const ta = new Date(a[1].endTime || 0).getTime();
+      const tb = new Date(b[1].endTime || 0).getTime();
+      return ta - tb;
+    });
+
+    entries.forEach(([examId, hist]) => {
+      const desc = descriptorById.get(examId);
+      if (!desc || !Array.isArray(desc.question_ids) || !hist || !hist.savedAnswers) return;
+      const whenIso = hist.endTime || new Date().toISOString();
+      desc.question_ids.forEach((qid, idx) => {
+        const q = BANK_MAP[qid];
+        if (!q) return;
+        const userAns = hist.savedAnswers[idx];
+        const isCorrect = userAns === q.correct;
+        if (!stats[qid]) {
+          stats[qid] = {
+            attempts: 0,
+            wrongCount: 0,
+            correctCount: 0,
+            lastCorrect: true,
+            lastAttemptAt: whenIso,
+            lastWrongAt: null
+          };
+        }
+        stats[qid].attempts += 1;
+        stats[qid].lastAttemptAt = whenIso;
+        if (isCorrect) {
+          stats[qid].correctCount += 1;
+          stats[qid].lastCorrect = true;
+        } else {
+          stats[qid].wrongCount += 1;
+          stats[qid].lastCorrect = false;
+          stats[qid].lastWrongAt = whenIso;
+        }
+      });
+    });
+
+    state.questionStats = stats;
+    saveJson(STORAGE_KEYS.QUESTION_STATS, state.questionStats);
+  }
+
+  function recordQuestionStats(questions, userAnswers, whenIso) {
+    ensureQuestionStatsBackfilled();
+    const ts = whenIso || new Date().toISOString();
+    questions.forEach((q, idx) => {
+      if (!q || !q.id) return;
+      const isCorrect = userAnswers[idx] === q.correct;
+      if (!state.questionStats[q.id]) {
+        state.questionStats[q.id] = {
+          attempts: 0,
+          wrongCount: 0,
+          correctCount: 0,
+          lastCorrect: true,
+          lastAttemptAt: ts,
+          lastWrongAt: null
+        };
+      }
+      const st = state.questionStats[q.id];
+      st.attempts += 1;
+      st.lastAttemptAt = ts;
+      if (isCorrect) {
+        st.correctCount += 1;
+        st.lastCorrect = true;
+      } else {
+        st.wrongCount += 1;
+        st.lastCorrect = false;
+        st.lastWrongAt = ts;
+      }
+    });
+    saveJson(STORAGE_KEYS.QUESTION_STATS, state.questionStats);
+  }
+
+  // Danh sách các câu từng làm sai (ưu tiên chưa khắc phục -> sai nhiều lần -> sai gần nhất)
+  function getWeakQuestionEntries() {
+    ensureQuestionStatsBackfilled();
+    const list = [];
+    Object.entries(state.questionStats || {}).forEach(([qid, stat]) => {
+      const q = BANK_MAP[qid];
+      if (!q || !stat || stat.wrongCount <= 0) return;
+      list.push({ q, stat });
+    });
+    list.sort((a, b) => {
+      if (a.stat.lastCorrect !== b.stat.lastCorrect) {
+        return a.stat.lastCorrect ? 1 : -1;
+      }
+      if (b.stat.wrongCount !== a.stat.wrongCount) {
+        return b.stat.wrongCount - a.stat.wrongCount;
+      }
+      return new Date(b.stat.lastWrongAt || 0).getTime() - new Date(a.stat.lastWrongAt || 0).getTime();
+    });
+    return list;
+  }
+
+  // Thống kê điểm yếu theo từng Dạng bài (16 phương pháp chuẩn đồng bộ)
+  function getWeakMethodAnalytics() {
+    ensureQuestionStatsBackfilled();
+    const byMethod = {};
+    (window.METHOD_CATALOG || []).forEach((m) => {
+      byMethod[m.id] = {
+        method: m,
+        attempts: 0,
+        wrongCount: 0,
+        correctCount: 0,
+        unresolvedIds: [],
+        allWrongIds: []
+      };
+    });
+
+    Object.entries(state.questionStats || {}).forEach(([qid, stat]) => {
+      const q = BANK_MAP[qid];
+      if (!q || !q.methodId || !byMethod[q.methodId]) return;
+      const bucket = byMethod[q.methodId];
+      bucket.attempts += stat.attempts || 0;
+      bucket.wrongCount += stat.wrongCount || 0;
+      bucket.correctCount += stat.correctCount || 0;
+      if (stat.wrongCount > 0) {
+        bucket.allWrongIds.push(qid);
+        if (!stat.lastCorrect) {
+          bucket.unresolvedIds.push(qid);
+        }
+      }
+    });
+
+    const list = Object.values(byMethod).map((item) => {
+      const accuracy = item.attempts > 0 ? Math.round((item.correctCount / item.attempts) * 100) : null;
+      return { ...item, accuracy };
+    });
+
+    const weakOnly = list
+      .filter((x) => x.wrongCount > 0)
+      .sort((a, b) => {
+        if (b.unresolvedIds.length !== a.unresolvedIds.length) {
+          return b.unresolvedIds.length - a.unresolvedIds.length;
+        }
+        if ((a.accuracy ?? 100) !== (b.accuracy ?? 100)) {
+          return (a.accuracy ?? 100) - (b.accuracy ?? 100);
+        }
+        return b.wrongCount - a.wrongCount;
+      });
+
+    return { allMethods: list, weakMethods: weakOnly };
+  }
+
+  // Tạo danh sách câu hỏi luyện sâu 1 dạng bài yếu: câu đã sai của dạng đó + câu biến thể mới cùng dạng
+  function buildMethodDrillQuestionIds(methodId, maxCount) {
+    const targetCount = maxCount || 10;
+    const weakEntries = getWeakQuestionEntries().filter((e) => e.q.methodId === methodId);
+    const chosenIds = [];
+    const seen = new Set();
+
+    weakEntries.forEach((e) => {
+      if (chosenIds.length < targetCount && !seen.has(e.q.id)) {
+        chosenIds.push(e.q.id);
+        seen.add(e.q.id);
+      }
+    });
+
+    if (chosenIds.length < targetCount) {
+      const remaining = targetCount - chosenIds.length;
+      const pool = (window.QUESTION_BANK || []).filter(
+        (q) => q.methodId === methodId && !seen.has(q.id)
+      );
+      const usageCounts = getQuestionUsageCounts();
+      const extras = pickSmartRandomQuestions(pool, remaining, usageCounts, true);
+      extras.forEach((q) => {
+        if (!seen.has(q.id)) {
+          chosenIds.push(q.id);
+          seen.add(q.id);
+        }
+      });
+    }
+    return chosenIds;
+  }
+
+  // Gộp các câu sai đang lọc với biến thể mới cùng dạng để kiểm chứng đã thực sự nắm vững PP đồng bộ
+  function buildRetryWithVariantsIds(baseWrongIds, maxTotal) {
+    const cap = maxTotal || 20;
+    const chosen = [];
+    const seen = new Set();
+    const methodPriority = new Map();
+
+    baseWrongIds.forEach((id) => {
+      const q = BANK_MAP[id];
+      if (!q) return;
+      if (chosen.length < cap && !seen.has(id)) {
+        chosen.push(id);
+        seen.add(id);
+      }
+      if (q.methodId) {
+        methodPriority.set(q.methodId, (methodPriority.get(q.methodId) || 0) + 1);
+      }
+    });
+
+    const need = Math.min(cap, Math.max(10, chosen.length + Math.min(8, Math.max(4, chosen.length)))) - chosen.length;
+    if (need > 0 && methodPriority.size > 0) {
+      const targetMethods = new Set(methodPriority.keys());
+      const pool = (window.QUESTION_BANK || []).filter(
+        (q) => targetMethods.has(q.methodId) && !seen.has(q.id)
+      );
+      const usageCounts = getQuestionUsageCounts();
+      const extras = pickSmartRandomQuestions(pool, need, usageCounts, true);
+      extras.forEach((q) => {
+        if (!seen.has(q.id)) {
+          chosen.push(q.id);
+          seen.add(q.id);
+        }
+      });
+    }
+
+    return shuffleArray(chosen);
+  }
+
+  // Khởi chạy phiên Luyện lại (chỉ bắt đầu tính giờ khi người dùng bấm nút Bắt đầu)
+  function launchRetryExam(title, questionIds) {
+    const qs = (questionIds || []).map((id) => BANK_MAP[id]).filter(Boolean);
+    if (qs.length === 0) return;
+
+    stopTimer();
+    state.isCurrentRetry = true;
+    state.isCurrentRandomNew = false;
+    state.currentRandomChapter = null;
+    state.currentRetryQuestionIds = qs.map((q) => q.id);
+    state.currentExamId = `retry_${Date.now()}`;
+    state.currentExamTitle = title || `Phiên luyện lại (${qs.length} câu)`;
+    state.durationMinutes = Math.max(10, Math.ceil(qs.length * 1.75));
+    state.questions = qs;
+    state.userAnswers = {};
+    state.flagged = {};
+    state.mode = "taking";
+    state.currentSingleIndex = 0;
+    state.reviewFilter = "all";
+    state.startTime = new Date();
+    state.endTime = null;
+    state.elapsedSec = 0;
+    state.remainingSec = state.durationMinutes * 60;
+
+    startTimer();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // Bắt đầu làm bài thi (Chỉ chạy khi bấm nút "Bắt đầu thi")
@@ -342,16 +556,18 @@
     stopTimer();
     const desc = getExamDescriptor(examId);
     let examQuestions = [];
+    state.isCurrentRetry = false;
+    state.currentRetryQuestionIds = [];
 
     if (desc.id === "random_full") {
       const byCh = { 1: [], 2: [], 3: [], 4: [] };
       (window.QUESTION_BANK || []).forEach((q) => byCh[q.chapter].push(q));
       const usageCounts = getQuestionUsageCounts();
       examQuestions = shuffleArray([
-        ...pickSmartRandomQuestions(byCh[1], 10, usageCounts),
-        ...pickSmartRandomQuestions(byCh[2], 9, usageCounts),
-        ...pickSmartRandomQuestions(byCh[3], 10, usageCounts),
-        ...pickSmartRandomQuestions(byCh[4], 11, usageCounts)
+        ...pickSmartRandomQuestions(byCh[1], 10, usageCounts, true),
+        ...pickSmartRandomQuestions(byCh[2], 9, usageCounts, true),
+        ...pickSmartRandomQuestions(byCh[3], 10, usageCounts, true),
+        ...pickSmartRandomQuestions(byCh[4], 11, usageCounts, true)
       ]);
       state.isCurrentRandomNew = true;
       state.currentRandomChapter = null;
@@ -362,7 +578,8 @@
     } else if (desc.id && desc.id.startsWith("random_ch_")) {
       const ch = desc.chapter;
       const chPool = (window.QUESTION_BANK || []).filter((q) => q.chapter === ch);
-      examQuestions = pickSmartRandomQuestions(chPool, 20);
+      const usageCounts = getQuestionUsageCounts();
+      examQuestions = pickSmartRandomQuestions(chPool, 20, usageCounts, true);
       state.isCurrentRandomNew = true;
       state.currentRandomChapter = ch;
       const nextNum = (state.customExams || []).length + 1;
@@ -401,6 +618,8 @@
     if (!hist || !desc || !desc.question_ids) return;
 
     stopTimer();
+    state.isCurrentRetry = false;
+    state.currentRetryQuestionIds = [];
     state.currentExamId = desc.id;
     state.currentExamTitle = desc.title;
     state.durationMinutes = desc.durationMinutes;
@@ -497,28 +716,33 @@
     const headerLabel = document.getElementById("active-exam-header-label");
     const timerBadge = document.getElementById("timer-badge");
     const navHome = document.getElementById("nav-home-btn");
-    const navCasio = document.getElementById("nav-casio-btn");
+    const navRetry = document.getElementById("nav-retry-btn");
 
-    if (navHome && navCasio) {
+    const unresolvedCount = getWeakQuestionEntries().filter((e) => !e.stat.lastCorrect).length;
+    if (navRetry) {
+      navRetry.textContent = unresolvedCount > 0 ? `Luyện lại (${unresolvedCount})` : "Luyện lại";
+    }
+
+    if (navHome && navRetry) {
       navHome.classList.toggle("active", state.mode === "lobby" && state.topTab === "exams");
-      navCasio.classList.toggle("active", state.mode === "lobby" && state.topTab === "casio");
+      navRetry.classList.toggle("active", state.mode === "lobby" && state.topTab === "retry");
     }
 
     if (state.mode === "lobby") {
       if (toggleBtn) toggleBtn.style.display = "none";
       if (headerLabel) headerLabel.textContent = "";
-      if (navCasio) navCasio.style.display = "inline-flex";
+      if (navRetry) navRetry.style.display = "inline-flex";
       if (timerBadge) timerBadge.style.display = "none";
     } else if (state.mode === "taking") {
       if (toggleBtn) toggleBtn.style.display = "inline-flex";
       if (headerLabel) headerLabel.textContent = `Đang thi: ${state.currentExamTitle}`;
-      if (navCasio) navCasio.style.display = "none";
+      if (navRetry) navRetry.style.display = "none";
       if (timerBadge) timerBadge.style.display = "inline-flex";
       updateTimerUI();
     } else {
       if (toggleBtn) toggleBtn.style.display = "inline-flex";
       if (headerLabel) headerLabel.textContent = `Đã nộp bài: ${state.currentExamTitle}`;
-      if (navCasio) navCasio.style.display = "inline-flex";
+      if (navRetry) navRetry.style.display = "inline-flex";
       if (timerBadge) timerBadge.style.display = "none";
     }
   }
@@ -563,32 +787,37 @@
 
     const stats = computeStats();
 
-    if (state.isCurrentRandomNew) {
-      const newCustomExam = {
-        id: state.currentExamId,
-        title: state.currentExamTitle,
-        chapter: state.currentRandomChapter,
-        duration_minutes: state.durationMinutes,
-        question_ids: state.questions.map((q) => q.id),
-        createdAt: state.endTime.toISOString()
-      };
-      state.customExams.unshift(newCustomExam);
-      saveJson(STORAGE_KEYS.CUSTOM_EXAMS, state.customExams);
-      state.selectedExamId = state.currentExamId;
-      state.isCurrentRandomNew = false;
-    }
+    // Ghi nhận thống kê từng câu để phục vụ mục "Luyện lại" câu sai / dạng yếu
+    recordQuestionStats(state.questions, state.userAnswers, state.endTime.toISOString());
 
-    state.completedHistory[state.currentExamId] = {
-      score10: stats.score10,
-      accuracy: stats.percent,
-      correctCount: stats.correctCount,
-      total: stats.total,
-      durationSec: state.elapsedSec,
-      startTime: state.startTime.toISOString(),
-      endTime: state.endTime.toISOString(),
-      savedAnswers: { ...state.userAnswers }
-    };
-    saveJson(STORAGE_KEYS.HISTORY, state.completedHistory);
+    if (!state.isCurrentRetry) {
+      if (state.isCurrentRandomNew) {
+        const newCustomExam = {
+          id: state.currentExamId,
+          title: state.currentExamTitle,
+          chapter: state.currentRandomChapter,
+          duration_minutes: state.durationMinutes,
+          question_ids: state.questions.map((q) => q.id),
+          createdAt: state.endTime.toISOString()
+        };
+        state.customExams.unshift(newCustomExam);
+        saveJson(STORAGE_KEYS.CUSTOM_EXAMS, state.customExams);
+        state.selectedExamId = state.currentExamId;
+        state.isCurrentRandomNew = false;
+      }
+
+      state.completedHistory[state.currentExamId] = {
+        score10: stats.score10,
+        accuracy: stats.percent,
+        correctCount: stats.correctCount,
+        total: stats.total,
+        durationSec: state.elapsedSec,
+        startTime: state.startTime.toISOString(),
+        endTime: state.endTime.toISOString(),
+        savedAnswers: { ...state.userAnswers }
+      };
+      saveJson(STORAGE_KEYS.HISTORY, state.completedHistory);
+    }
 
     [1, 2, 3, 4].forEach((ch) => {
       const chData = stats.byChapter[ch];
@@ -842,64 +1071,379 @@
   }
 
   // ============================================================================
-  // RENDER MÀN HÌNH CHÍNH (CHIA TỪNG KHỐI RÕ RÀNG HOẶC TRANG PHƯƠNG PHÁP CASIO)
+  // RENDER TRANG LUYỆN LẠI CÂU SAI & DẠNG CÒN YẾU (1 PHƯƠNG PHÁP ĐỒNG BỘ DUY NHẤT)
+  // ============================================================================
+  function renderRetryView(lobbyEl) {
+    const allWeakEntries = getWeakQuestionEntries();
+    const unresolvedEntries = allWeakEntries.filter((e) => !e.stat.lastCorrect);
+    const frequentEntries = allWeakEntries.filter((e) => e.stat.wrongCount >= 2);
+    const masteredEntries = allWeakEntries.filter((e) => e.stat.lastCorrect);
+    const { allMethods, weakMethods } = getWeakMethodAnalytics();
+
+    // Lọc danh sách câu sai theo lựa chọn của người dùng
+    let filtered = allWeakEntries;
+    if (state.retryScope === "unresolved") {
+      filtered = unresolvedEntries;
+    } else if (state.retryScope === "frequent") {
+      filtered = frequentEntries;
+    }
+    if (state.retryChapter !== "all") {
+      const chNum = parseInt(state.retryChapter, 10);
+      filtered = filtered.filter((e) => e.q.chapter === chNum);
+    }
+
+    const activeIds = (state.retryLimit > 0 ? filtered.slice(0, state.retryLimit) : filtered).map((e) => e.q.id);
+    const estMins = Math.max(10, Math.ceil(activeIds.length * 1.75));
+
+    // Khối A: Các dạng bài còn yếu + 1 phương pháp đồng bộ duy nhất
+    let weakMethodsHtml = "";
+    if (weakMethods.length === 0) {
+      weakMethodsHtml = `
+        <div class="retry-empty-state">
+          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">
+            Chưa có dạng bài nào bị sai
+          </div>
+          <p style="font-size: 13.5px;">
+            Khi bạn hoàn thành bài thi ở mục <b>Kỳ thi luyện tập</b>, các dạng bài còn yếu và câu làm sai sẽ tự động tổng hợp tại đây kèm đúng 1 phương pháp giải đồng bộ.
+          </p>
+        </div>
+      `;
+    } else {
+      weakMethodsHtml = `<div class="retry-methods-grid">`;
+      weakMethods.forEach((item) => {
+        const m = item.method;
+        const isResolved = item.unresolvedIds.length === 0;
+        const badgeText = isResolved
+          ? "Đã khắc phục gần đây"
+          : `${item.unresolvedIds.length} câu chưa khắc phục`;
+        weakMethodsHtml += `
+          <div class="retry-method-card ${isResolved ? "ok-card" : ""}">
+            <div class="retry-method-top">
+              <div>
+                <div style="margin-bottom: 4px;">
+                  <span class="retry-badge badge-ch">Chương ${m.chapter}</span>
+                  <span class="retry-badge ${isResolved ? "badge-fixed" : "badge-weak"}">${badgeText}</span>
+                </div>
+                <div class="retry-method-title">${m.name}</div>
+              </div>
+              <div class="retry-method-meta" style="text-align: right; white-space: nowrap;">
+                Sai <b>${item.wrongCount}</b>/${item.attempts} lượt<br>
+                Đúng: <b>${item.accuracy}%</b>
+              </div>
+            </div>
+            <div class="retry-method-rule">
+              <b>1 Phương pháp đồng bộ:</b> ${m.rule}
+            </div>
+            <div class="retry-method-actions">
+              <span class="retry-method-meta">Áp dụng chung cho mọi bài cùng dạng</span>
+              <button type="button" class="btn-card-start" data-drill-method-id="${m.id}">
+                Luyện dạng này (kèm biến thể mới)
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      weakMethodsHtml += `</div>`;
+    }
+
+    // Khối B: Danh sách câu sai cụ thể theo bộ lọc
+    let qListHtml = "";
+    if (filtered.length === 0) {
+      qListHtml = `
+        <div class="retry-empty-state">
+          ${
+            allWeakEntries.length === 0
+              ? "Chưa có câu làm sai nào được ghi nhận. Hãy làm một đề ở mục Kỳ thi luyện tập."
+              : "Không có câu nào khớp bộ lọc hiện tại (hoặc bạn đã khắc phục hết các câu sai trong phạm vi này)."
+          }
+        </div>
+      `;
+    } else {
+      qListHtml = `<div class="retry-q-list">`;
+      filtered.forEach(({ q, stat }) => {
+        const m = METHOD_MAP[q.methodId];
+        const isUnresolved = !stat.lastCorrect;
+        const isOpen = state.retryOpenDetailId === q.id;
+        qListHtml += `
+          <div class="retry-q-item">
+            <div class="retry-q-head">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span class="retry-badge badge-ch">Chương ${q.chapter}</span>
+                <span class="retry-badge ${isUnresolved ? "badge-weak" : "badge-fixed"}">
+                  ${isUnresolved ? "Cần luyện lại" : "Đã khắc phục"}
+                </span>
+                <span class="retry-method-meta">
+                  Sai <b>${stat.wrongCount}</b>/${stat.attempts} lần | ${m ? m.name : q.source}
+                </span>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn-card-outline" data-toggle-q-detail="${q.id}">
+                  ${isOpen ? "Ẩn phương pháp" : "Xem 1 phương pháp & đáp án"}
+                </button>
+                ${
+                  isUnresolved
+                    ? `<button type="button" class="btn-card-outline" data-mark-mastered="${q.id}">Đánh dấu đã nắm</button>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div class="retry-q-stem">${q.question}</div>
+            ${
+              isOpen
+                ? `
+                  <div class="retry-q-detail">
+                    <div style="margin-bottom: 6px;"><b>Đáp án đúng:</b> ${LETTERS[q.correct]}. ${q.options[q.correct]}</div>
+                    ${m ? `<div style="margin-bottom: 6px;"><b>Phương pháp đồng bộ (${m.name}):</b> ${m.rule}</div>` : ""}
+                    <div><b>Áp dụng:</b> ${q.explanation}</div>
+                  </div>
+                `
+                : ""
+            }
+          </div>
+        `;
+      });
+      qListHtml += `</div>`;
+    }
+
+    // Khối C: Bảng tra cứu gọn 16 phương pháp chuẩn đồng bộ theo từng chương (1 phương pháp / dạng)
+    const playbookCh = parseInt(state.retryPlaybookChapter, 10) || 1;
+    const chMethods = allMethods.filter((x) => x.method.chapter === playbookCh);
+    const playbookCardsHtml = chMethods
+      .map(
+        ({ method }) => `
+          <div class="retry-method-card ok-card">
+            <div class="retry-method-title">${method.name}</div>
+            <div class="retry-method-rule">${method.rule}</div>
+            <div class="retry-method-actions">
+              <span class="retry-method-meta">Chuẩn hóa 1 phương pháp duy nhất</span>
+              <button type="button" class="btn-card-outline" data-drill-method-id="${method.id}">
+                Luyện 10 câu dạng này
+              </button>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    lobbyEl.innerHTML = `
+      <div class="retry-page-panel" id="retry-page-panel">
+        <div class="retry-header-row">
+          <div>
+            <div class="section-heading" style="margin-bottom: 4px;">
+              MỤC LUYỆN LẠI — CÂU SAI NHIỀU & DẠNG BÀI CÒN YẾU
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-secondary);">
+              Tự động tổng hợp các câu và dạng bạn làm sai từ mọi bài thi. Mỗi câu chỉ sử dụng <b>tối đa 1 phương pháp chuẩn đồng bộ</b> có thể áp dụng cho toàn bộ các bài cùng dạng.
+            </p>
+          </div>
+          <button type="button" class="btn-launch-primary" id="btn-back-to-exams-tab">
+            Quay lại Kỳ thi luyện tập
+          </button>
+        </div>
+
+        <div class="retry-stats-grid">
+          <div class="retry-stat-card danger-accent">
+            <div class="stat-metric-label">Câu chưa khắc phục</div>
+            <div class="stat-metric-value">${unresolvedEntries.length} câu</div>
+          </div>
+          <div class="retry-stat-card warn-accent">
+            <div class="stat-metric-label">Câu hay sai (&gt;= 2 lần)</div>
+            <div class="stat-metric-value">${frequentEntries.length} câu</div>
+          </div>
+          <div class="retry-stat-card info-accent">
+            <div class="stat-metric-label">Dạng bài cần ưu tiên</div>
+            <div class="stat-metric-value">${weakMethods.length} / ${(window.METHOD_CATALOG || []).length} dạng</div>
+          </div>
+          <div class="retry-stat-card success-accent">
+            <div class="stat-metric-label">Đã khắc phục</div>
+            <div class="stat-metric-value">${masteredEntries.length} câu</div>
+          </div>
+        </div>
+
+        <!-- KHỐI A: DẠNG BÀI CÒN YẾU -->
+        <div class="retry-section-box">
+          <div class="retry-section-head">
+            <div>
+              <div class="section-heading" style="margin-bottom: 2px;">1. CÁC DẠNG BÀI CÒN YẾU &amp; PHƯƠNG PHÁP ĐỒNG BỘ</div>
+              <div class="retry-method-meta">Xếp theo số câu chưa khắc phục và độ chính xác thấp nhất</div>
+            </div>
+          </div>
+          ${weakMethodsHtml}
+        </div>
+
+        <!-- KHỐI B: LUYỆN LẠI CÁC CÂU LÀM SAI -->
+        <div class="retry-section-box">
+          <div class="retry-section-head">
+            <div>
+              <div class="section-heading" style="margin-bottom: 2px;">2. BÀI LUYỆN LẠI THEO CÂU ĐÃ SAI</div>
+              <div class="retry-method-meta">Chọn phạm vi lọc rồi bấm Bắt đầu luyện lại (chỉ tính giờ khi bấm bắt đầu)</div>
+            </div>
+          </div>
+
+          <div class="retry-filter-row">
+            <select id="retry-scope-select" class="retry-select">
+              <option value="unresolved" ${state.retryScope === "unresolved" ? "selected" : ""}>Chưa khắc phục (${unresolvedEntries.length} câu)</option>
+              <option value="frequent" ${state.retryScope === "frequent" ? "selected" : ""}>Hay sai &gt;= 2 lần (${frequentEntries.length} câu)</option>
+              <option value="all_wrong" ${state.retryScope === "all_wrong" ? "selected" : ""}>Tất cả câu từng sai (${allWeakEntries.length} câu)</option>
+            </select>
+
+            <select id="retry-chapter-select" class="retry-select">
+              <option value="all" ${state.retryChapter === "all" ? "selected" : ""}>Tất cả 4 chương</option>
+              <option value="1" ${state.retryChapter === "1" ? "selected" : ""}>Chương 1: Giới hạn &amp; Liên tục</option>
+              <option value="2" ${state.retryChapter === "2" ? "selected" : ""}>Chương 2: Đạo hàm &amp; Vi phân</option>
+              <option value="3" ${state.retryChapter === "3" ? "selected" : ""}>Chương 3: Tích phân</option>
+              <option value="4" ${state.retryChapter === "4" ? "selected" : ""}>Chương 4: Chuỗi số &amp; Chuỗi hàm</option>
+            </select>
+
+            <select id="retry-limit-select" class="retry-select">
+              <option value="0" ${state.retryLimit === 0 ? "selected" : ""}>Luyện toàn bộ câu lọc được</option>
+              <option value="10" ${state.retryLimit === 10 ? "selected" : ""}>Tối đa 10 câu sai nhất</option>
+              <option value="20" ${state.retryLimit === 20 ? "selected" : ""}>Tối đa 20 câu sai nhất</option>
+            </select>
+          </div>
+
+          <div class="retry-launch-bar">
+            <div>
+              <div style="font-weight: 700; font-size: 14.5px;">
+                Số câu khớp bộ lọc: ${activeIds.length} câu ${activeIds.length > 0 ? `| Thời gian dự kiến: ${estMins} phút` : ""}
+              </div>
+              <div class="retry-method-meta">
+                Làm đúng câu sai trong phiên Luyện lại sẽ tự động chuyển trạng thái câu sang Đã khắc phục.
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-launch-primary" id="btn-start-retry-exact" ${activeIds.length === 0 ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>
+                Bắt đầu luyện lại (${activeIds.length} câu)
+              </button>
+              <button type="button" class="btn-card-start" id="btn-start-retry-variants" ${activeIds.length === 0 ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>
+                Luyện câu sai + biến thể mới cùng dạng
+              </button>
+            </div>
+          </div>
+
+          ${qListHtml}
+        </div>
+
+        <!-- KHỐI C: HỆ THỐNG 16 PHƯƠNG PHÁP CHUẨN ĐỒNG BỘ (1 PP / DẠNG) -->
+        <div class="retry-section-box">
+          <div class="retry-section-head">
+            <div>
+              <div class="section-heading" style="margin-bottom: 2px;">3. HỆ THỐNG 16 PHƯƠNG PHÁP CHUẨN ĐỒNG BỘ (4 DẠNG / CHƯƠNG)</div>
+              <div class="retry-method-meta">Mỗi dạng bài chuẩn hóa đúng 1 phương pháp có tính khái quát cao nhất</div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              ${[1, 2, 3, 4]
+                .map(
+                  (c) =>
+                    `<button type="button" class="filter-chip ${playbookCh === c ? "active" : ""}" data-playbook-ch="${c}">Chương ${c}</button>`
+                )
+                .join("")}
+            </div>
+          </div>
+          <div class="retry-methods-grid">
+            ${playbookCardsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Bind sự kiện trên trang Luyện lại
+    document.getElementById("btn-back-to-exams-tab")?.addEventListener("click", () => {
+      state.topTab = "exams";
+      updateTopNavbar();
+      renderLobbyView();
+    });
+
+    document.getElementById("retry-scope-select")?.addEventListener("change", (e) => {
+      state.retryScope = e.target.value;
+      renderLobbyView();
+    });
+
+    document.getElementById("retry-chapter-select")?.addEventListener("change", (e) => {
+      state.retryChapter = e.target.value;
+      renderLobbyView();
+    });
+
+    document.getElementById("retry-limit-select")?.addEventListener("change", (e) => {
+      state.retryLimit = parseInt(e.target.value, 10) || 0;
+      renderLobbyView();
+    });
+
+    document.getElementById("btn-start-retry-exact")?.addEventListener("click", () => {
+      if (activeIds.length === 0) return;
+      const chText = state.retryChapter === "all" ? "Tổng hợp 4 chương" : `Chương ${state.retryChapter}`;
+      launchRetryExam(`Luyện lại câu sai (${chText} - ${activeIds.length} câu)`, shuffleArray(activeIds));
+    });
+
+    document.getElementById("btn-start-retry-variants")?.addEventListener("click", () => {
+      if (activeIds.length === 0) return;
+      const mixedIds = buildRetryWithVariantsIds(activeIds, 20);
+      const chText = state.retryChapter === "all" ? "4 chương" : `Chương ${state.retryChapter}`;
+      launchRetryExam(`Luyện lại câu sai + Biến thể mới (${chText} - ${mixedIds.length} câu)`, mixedIds);
+    });
+
+    lobbyEl.querySelectorAll("[data-drill-method-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mid = btn.getAttribute("data-drill-method-id");
+        const m = METHOD_MAP[mid];
+        const ids = buildMethodDrillQuestionIds(mid, 10);
+        if (ids.length > 0) {
+          launchRetryExam(`Luyện dạng Ch.${m ? m.chapter : ""}: ${m ? m.name : mid}`, ids);
+        }
+      });
+    });
+
+    lobbyEl.querySelectorAll("[data-toggle-q-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.getAttribute("data-toggle-q-detail");
+        state.retryOpenDetailId = state.retryOpenDetailId === qid ? null : qid;
+        renderLobbyView();
+      });
+    });
+
+    lobbyEl.querySelectorAll("[data-mark-mastered]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.getAttribute("data-mark-mastered");
+        ensureQuestionStatsBackfilled();
+        if (state.questionStats[qid]) {
+          state.questionStats[qid].lastCorrect = true;
+          saveJson(STORAGE_KEYS.QUESTION_STATS, state.questionStats);
+          updateTopNavbar();
+          renderLobbyView();
+        }
+      });
+    });
+
+    lobbyEl.querySelectorAll("[data-playbook-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.retryPlaybookChapter = btn.getAttribute("data-playbook-ch");
+        renderLobbyView();
+      });
+    });
+
+    if (typeof window.renderMathInElement === "function") {
+      const panel = document.getElementById("retry-page-panel");
+      if (panel) {
+        window.renderMathInElement(panel, {
+          delimiters: [
+            { left: "\\(", right: "\\)", display: false },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  }
+
+  // ============================================================================
+  // RENDER MÀN HÌNH CHÍNH (CHIA TỪNG KHỐI RÕ RÀNG HOẶC TRANG LUYỆN LẠI)
   // ============================================================================
   function renderLobbyView() {
     const lobbyEl = document.getElementById("lobby-view");
     if (!lobbyEl) return;
 
-    // Nếu người dùng bấm tab "Phương pháp bấm máy Casio" trên Taskbar -> Hiển thị mở sẵn toàn bộ 6 phương pháp
-    if (state.topTab === "casio") {
-      let casioCardsHtml = "";
-      CASIO_METHODS.forEach((m) => {
-        casioCardsHtml += `
-          <div class="casio-open-card">
-            <h4>${m.title}</h4>
-            ${m.content}
-          </div>
-        `;
-      });
-
-      lobbyEl.innerHTML = `
-        <div class="casio-page-panel" id="casio-page-panel">
-          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 14px;">
-            <div>
-              <div class="section-heading" style="margin-bottom: 4px;">
-                6 PHƯƠNG PHÁP BẤM MÁY CASIO CỐ ĐỊNH (ÁP DỤNG CHO CẢ 4 CHƯƠNG)
-              </div>
-              <p style="font-size: 13.5px; color: var(--text-secondary);">
-                Toàn bộ các bài bấm máy được trong 4 chương chỉ dùng cố định 6 phương pháp chuẩn dưới đây. Luôn để máy ở chế độ <b>Radian</b> (<code>SHIFT</code> + <code>MENU</code> + <code>2</code> + <code>2</code>).
-              </p>
-            </div>
-            <button type="button" class="btn-launch-primary" id="btn-back-to-exams-tab">
-              Quay lại Danh sách đề thi
-            </button>
-          </div>
-
-          <div class="casio-methods-grid">
-            ${casioCardsHtml}
-          </div>
-        </div>
-      `;
-
-      document.getElementById("btn-back-to-exams-tab")?.addEventListener("click", () => {
-        state.topTab = "exams";
-        updateTopNavbar();
-        renderLobbyView();
-      });
-
-      if (typeof window.renderMathInElement === "function") {
-        const panel = document.getElementById("casio-page-panel");
-        if (panel) {
-          window.renderMathInElement(panel, {
-            delimiters: [
-              { left: "\\(", right: "\\)", display: false },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
-        }
-      }
+    if (state.topTab === "retry") {
+      renderRetryView(lobbyEl);
       return;
     }
 
@@ -912,47 +1456,47 @@
       {
         key: "practice",
         title: "KHỐI TỰ LUYỆN & ĐỀ TỔNG HỢP 4 CHƯƠNG (40 CÂU - 50 PHÚT)",
-        subtitle: "10 đề tổng hợp bao quát toàn bộ 4 chương + các bài tự luyện ngẫu nhiên bạn đã làm",
+        subtitle: "10 đề tổng hợp đề cương + chế độ tự luyện ngẫu nhiên ưu tiên kho 180 câu biến thể mới",
         fixedList: fixedFullList,
         customList: customFullList,
         randomBtnId: "random_full",
-        randomBtnLabel: "Chọn đề tự luyện ngẫu nhiên 40 câu"
+        randomBtnLabel: "Chọn đề ngẫu nhiên 40 câu (Biến thể mới)"
       },
       {
         key: "ch1",
         title: "KHỐI CHƯƠNG 1: GIỚI HẠN & SỰ LIÊN TỤC CỦA HÀM SỐ (20 CÂU - 35 PHÚT)",
-        subtitle: "Đề luyện tập trọng tâm Chương 1 (Giới hạn hàm số, VCB tương đương, Hàm số liên tục)",
+        subtitle: "4 đề cố định trọng tâm Chương 1 + chế độ tự luyện ngẫu nhiên ưu tiên biến thể mới",
         fixedList: allDescriptors.filter((d) => d.category === "chapter" && d.chapter === 1),
         customList: allDescriptors.filter((d) => d.category === "custom" && d.chapter === 1),
         randomBtnId: "random_ch_1",
-        randomBtnLabel: "Chọn đề tự luyện Chương 1 (20 câu)"
+        randomBtnLabel: "Chọn đề tự luyện Chương 1 (20 câu mới)"
       },
       {
         key: "ch2",
         title: "KHỐI CHƯƠNG 2: ĐẠO HÀM, VI PHÂN & KHAI TRIỂN TAYLOR - L'HOSPITAL (20 CÂU - 35 PHÚT)",
-        subtitle: "Đề luyện tập trọng tâm Chương 2 (Đạo hàm cấp 1, cấp cao, Vi phân, Hàm tham số, L'Hospital)",
+        subtitle: "4 đề cố định trọng tâm Chương 2 + chế độ tự luyện ngẫu nhiên ưu tiên biến thể mới",
         fixedList: allDescriptors.filter((d) => d.category === "chapter" && d.chapter === 2),
         customList: allDescriptors.filter((d) => d.category === "custom" && d.chapter === 2),
         randomBtnId: "random_ch_2",
-        randomBtnLabel: "Chọn đề tự luyện Chương 2 (20 câu)"
+        randomBtnLabel: "Chọn đề tự luyện Chương 2 (20 câu mới)"
       },
       {
         key: "ch3",
         title: "KHỐI CHƯƠNG 3: TÍCH PHÂN BẤT ĐỊNH, XÁC ĐỊNH & SUY RỘNG (20 CÂU - 35 PHÚT)",
-        subtitle: "Đề luyện tập trọng tâm Chương 3 (Nguyên hàm, Tích phân xác định, Tích phân suy rộng loại 1 & 2)",
+        subtitle: "5 đề cố định trọng tâm Chương 3 + chế độ tự luyện ngẫu nhiên ưu tiên biến thể mới",
         fixedList: allDescriptors.filter((d) => d.category === "chapter" && d.chapter === 3),
         customList: allDescriptors.filter((d) => d.category === "custom" && d.chapter === 3),
         randomBtnId: "random_ch_3",
-        randomBtnLabel: "Chọn đề tự luyện Chương 3 (20 câu)"
+        randomBtnLabel: "Chọn đề tự luyện Chương 3 (20 câu mới)"
       },
       {
         key: "ch4",
         title: "KHỐI CHƯƠNG 4: LÝ THUYẾT CHUỖI SỐ & CHUỖI LŨY THỪA (20 CÂU - 35 PHÚT)",
-        subtitle: "Đề luyện tập trọng tâm Chương 4 (Chuỗi số dương, Chuỗi đan dấu, Bán kính và miền hội tụ chuỗi hàm)",
+        subtitle: "6 đề cố định trọng tâm Chương 4 + chế độ tự luyện ngẫu nhiên ưu tiên biến thể mới",
         fixedList: allDescriptors.filter((d) => d.category === "chapter" && d.chapter === 4),
         customList: allDescriptors.filter((d) => d.category === "custom" && d.chapter === 4),
         randomBtnId: "random_ch_4",
-        randomBtnLabel: "Chọn đề tự luyện Chương 4 (20 câu)"
+        randomBtnLabel: "Chọn đề tự luyện Chương 4 (20 câu mới)"
       }
     ];
 
@@ -983,6 +1527,7 @@
     });
 
     const calendarHtml = buildStreakCalendarHtml();
+    const unresolvedWeakCount = getWeakQuestionEntries().filter((e) => !e.stat.lastCorrect).length;
 
     lobbyEl.innerHTML = `
       <!-- Hàng Tab chọn nhanh từng khối -->
@@ -1056,6 +1601,14 @@
                 Phần kiến thức còn yếu / Cần ưu tiên: ${analytics.weakSummary}
               </div>
               ${chapterEvalRowsHtml}
+              ${
+                unresolvedWeakCount > 0
+                  ? `<div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                      <span>Đang có <b>${unresolvedWeakCount} câu</b> làm sai chưa khắc phục</span>
+                      <button type="button" class="btn-card-start" id="btn-jump-retry-panel">Luyện lại ngay</button>
+                    </div>`
+                  : ""
+              }
             </div>
           </div>
 
@@ -1183,6 +1736,14 @@
       launchExam(state.selectedExamId);
     });
 
+    // Nút mở nhanh mục Luyện lại từ Ô 2
+    document.getElementById("btn-jump-retry-panel")?.addEventListener("click", () => {
+      state.topTab = "retry";
+      updateTopNavbar();
+      renderLobbyView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
     // Điều hướng tháng trên lịch
     document.getElementById("cal-prev-month")?.addEventListener("click", () => {
       state.calMonth -= 1;
@@ -1293,16 +1854,16 @@
         <button type="button" class="sidebar-submit-btn" id="sidebar-view-review-btn" style="background-color: var(--moodle-green);">
           Xem đáp án chi tiết
         </button>
-        <button type="button" class="quiz-nav-link" id="sidebar-open-methods-btn">
-          Xem Phương pháp bấm máy Casio
+        <button type="button" class="quiz-nav-link" id="sidebar-open-retry-btn">
+          Mở mục Luyện lại
         </button>
         <button type="button" class="quiz-nav-link" id="sidebar-back-lobby-btn">Quay về màn hình chính</button>
       `;
     } else if (state.mode === "review") {
       linksHtml += `
         <button type="button" class="quiz-nav-link" id="finish-review-link">Hoàn thành việc xem lại</button>
-        <button type="button" class="quiz-nav-link" id="sidebar-open-methods-btn">
-          Xem Phương pháp bấm máy Casio
+        <button type="button" class="quiz-nav-link" id="sidebar-open-retry-btn">
+          Mở mục Luyện lại
         </button>
         <button type="button" class="quiz-nav-link" id="sidebar-back-lobby-btn">Quay về màn hình chính</button>
       `;
@@ -1315,9 +1876,9 @@
       renderAll();
     });
     document.getElementById("sidebar-submit-btn")?.addEventListener("click", () => submitExam(false));
-    document.getElementById("sidebar-exit-btn")?.addEventListener("click", () => goToLobby("exams"));
+    document.getElementById("sidebar-exit-btn")?.addEventListener("click", () => goToLobby(state.isCurrentRetry ? "retry" : "exams"));
     document.getElementById("sidebar-view-review-btn")?.addEventListener("click", () => enterReviewMode());
-    document.getElementById("sidebar-open-methods-btn")?.addEventListener("click", () => openMethodsModal());
+    document.getElementById("sidebar-open-retry-btn")?.addEventListener("click", () => goToLobby("retry"));
     document.getElementById("finish-review-link")?.addEventListener("click", () => {
       state.mode = "submitted";
       renderAll();
@@ -1415,8 +1976,15 @@
             <button type="button" class="btn-view-answers" id="btn-open-review-bottom">
               Xem đáp án
             </button>
-            <button type="button" class="btn-primary-moodle" id="btn-open-methods-submitted">
-              Phương pháp bấm máy Casio
+            ${
+              stats.total - stats.correctCount > 0
+                ? `<button type="button" class="btn-primary-moodle" id="btn-retry-wrong-submitted">
+                    Luyện lại ${stats.total - stats.correctCount} câu sai trong đề này
+                  </button>`
+                : ""
+            }
+            <button type="button" class="btn-secondary-moodle" id="btn-open-retry-submitted">
+              Mở mục Luyện lại
             </button>
             <button type="button" class="btn-secondary-moodle" id="btn-back-lobby-submitted">
               Về màn hình chính
@@ -1432,9 +2000,23 @@
       document.getElementById("bc-sub")?.addEventListener("click", () => goToLobby("exams"));
       document.getElementById("btn-open-review")?.addEventListener("click", enterReviewMode);
       document.getElementById("btn-open-review-bottom")?.addEventListener("click", enterReviewMode);
-      document.getElementById("btn-open-methods-submitted")?.addEventListener("click", openMethodsModal);
+      document.getElementById("btn-retry-wrong-submitted")?.addEventListener("click", () => {
+        const wrongIds = state.questions
+          .filter((q, idx) => state.userAnswers[idx] !== q.correct)
+          .map((q) => q.id);
+        if (wrongIds.length > 0) {
+          launchRetryExam(`Luyện lại câu sai - ${state.currentExamTitle}`, wrongIds);
+        }
+      });
+      document.getElementById("btn-open-retry-submitted")?.addEventListener("click", () => goToLobby("retry"));
       document.getElementById("btn-back-lobby-submitted")?.addEventListener("click", () => goToLobby("exams"));
-      document.getElementById("btn-retake-exam")?.addEventListener("click", () => launchExam(state.currentExamId));
+      document.getElementById("btn-retake-exam")?.addEventListener("click", () => {
+        if (state.isCurrentRetry) {
+          launchRetryExam(state.currentExamTitle, state.currentRetryQuestionIds);
+        } else {
+          launchExam(state.currentExamId);
+        }
+      });
       return;
     }
 
@@ -1486,9 +2068,16 @@
               Đã đặt cờ (${flaggedCount})
             </button>
           </div>
-          <div style="display:flex; gap: 8px;">
-            <button type="button" class="btn-secondary-moodle" id="btn-open-methods-review" style="padding: 4px 12px; font-size: 13px;">
-              Phương pháp bấm máy Casio
+          <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+            ${
+              wrongCount > 0
+                ? `<button type="button" class="btn-primary-moodle" id="btn-retry-wrong-review" style="padding: 4px 12px; font-size: 13px;">
+                    Luyện lại ${wrongCount} câu sai
+                  </button>`
+                : ""
+            }
+            <button type="button" class="btn-secondary-moodle" id="btn-open-retry-review" style="padding: 4px 12px; font-size: 13px;">
+              Mở mục Luyện lại
             </button>
             <button type="button" class="btn-secondary-moodle" id="btn-back-lobby-top" style="padding: 4px 12px; font-size: 13px;">
               Về màn hình chính
@@ -1651,23 +2240,25 @@
     let outcomeHtml = "";
     if (isReview) {
       const rightOptText = q.options[q.correct];
+      const methodInfo = METHOD_MAP[q.methodId];
       outcomeHtml = `
         <div class="outcome">
           <div class="rightanswer">
             The correct answer is: ${rightOptText}
           </div>
           <div class="solution-container">
-            <div class="solution-explain">
-              <b>Lời giải chi tiết (${q.source}):</b><br>
-              ${q.explanation}
-            </div>
             ${
-              q.casio_tip
-                ? `<div class="solution-casio">
-                    ${q.casio_tip}
+              methodInfo
+                ? `<div class="solution-method">
+                    <b>Phương pháp đồng bộ duy nhất (${methodInfo.name}):</b><br>
+                    ${methodInfo.rule}
                    </div>`
                 : ""
             }
+            <div class="solution-explain">
+              <b>Lời giải áp dụng (${q.source}):</b><br>
+              ${q.explanation}
+            </div>
           </div>
         </div>
       `;
@@ -1773,16 +2364,30 @@
     });
 
     document.getElementById("btn-submit-bottom")?.addEventListener("click", () => submitExam(false));
-    document.getElementById("btn-exit-bottom")?.addEventListener("click", () => goToLobby("exams"));
+    document.getElementById("btn-exit-bottom")?.addEventListener("click", () => goToLobby(state.isCurrentRetry ? "retry" : "exams"));
     document.getElementById("btn-finish-review-bottom")?.addEventListener("click", () => {
       state.mode = "submitted";
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-    document.getElementById("btn-retake-bottom")?.addEventListener("click", () => launchExam(state.currentExamId));
+    document.getElementById("btn-retake-bottom")?.addEventListener("click", () => {
+      if (state.isCurrentRetry) {
+        launchRetryExam(state.currentExamTitle, state.currentRetryQuestionIds);
+      } else {
+        launchExam(state.currentExamId);
+      }
+    });
     document.getElementById("btn-back-lobby-top")?.addEventListener("click", () => goToLobby("exams"));
     document.getElementById("btn-back-lobby-bottom")?.addEventListener("click", () => goToLobby("exams"));
-    document.getElementById("btn-open-methods-review")?.addEventListener("click", openMethodsModal);
+    document.getElementById("btn-open-retry-review")?.addEventListener("click", () => goToLobby("retry"));
+    document.getElementById("btn-retry-wrong-review")?.addEventListener("click", () => {
+      const wrongIds = state.questions
+        .filter((q, idx) => state.userAnswers[idx] !== q.correct)
+        .map((q) => q.id);
+      if (wrongIds.length > 0) {
+        launchRetryExam(`Luyện lại câu sai - ${state.currentExamTitle}`, wrongIds);
+      }
+    });
   }
 
   function clearChoice(qIdx) {
@@ -1803,38 +2408,6 @@
         delimiters: [
           { left: "$$", right: "$$", display: true },
           { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false },
-          { left: "$", right: "$", display: false }
-        ],
-        throwOnError: false
-      });
-    }
-  }
-
-  function openMethodsModal() {
-    const modal = document.getElementById("casio-modal");
-    const body = document.getElementById("modal-methods-body");
-    if (!modal || !body) return;
-
-    let html = `
-      <p style="margin-bottom: 14px; color: var(--text-secondary); font-size: 14px;">
-        Để tránh quá tải kiến thức, toàn bộ các câu bấm máy được trong 4 chương chỉ quy về <b>6 phương pháp cố định</b> dưới đây (luôn để máy ở chế độ <b>Radian</b>: <code>SHIFT</code> + <code>MENU</code> + <code>2</code> + <code>2</code>):
-      </p>
-    `;
-    CASIO_METHODS.forEach((m) => {
-      html += `
-        <div class="method-card">
-          <h4>${m.title}</h4>
-          ${m.content}
-        </div>
-      `;
-    });
-    body.innerHTML = html;
-    modal.classList.add("open");
-
-    if (typeof window.renderMathInElement === "function") {
-      window.renderMathInElement(body, {
-        delimiters: [
           { left: "\\(", right: "\\)", display: false },
           { left: "$", right: "$", display: false }
         ],
@@ -1874,14 +2447,14 @@
       goToLobby("exams");
     });
 
-    document.getElementById("nav-casio-btn")?.addEventListener("click", () => {
+    document.getElementById("nav-retry-btn")?.addEventListener("click", () => {
       if (state.mode === "lobby") {
-        state.topTab = "casio";
+        state.topTab = "retry";
         updateTopNavbar();
         renderLobbyView();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (state.mode !== "taking") {
-        openMethodsModal();
+        goToLobby("retry");
       }
     });
 
@@ -1890,20 +2463,10 @@
       saveJson(STORAGE_KEYS.DARK_MODE, state.darkMode);
       applyTheme();
     });
-
-    const modal = document.getElementById("casio-modal");
-    const closeModalBtn = document.getElementById("close-casio-modal-btn");
-    if (closeModalBtn && modal) {
-      closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
-    }
-    if (modal) {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("open");
-      });
-    }
   }
 
   window.addEventListener("DOMContentLoaded", () => {
+    ensureQuestionStatsBackfilled();
     initGlobalUI();
     renderAll();
   });
