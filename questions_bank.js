@@ -1,5 +1,5 @@
-// Ngân hàng câu hỏi Giải tích 1 - 352 câu trọng tâm đề cương + 180 câu biến tấu mới (Tổng 532 câu)
-// Chuẩn hóa 16 phương pháp đồng bộ (Tối đa 1 phương pháp / câu), bỏ mẹo Casio
+// Ngân hàng câu hỏi Giải tích 1 - 352 câu đề cương + 180 câu biến tấu + 228 câu đề cuối kỳ thực tế (Tổng 760 câu)
+// Chuẩn hóa 16 phương pháp đồng bộ (Tối đa 1 phương pháp / câu)
 window.METHOD_CATALOG = [
   {
     "id": "c1_inf_alg",
@@ -8611,6 +8611,3882 @@ window.QUESTION_BANK = [
     ],
     "correct": 0,
     "explanation": "Đặt \\(X = (x + 2)^2\\), bán kính theo \\(X\\) là \\(R_X = 4 \\Leftrightarrow |x + 2| < 2 \\Leftrightarrow x \\in (-4; 0)\\). Tại cả hai biên \\(x = -4\\) và \\(x = 0\\), chuỗi trở thành \\(\\sum\\frac{1}{n+1}\\) (phân kỳ). Vậy miền hội tụ là \\((-4; 0)\\)."
+  },
+  {
+    "id": "CK_001",
+    "chapter": 1,
+    "methodId": "c1_1inf",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 38)",
+    "question": "Giới hạn \\(\\lim_{x \\to 0} \\left(\\frac{\\arctan x}{x}\\right)^{\\frac{1}{\\sin(x^2)}}\\) bằng",
+    "options": [
+      "\\(e^{\\frac{1}{3}}\\)",
+      "\\(1\\)",
+      "\\(e^{-\\frac{1}{3}}\\)",
+      "\\(+\\infty\\)"
+    ],
+    "correct": 2,
+    "explanation": "Giới hạn có dạng \\(1^\\infty\\). Ta viết \\(L = e^A\\) với \\(A = \\lim_{x \\to 0} \\frac{1}{\\sin(x^2)}\\left(\\frac{\\arctan x}{x} - 1\\right)\\). Sử dụng khai triển \\(\\arctan x = x - \\frac{x^3}{3} + o(x^3)\\) và \\(\\sin(x^2) \\sim x^2\\) khi \\(x \\to 0\\), ta được \\(A = \\lim_{x \\to 0} \\frac{-\\frac{x^2}{3} + o(x^2)}{x^2} = -\\frac{1}{3}\\). Vậy \\(L = e^{-\\frac{1}{3}}\\)."
+  },
+  {
+    "id": "CK_002",
+    "chapter": 1,
+    "methodId": "c1_1inf",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 37)",
+    "question": "Giả sử \\(\\lim_{x \\to 0} (\\cos 2x + \\sin x^2)^{\\cot^2 x} = e^A\\). Khẳng định nào sau đây đúng?",
+    "options": [
+      "\\(A = 1\\)",
+      "\\(A = 0\\)",
+      "\\(A = -1\\)",
+      "\\(A = 1/2\\)"
+    ],
+    "correct": 2,
+    "explanation": "Giới hạn có dạng \\(1^\\infty\\) nên \\(A = \\lim_{x \\to 0} \\cot^2 x \\cdot (\\cos 2x + \\sin x^2 - 1)\\).<br>Dùng \\(\\cos 2x - 1 = -2\\sin^2 x\\) và \\(\\cot^2 x = \\frac{\\cos^2 x}{\\sin^2 x}\\):<br>\\(A = \\lim_{x \\to 0} \\cos^2 x \\left(\\frac{\\sin x^2}{\\sin^2 x} - 2\\right) = 1 \\cdot (1 - 2) = -1\\)."
+  },
+  {
+    "id": "CK_003",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 37)",
+    "question": "Tìm \\(k \\in \\mathbb{R}\\) để hàm \\(f(x) = \\begin{cases} \\frac{e^{2x} - 1 - \\sin 2x}{x^3} & \\text{nếu } x < 0 \\\\ k(1 - \\cos\\sqrt{x}) & \\text{nếu } x \\ge 0 \\end{cases}\\) liên tục trên \\(\\mathbb{R}\\):",
+    "options": [
+      "\\(k = 4\\)",
+      "Với mọi \\(k \\in \\mathbb{R}\\)",
+      "Không tồn tại \\(k \\in \\mathbb{R}\\) thỏa mãn",
+      "\\(k = 0\\)"
+    ],
+    "correct": 2,
+    "explanation": "Khai triển Maclaurin khi \\(x \\to 0^-\\): \\(e^{2x} - 1 - \\sin 2x = \\left(2x + 2x^2 + o(x^2)\\right) - \\left(2x + o(x^2)\\right) = 2x^2 + o(x^2)\\). Do đó \\(\\lim_{x \\to 0^-} f(x) = \\lim_{x \\to 0^-} \\frac{2x^2}{x^3} = \\lim_{x \\to 0^-} \\frac{2}{x} = -\\infty\\), trong khi \\(f(0) = 0\\). Vậy không tồn tại \\(k \\in \\mathbb{R}\\) để hàm liên tục tại \\(x = 0\\)."
+  },
+  {
+    "id": "CK_004",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 29)",
+    "question": "Nếu hàm số \\(f(x) = \\frac{e^{4\\sin x} - 1}{\\arctan 2x}\\), \\(x \\ne 0\\), liên tục tại \\(x = 0\\) thì giá trị của \\(f(0)\\) bằng",
+    "options": [
+      "\\(\\frac{1}{2}\\)",
+      "\\(2\\)",
+      "\\(4\\)",
+      "\\(1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Để \\(f(x)\\) liên tục tại \\(x = 0\\) thì \\(f(0) = \\lim_{x \\to 0} \\frac{e^{4\\sin x} - 1}{\\arctan 2x}\\).<br>Khi \\(x \\to 0\\): \\(e^{4\\sin x} - 1 \\sim 4\\sin x \\sim 4x\\) và \\(\\arctan 2x \\sim 2x\\), suy ra \\(f(0) = \\lim_{x \\to 0} \\frac{4x}{2x} = 2\\)."
+  },
+  {
+    "id": "CK_005",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 38)",
+    "question": "Tìm \\(k\\) để hàm \\(f(x) = \\begin{cases} \\dfrac{\\ln(1 + 4x^2)}{\\sin^2 2x} & \\text{nếu } x \\ne 0 \\\\ 2k + 1 & \\text{nếu } x = 0 \\end{cases}\\) liên tục tại \\(x = 0\\)",
+    "options": [
+      "\\(1\\)",
+      "\\(-1/2\\)",
+      "\\(1/2\\)",
+      "\\(0\\)"
+    ],
+    "correct": 3,
+    "explanation": "Khi \\(x \\to 0\\), ta có \\(\\ln(1 + 4x^2) \\sim 4x^2\\) và \\(\\sin^2 2x \\sim (2x)^2 = 4x^2\\), nên \\(\\lim_{x \\to 0} f(x) = \\lim_{x \\to 0} \\frac{4x^2}{4x^2} = 1\\).<br>Hàm số liên tục tại \\(x = 0\\) khi và chỉ khi \\(f(0) = 1 \\Leftrightarrow 2k + 1 = 1 \\Leftrightarrow k = 0\\)."
+  },
+  {
+    "id": "CK_006",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 9)",
+    "question": "Cho \\(f(x)\\) là hàm số xác định tại \\(0\\) và lân cận của \\(0\\). Hàm số \\(f(x)\\) liên tục tại \\(0\\) khi nào?",
+    "options": [
+      "\\(\\lim_{x \\to 0^+} f(x) = \\lim_{x \\to 0^-} f(x) = f(0)\\)",
+      "\\(\\lim_{x \\to 0^-} f(x) = f(0)\\)",
+      "\\(\\lim_{x \\to 0^+} f(x) = f(0)\\)",
+      "\\(\\lim_{x \\to 0} f(x) = 0\\)"
+    ],
+    "correct": 0,
+    "explanation": "Hàm số \\(f(x)\\) liên tục tại \\(x = 0\\) khi và chỉ khi \\(\\lim_{x \\to 0} f(x) = f(0)\\), tương đương \\(\\lim_{x \\to 0^+} f(x) = \\lim_{x \\to 0^-} f(x) = f(0)\\)."
+  },
+  {
+    "id": "CK_007",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 29)",
+    "question": "Hàm số \\(f = \\begin{cases} \\frac{\\ln(1 + x^2 + x)}{\\arctan x} & \\text{nếu } x \\neq 0 \\\\ a & \\text{nếu } x = 0 \\end{cases}\\) liên tục tại \\(x = 0\\) khi \\(a\\) bằng",
+    "options": [
+      "\\(2\\)",
+      "\\(-1\\)",
+      "\\(1\\)",
+      "\\(-2\\)"
+    ],
+    "correct": 2,
+    "explanation": "Khi \\(x \\to 0\\), ta có \\(\\ln(1 + x + x^2) \\sim x + x^2 \\sim x\\) và \\(\\arctan x \\sim x\\), nên \\(\\lim_{x \\to 0} f(x) = \\lim_{x \\to 0} \\frac{x}{x} = 1\\). Để \\(f\\) liên tục tại \\(x = 0\\) thì \\(a = f(0) = \\lim_{x \\to 0} f(x) = 1\\)."
+  },
+  {
+    "id": "CK_008",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 17)",
+    "question": "Hàm số \\(y = \\begin{cases} x^3 - x & : x \\ge 3 \\\\ 2x + k & : x < 3 \\end{cases}\\) liên tục tại \\(x = 3\\) khi \\(k =\\)",
+    "options": [
+      "\\(16\\)",
+      "\\(17\\)",
+      "\\(18\\)",
+      "\\(19\\)"
+    ],
+    "correct": 2,
+    "explanation": "Ta có \\(y(3) = \\lim_{x\\to 3^+} y(x) = 3^3 - 3 = 24\\) và \\(\\lim_{x\\to 3^-} y(x) = 2 \\cdot 3 + k = 6 + k\\). Hàm số liên tục tại \\(x = 3\\) khi và chỉ khi \\(6 + k = 24 \\iff k = 18\\)."
+  },
+  {
+    "id": "CK_009",
+    "chapter": 1,
+    "methodId": "c1_cont",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 20)",
+    "question": "Tìm \\(a\\) để \\(f(x) = \\begin{cases} \\sin x + 1 & : x > 0 \\\\ a + 2x & : x \\le 0 \\end{cases}\\) liên tục.",
+    "options": [
+      "\\(a = 1\\)",
+      "\\(a = 0\\)",
+      "\\(a = 3\\)",
+      "\\(a = -1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Hàm số đã liên tục trên \\((-\\infty, 0)\\) và \\((0, +\\infty)\\). Tại \\(x = 0\\), ta có \\(\\lim_{x\\to 0^+} f(x) = \\sin 0 + 1 = 1\\) và \\(\\lim_{x\\to 0^-} f(x) = f(0) = a\\). Do đó hàm liên tục trên \\(\\mathbb{R}\\) khi và chỉ khi \\(a = 1\\)."
+  },
+  {
+    "id": "CK_010",
+    "chapter": 1,
+    "methodId": "c1_inf_alg",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 18)",
+    "question": "Cho hàm số \\(f(x) = e^x + e^{-x}\\). Khi \\(x \\to -\\infty\\), kết luận nào sau đây đúng?",
+    "options": [
+      "\\(f(x)\\) là một vô cùng bé tương đương với \\(e^{-x}\\)",
+      "\\(f(x)\\) là một vô cùng lớn tương đương với \\(e^{-x}\\)",
+      "\\(f(x)\\) là một vô cùng lớn tương đương với \\(e^x\\)",
+      "\\(f(x)\\) không phải là một vô cùng bé tương đương với \\(e^{-x}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Khi \\(x \\to -\\infty\\), ta có \\(e^x \\to 0\\) và \\(e^{-x} \\to +\\infty\\), nên \\(f(x) \\to +\\infty\\) (là vô cùng lớn). Ngoài ra \\(\\lim_{x \\to -\\infty} \\frac{f(x)}{e^{-x}} = \\lim_{x \\to -\\infty} (e^{2x} + 1) = 1\\), nên \\(f(x)\\) là vô cùng lớn tương đương với \\(e^{-x}\\)."
+  },
+  {
+    "id": "CK_011",
+    "chapter": 1,
+    "methodId": "c1_inf_alg",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 20)",
+    "question": "Giới hạn \\(\\lim_{x \\to -\\infty} (-4x^2 + x)\\) bằng",
+    "options": [
+      "\\(2\\)",
+      "\\(-\\infty\\)",
+      "\\(7\\)",
+      "\\(+\\infty\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đặt nhân tử bậc cao nhất: \\(-4x^2 + x = x^2\\left(-4 + \\frac{1}{x}\\right)\\).<br>Khi \\(x \\to -\\infty\\), \\(x^2 \\to +\\infty\\) và \\(-4 + \\frac{1}{x} \\to -4 < 0\\), nên giới hạn bằng \\(-\\infty\\)."
+  },
+  {
+    "id": "CK_012",
+    "chapter": 1,
+    "methodId": "c1_inf_alg",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 8)",
+    "question": "Giới hạn \\(\\lim_{x \\to 2^-} \\frac{x + 2}{x - 2}\\) bằng",
+    "options": [
+      "\\(+\\infty\\)",
+      "\\(-\\infty\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Khi \\(x \\to 2^-\\), tử số \\(x + 2 \\to 4 > 0\\) và mẫu số \\(x - 2 \\to 0^-\\) (nhận giá trị âm), do đó \\(\\lim_{x \\to 2^-} \\frac{x + 2}{x - 2} = -\\infty\\)."
+  },
+  {
+    "id": "CK_013",
+    "chapter": 1,
+    "methodId": "c1_inf_alg",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 18)",
+    "question": "Giới hạn \\(\\lim_{x \\to +\\infty} x\\left(\\frac{\\pi}{2} - \\arctan x\\right)\\) là một giới hạn vô định dạng",
+    "options": [
+      "\\(0 \\cdot \\infty\\) vì \\(\\lim_{x \\to +\\infty} x = +\\infty\\) và \\(\\lim_{x \\to +\\infty} \\left(\\frac{\\pi}{2} - \\arctan x\\right) = 0\\)",
+      "\\(0 \\cdot \\infty\\) vì \\(\\lim_{x \\to +\\infty} x = 0\\) và \\(\\lim_{x \\to +\\infty} \\left(\\frac{\\pi}{2} - \\arctan x\\right) = -\\infty\\)",
+      "\\(0 \\cdot \\infty\\) vì \\(\\lim_{x \\to 0} x = 0\\) và \\(\\lim_{x \\to 0} \\left(\\frac{\\pi}{2} - \\arctan x\\right) = -\\infty\\)",
+      "Không phải là một giới hạn vô định"
+    ],
+    "correct": 0,
+    "explanation": "Khi \\(x \\to +\\infty\\), ta có \\(\\lim_{x \\to +\\infty} x = +\\infty\\) và \\(\\lim_{x \\to +\\infty} \\arctan x = \\frac{\\pi}{2}\\), suy ra \\(\\lim_{x \\to +\\infty} \\left(\\frac{\\pi}{2} - \\arctan x\\right) = 0\\). Do đó giới hạn có dạng vô định \\(0 \\cdot \\infty\\)."
+  },
+  {
+    "id": "CK_014",
+    "chapter": 1,
+    "methodId": "c1_inf_alg",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 19)",
+    "question": "Giới hạn \\(\\lim_{x \\to 0} (\\tan x)^{\\sin 2x}\\) là một giới hạn vô định dạng",
+    "options": [
+      "\\(\\infty^0\\) vì \\(\\lim_{x \\to 0} \\tan x = \\infty\\) và \\(\\lim_{x \\to 0} \\sin 2x = 0\\)",
+      "\\(1^\\infty\\) vì \\(\\lim_{x \\to 0} \\tan x = 1\\) và \\(\\lim_{x \\to 0} \\sin 2x = \\infty\\)",
+      "\\(0^0\\) vì \\(\\lim_{x \\to 0} \\tan x = 0\\) và \\(\\lim_{x \\to 0} \\sin 2x = 0\\)",
+      "Không phải là một giới hạn vô định"
+    ],
+    "correct": 2,
+    "explanation": "Khi \\(x \\to 0\\), ta có \\(\\lim_{x \\to 0} \\tan x = 0\\) và \\(\\lim_{x \\to 0} \\sin 2x = 0\\), nên giới hạn có dạng vô định \\(0^0\\)."
+  },
+  {
+    "id": "CK_015",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 28)",
+    "question": "Khi \\(x \\to 0\\), hàm \\(f(x) = 1 - \\cos\\sqrt{x} + \\ln(1 + \\sin x)\\) là một vô cùng bé tương đương với vô cùng bé nào dưới đây:",
+    "options": [
+      "\\(\\frac{3x}{2}\\)",
+      "\\(\\sqrt{x} + x\\)",
+      "\\(x\\)",
+      "\\(\\sqrt{x}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Khi \\(x \\to 0^+\\), ta có \\(1 - \\cos\\sqrt{x} = \\frac{x}{2} + o(x)\\) và \\(\\ln(1 + \\sin x) = x + o(x)\\). Cộng hai khai triển được \\(f(x) = \\frac{3x}{2} + o(x) \\sim \\frac{3x}{2}\\)."
+  },
+  {
+    "id": "CK_016",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 29)",
+    "question": "Tìm giới hạn \\(\\lim_{x \\to 0} \\frac{2x}{e^x - e^{-x}}\\)",
+    "options": [
+      "\\(2\\)",
+      "\\(4\\)",
+      "\\(0\\)",
+      "\\(1\\)"
+    ],
+    "correct": 3,
+    "explanation": "Khi \\(x \\to 0\\), ta có \\(e^x - e^{-x} = e^{-x}(e^{2x} - 1) \\sim 1 \\cdot 2x = 2x\\). Suy ra \\(\\lim_{x \\to 0} \\frac{2x}{e^x - e^{-x}} = \\lim_{x \\to 0} \\frac{2x}{2x} = 1\\)."
+  },
+  {
+    "id": "CK_017",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 7)",
+    "question": "Hàm số nào trong các hàm số \\(f(x) = x - \\pi\\) và \\(g(x) = \\sin x\\) là VCB khi \\(x \\to \\pi\\)?",
+    "options": [
+      "Cả \\(f(x)\\) và \\(g(x)\\)",
+      "Chỉ \\(g(x)\\)",
+      "Không có hàm nào",
+      "Chỉ \\(f(x)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Ta có \\(\\lim_{x \\to \\pi} f(x) = \\lim_{x \\to \\pi} (x - \\pi) = 0\\) và \\(\\lim_{x \\to \\pi} g(x) = \\lim_{x \\to \\pi} \\sin x = 0\\), nên cả \\(f(x)\\) và \\(g(x)\\) đều là vô cùng bé khi \\(x \\to \\pi\\)."
+  },
+  {
+    "id": "CK_018",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 18)",
+    "question": "Giới hạn \\(\\lim_{x \\to 0} \\frac{\\arcsin 4x}{2x}\\) bằng",
+    "options": [
+      "\\(-1\\)",
+      "\\(2\\)",
+      "\\(0\\)",
+      "\\(1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Khi \\(x \\to 0\\), sử dụng vô cùng bé tương đương \\(\\arcsin 4x \\sim 4x\\).<br>Do đó \\(\\lim_{x \\to 0} \\frac{\\arcsin 4x}{2x} = \\lim_{x \\to 0} \\frac{4x}{2x} = 2\\)."
+  },
+  {
+    "id": "CK_019",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 19)",
+    "question": "Giới hạn \\(\\lim_{x \\to 0} \\frac{\\sqrt[5]{1 + 10x} - 1}{x}\\) bằng",
+    "options": [
+      "\\(3\\)",
+      "\\(0\\)",
+      "\\(-1\\)",
+      "\\(2\\)"
+    ],
+    "correct": 3,
+    "explanation": "Khi \\(x \\to 0\\), dùng vô cùng bé tương đương \\((1 + u)^\\alpha - 1 \\sim \\alpha u\\):<br>\\(\\sqrt[5]{1 + 10x} - 1 = (1 + 10x)^{1/5} - 1 \\sim \\frac{1}{5} \\cdot 10x = 2x\\).<br>Suy ra \\(\\lim_{x \\to 0} \\frac{\\sqrt[5]{1 + 10x} - 1}{x} = \\lim_{x \\to 0} \\frac{2x}{x} = 2\\)."
+  },
+  {
+    "id": "CK_020",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 28)",
+    "question": "Tìm giới hạn \\(\\lim_{x \\to \\pi} \\frac{\\cos\\frac{x}{2}}{x - \\pi}\\)",
+    "options": [
+      "\\(\\frac{1}{4}\\)",
+      "\\(-\\frac{1}{2}\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đặt \\(t = x - \\pi\\), khi \\(x \\to \\pi\\) thì \\(t \\to 0\\) và \\(\\cos\\frac{x}{2} = \\cos\\left(\\frac{\\pi}{2} + \\frac{t}{2}\\right) = -\\sin\\frac{t}{2} \\sim -\\frac{t}{2}\\).<br>Do đó \\(\\lim_{x \\to \\pi} \\frac{\\cos\\frac{x}{2}}{x - \\pi} = \\lim_{t \\to 0} \\frac{-\\sin\\frac{t}{2}}{t} = \\lim_{t \\to 0} \\frac{-\\frac{t}{2}}{t} = -\\frac{1}{2}\\)."
+  },
+  {
+    "id": "CK_021",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 7)",
+    "question": "Hai VCB \\(f(x)\\) và \\(g(x)\\) được gọi là tương đương khi \\(x \\to a\\) nếu",
+    "options": [
+      "\\(\\lim_{x \\to a} \\frac{f(x)}{g(x)} = 1\\)",
+      "\\(\\lim_{x \\to a} \\frac{f(x)}{g(x)} = -1\\)",
+      "\\(\\lim_{x \\to a} \\frac{f(x)}{g(x)} = 0\\)",
+      "\\(\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\infty\\)"
+    ],
+    "correct": 0,
+    "explanation": "Theo định nghĩa, hai vô cùng bé \\(f(x)\\) và \\(g(x)\\) tương đương khi \\(x \\to a\\) (ký hiệu \\(f(x) \\sim g(x)\\)) nếu \\(\\lim_{x \\to a} \\frac{f(x)}{g(x)} = 1\\)."
+  },
+  {
+    "id": "CK_022",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 37)",
+    "question": "Cho \\(f(x) = (x - 1)\\sin\\frac{1}{x - 1}\\) và \\(g(x) = x - 1\\). Khi \\(x \\to 1\\) thì",
+    "options": [
+      "Hai VCB không so sánh được",
+      "\\(f(x) = o(g(x))\\)",
+      "\\(g(x) = o(f(x))\\)",
+      "\\(f(x) \\sim g(x)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Xét tỉ số \\(\\frac{f(x)}{g(x)} = \\sin\\frac{1}{x - 1}\\). Khi \\(x \\to 1\\), \\(\\sin\\frac{1}{x - 1}\\) dao động trong \\([-1, 1]\\) và không tồn tại giới hạn, do đó hai vô cùng bé không so sánh được với nhau."
+  },
+  {
+    "id": "CK_023",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 8)",
+    "question": "Giới hạn \\(\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x}\\) bằng",
+    "options": [
+      "\\(-1\\)",
+      "\\(0\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Khi \\(x \\to 0\\), sử dụng vô cùng bé tương đương \\(e^{2x} - 1 \\sim 2x\\), suy ra \\(\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x} = \\lim_{x \\to 0} \\frac{2x}{x} = 2\\)."
+  },
+  {
+    "id": "CK_024",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 9)",
+    "question": "Khi \\(x \\to 0\\), VCB \\(1 - \\cos 2x\\) tương đương với",
+    "options": [
+      "\\(-2x^2\\)",
+      "\\(x^2\\)",
+      "\\(4x^2\\)",
+      "\\(2x^2\\)"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng công thức vô cùng bé tương đương \\(1 - \\cos u \\sim \\frac{u^2}{2}\\) khi \\(u \\to 0\\) với \\(u = 2x\\), ta có \\(1 - \\cos 2x \\sim \\frac{(2x)^2}{2} = 2x^2\\)."
+  },
+  {
+    "id": "CK_025",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 12)",
+    "question": "Khi \\(x \\to -\\infty\\), VCL \\((-x^2 + 10x)(2x + 5)\\) tương đương với",
+    "options": [
+      "\\(20x^2\\)",
+      "\\(50x\\)",
+      "\\(-5x^2\\)",
+      "\\(-2x^3\\)"
+    ],
+    "correct": 3,
+    "explanation": "Khi \\(x \\to -\\infty\\), giữ lại số hạng bậc cao nhất trong mỗi đa thức: \\(-x^2 + 10x \\sim -x^2\\) và \\(2x + 5 \\sim 2x\\). Do đó \\((-x^2 + 10x)(2x + 5) \\sim (-x^2)(2x) = -2x^3\\)."
+  },
+  {
+    "id": "CK_026",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 13)",
+    "question": "Giới hạn \\(\\lim_{x\\to 0} \\frac{e^{3x} - 1}{\\sin 4x}\\) bằng",
+    "options": [
+      "\\(+\\infty\\)",
+      "\\(\\frac{3}{4}\\)",
+      "\\(-\\frac{3}{4}\\)",
+      "\\(\\frac{1}{4}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Khi \\(x \\to 0\\), sử dụng VCB tương đương \\(e^{3x} - 1 \\sim 3x\\) và \\(\\sin 4x \\sim 4x\\). Suy ra \\(\\lim_{x\\to 0} \\frac{e^{3x} - 1}{\\sin 4x} = \\lim_{x\\to 0} \\frac{3x}{4x} = \\frac{3}{4}\\)."
+  },
+  {
+    "id": "CK_027",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 18)",
+    "question": "Giới hạn \\(\\lim_{x\\to 0} \\frac{\\sqrt[3]{e^x} - 1}{x}\\) bằng",
+    "options": [
+      "\\(-\\infty\\)",
+      "\\(1\\)",
+      "\\(\\frac{1}{3}\\)",
+      "\\(+\\infty\\)"
+    ],
+    "correct": 2,
+    "explanation": "Khi \\(x \\to 0\\), ta có \\(\\sqrt[3]{e^x} - 1 = e^{x/3} - 1 \\sim \\frac{x}{3}\\). Do đó \\(\\lim_{x\\to 0} \\frac{\\sqrt[3]{e^x} - 1}{x} = \\lim_{x\\to 0} \\frac{x/3}{x} = \\frac{1}{3}\\)."
+  },
+  {
+    "id": "CK_028",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 19)",
+    "question": "Tìm giới hạn \\(\\lim_{x\\to 0} \\frac{e^{x^3} - 1}{2x^2}\\)",
+    "options": [
+      "\\(0\\)",
+      "\\(\\infty\\)",
+      "\\(\\frac{1}{2}\\)",
+      "\\(2\\)"
+    ],
+    "correct": 0,
+    "explanation": "Khi \\(x \\to 0\\), sử dụng VCB tương đương \\(e^{x^3} - 1 \\sim x^3\\). Suy ra \\(\\lim_{x\\to 0} \\frac{e^{x^3} - 1}{2x^2} = \\lim_{x\\to 0} \\frac{x^3}{2x^2} = \\lim_{x\\to 0} \\frac{x}{2} = 0\\)."
+  },
+  {
+    "id": "CK_029",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 5)",
+    "question": "Khi \\(x \\to \\infty\\), VCB \\(1 - \\cos\\frac{2}{x}\\) tương đương với",
+    "options": [
+      "\\(\\frac{2}{x^2}\\)",
+      "\\(x\\)",
+      "\\(-x\\)",
+      "\\(\\frac{1}{2}x^2\\)"
+    ],
+    "correct": 0,
+    "explanation": "Khi \\(x \\to \\infty\\), đặt \\(u = \\frac{2}{x} \\to 0\\). Áp dụng VCB tương đương \\(1 - \\cos u \\sim \\frac{u^2}{2}\\), ta được \\(1 - \\cos\\frac{2}{x} \\sim \\frac{1}{2}\\left(\\frac{2}{x}\\right)^2 = \\frac{2}{x^2}\\)."
+  },
+  {
+    "id": "CK_030",
+    "chapter": 1,
+    "methodId": "c1_vcb",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 6)",
+    "question": "Khi \\(x \\to 0^+\\), VCB \\(1 - \\cos\\sqrt{x}\\) tương đương với",
+    "options": [
+      "\\(1 - x\\)",
+      "\\(x\\)",
+      "\\(\\frac{x}{2}\\)",
+      "\\(\\frac{x^2}{2}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Khi \\(x \\to 0^+\\), đặt \\(u = \\sqrt{x} \\to 0\\). Áp dụng VCB tương đương \\(1 - \\cos u \\sim \\frac{u^2}{2}\\), ta được \\(1 - \\cos\\sqrt{x} \\sim \\frac{(\\sqrt{x})^2}{2} = \\frac{x}{2}\\)."
+  },
+  {
+    "id": "CK_031",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 17)",
+    "question": "Vi phân của hàm số \\(y = 3x^2\\cos(x + 1)\\) là",
+    "options": [
+      "\\(dy = [6x\\cos(x + 1) + 3x^2\\sin(x + 1)]\\,dx\\)",
+      "\\(dy = [6x\\cos(x + 1) - 3x^2\\sin(x + 1)]\\,dx\\)",
+      "\\(dy = 6x\\sin(x + 1)\\,dx\\)",
+      "\\(dy = [6x + \\sin(2x + 1)]\\,dx\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng quy tắc đạo hàm tích: \\(y' = (3x^2)'\\cos(x + 1) + 3x^2[\\cos(x + 1)]' = 6x\\cos(x + 1) - 3x^2\\sin(x + 1)\\). Suy ra \\(dy = [6x\\cos(x + 1) - 3x^2\\sin(x + 1)]\\,dx\\)."
+  },
+  {
+    "id": "CK_032",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 35)",
+    "question": "Cho \\(y = (x - 1)(x - 2)(x - 3)\\dots(x - 2024)\\). Tính \\(y'(1000)\\)",
+    "options": [
+      "\\(y'(1000) = -1000! \\cdot 1024!\\)",
+      "\\(y'(1000) = -999! \\cdot 1024!\\)",
+      "\\(y'(1000) = 1000! \\cdot 1024!\\)",
+      "\\(y'(1000) = 999! \\cdot 1024!\\)"
+    ],
+    "correct": 3,
+    "explanation": "Viết \\(y(x) = (x - 1000)g(x)\\) với \\(g(x) = \\prod_{k=1,\\, k \\neq 1000}^{2024} (x - k)\\). Suy ra \\(y'(1000) = g(1000) = (999 \\cdot 998 \\cdots 1) \\cdot [(-1)(-2)\\cdots(-1024)] = 999! \\cdot (-1)^{1024} \\cdot 1024! = 999! \\cdot 1024!\\)."
+  },
+  {
+    "id": "CK_033",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 36)",
+    "question": "Cho \\(y = (x - 1)(x - 2)(x - 3)\\dots(x - 99)(x - 100)\\ln(1 - x\\sin x)\\) thì \\(y'(0) =\\)",
+    "options": [
+      "\\(0\\)",
+      "\\(100!\\)",
+      "\\(99!\\)",
+      "\\(98!\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đặt \\(P(x) = (x - 1)(x - 2)\\dots(x - 100)\\) và \\(g(x) = \\ln(1 - x\\sin x)\\). Ta có \\(y'(x) = P'(x)g(x) + P(x)g'(x)\\). Tại \\(x = 0\\): \\(g(0) = \\ln 1 = 0\\) và \\(g'(0) = \\left.\\frac{-(\\sin x + x\\cos x)}{1 - x\\sin x}\\right|_{x=0} = 0\\). Vậy \\(y'(0) = 0\\)."
+  },
+  {
+    "id": "CK_034",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 6)",
+    "question": "Vi phân của hàm số \\(y = \\arcsin(1 - 3x)\\) là",
+    "options": [
+      "\\(dy = \\frac{-3}{\\sqrt{1 + (1 - 3x)^2}}\\,dx\\)",
+      "\\(dy = \\frac{3}{\\sqrt{1 - (1 - 3x)^2}}\\,dx\\)",
+      "\\(dy = \\frac{-3}{\\sqrt{1 - (1 - 3x)^2}}\\,dx\\)",
+      "\\(dy = \\frac{-3}{1 - (1 - 3x)^2}\\,dx\\)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức \\((\\arcsin u)' = \\frac{u'}{\\sqrt{1 - u^2}}\\) với \\(u = 1 - 3x\\), ta được \\(dy = y'\\,dx = \\frac{(1 - 3x)'}{\\sqrt{1 - (1 - 3x)^2}}\\,dx = \\frac{-3}{\\sqrt{1 - (1 - 3x)^2}}\\,dx\\)."
+  },
+  {
+    "id": "CK_035",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 15)",
+    "question": "Cho \\(f(x) = \\frac{1}{x^2 + 2}\\). Giá trị \\(f'(1)\\) bằng",
+    "options": [
+      "\\(-\\frac{2}{9}\\)",
+      "\\(\\frac{2}{9}\\)",
+      "\\(-\\frac{2}{3}\\)",
+      "\\(\\frac{2}{3}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Ta có \\(f'(x) = -\\frac{(x^2 + 2)'}{(x^2 + 2)^2} = -\\frac{2x}{(x^2 + 2)^2}\\).<br>Thay \\(x = 1\\) được \\(f'(1) = -\\frac{2 \\cdot 1}{(1 + 2)^2} = -\\frac{2}{9}\\)."
+  },
+  {
+    "id": "CK_036",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 26)",
+    "question": "Cho \\(y = |e^{2x}(x + 3)|\\). Khẳng định nào sau đây đúng?",
+    "options": [
+      "\\(y'_-(-3) = e^{-6}\\); \\(y'_+(-3) = -e^{-6}\\)",
+      "\\(y'_-(-3) = -e^{-6}\\); \\(y'_+(-3) = e^{-6}\\)",
+      "\\(y'(-3) = 0\\)",
+      "\\(y'(-3) = e^{-6}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Vì \\(e^{2x} > 0\\) với mọi \\(x\\) nên \\(y(x) = e^{2x}|x + 3|\\) và \\(y(-3) = 0\\).<br>Tính đạo hàm một phía tại \\(x = -3\\):<br>\\(y'_-(-3) = \\lim_{x \\to -3^-} \\frac{-e^{2x}(x + 3)}{x + 3} = -e^{-6}\\), và \\(y'_+(-3) = \\lim_{x \\to -3^+} \\frac{e^{2x}(x + 3)}{x + 3} = e^{-6}\\)."
+  },
+  {
+    "id": "CK_037",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 36)",
+    "question": "Cho hàm số \\(f(x) = \\begin{cases} \\dfrac{\\ln(1 + 2x^3 + 3x\\sin x)}{\\arctan x} & \\text{nếu } x > 0 \\\\ ax + b & \\text{nếu } x \\le 0 \\end{cases}\\). Tìm \\(a, b\\) để \\(f(x)\\) có đạo hàm tại \\(x = 0\\).",
+    "options": [
+      "\\(a = 3\\) và \\(b = 0\\)",
+      "\\(a = 2\\) và \\(b = 3\\)",
+      "\\(a = 2\\) và \\(b = 0\\)",
+      "\\(a = 5\\) và \\(b = 2\\)"
+    ],
+    "correct": 0,
+    "explanation": "Khi \\(x \\to 0^+\\), ta có \\(2x^3 + 3x\\sin x \\sim 3x^2\\), nên \\(\\ln(1 + 2x^3 + 3x\\sin x) \\sim 3x^2\\) và \\(\\arctan x \\sim x\\).<br>Để \\(f\\) liên tục tại \\(0\\): \\(f(0) = \\lim_{x \\to 0^+} f(x) \\Leftrightarrow b = \\lim_{x \\to 0^+} \\frac{3x^2}{x} = 0\\).<br>Với \\(b = 0\\), ta có \\(f'_-(0) = a\\) và \\(f'_+(0) = \\lim_{x \\to 0^+} \\frac{f(x) - 0}{x} = \\lim_{x \\to 0^+} \\frac{3x^2}{x^2} = 3\\). Để \\(f\\) khả vi tại \\(0\\) thì \\(a = 3\\), \\(b = 0\\)."
+  },
+  {
+    "id": "CK_038",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 5)",
+    "question": "Nếu \\(y = e^{2 - x^3}\\) thì đạo hàm của \\(y\\) là",
+    "options": [
+      "\\(y' = -3x^2 e^{2 - x^3}\\)",
+      "\\(y' = 3x^2 e^{2 - x^3}\\)",
+      "\\(y' = e^{2 - x^3}\\)",
+      "\\(y' = (2 - x^3)e^{x^3}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng quy tắc đạo hàm hàm hợp \\((e^u)' = u' e^u\\) với \\(u = 2 - x^3\\):<br>\\(y' = (2 - x^3)' e^{2 - x^3} = -3x^2 e^{2 - x^3}\\)."
+  },
+  {
+    "id": "CK_039",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 6)",
+    "question": "Vi phân của hàm số \\(y = \\cos\\left(\\frac{\\pi}{2} - 2x\\right)\\) tại \\(x = 0\\) là",
+    "options": [
+      "\\(dy(0) = -2dx\\)",
+      "\\(dy(0) = dx\\)",
+      "\\(dy(0) = -dx\\)",
+      "\\(dy(0) = 2dx\\)"
+    ],
+    "correct": 3,
+    "explanation": "Ta có \\(y = \\cos\\left(\\frac{\\pi}{2} - 2x\\right) = \\sin 2x \\Rightarrow y'(x) = 2\\cos 2x\\).<br>Tại \\(x = 0\\): \\(y'(0) = 2\\cos 0 = 2\\), nên \\(dy(0) = y'(0)\\,dx = 2dx\\)."
+  },
+  {
+    "id": "CK_040",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 16)",
+    "question": "Hệ số góc \\(k\\) của tiếp tuyến của đường cong \\(y = 5^{\\ln x}\\) tại điểm có hoành độ bằng \\(1\\) là:",
+    "options": [
+      "\\(k = y'(1) = 5\\ln 5\\)",
+      "\\(k = y'(1) = 5\\)",
+      "\\(k = y(1) = 1\\)",
+      "\\(k = y'(1) = \\ln 5\\)"
+    ],
+    "correct": 3,
+    "explanation": "Ta có \\(y'(x) = 5^{\\ln x} \\cdot \\ln 5 \\cdot (\\ln x)' = \\frac{5^{\\ln x}\\ln 5}{x}\\). Hệ số góc của tiếp tuyến tại \\(x = 1\\) là \\(k = y'(1) = \\frac{5^{\\ln 1}\\ln 5}{1} = \\ln 5\\)."
+  },
+  {
+    "id": "CK_041",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 17)",
+    "question": "Đạo hàm của hàm số \\(y = \\ln(x^2 + 1) + \\arctan x\\) là",
+    "options": [
+      "\\(y' = \\frac{2x}{x^2 + 1} + \\frac{1}{1 - x^2}\\)",
+      "\\(y' = \\frac{2}{x^2 + 1}\\)",
+      "\\(y' = \\frac{2x}{x^2 + 1} + \\frac{1}{\\sqrt{1 - x^2}}\\)",
+      "\\(y' = \\frac{2x + 1}{x^2 + 1}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng quy tắc đạo hàm tổng và hàm hợp: \\(y' = \\frac{(x^2 + 1)'}{x^2 + 1} + \\frac{1}{1 + x^2} = \\frac{2x}{x^2 + 1} + \\frac{1}{x^2 + 1} = \\frac{2x + 1}{x^2 + 1}\\)."
+  },
+  {
+    "id": "CK_042",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 26)",
+    "question": "Tính đạo hàm của hàm số \\(y = x^{3x^2}\\).",
+    "options": [
+      "\\(y' = 3x^{3x^2}(2\\ln x + x)\\)",
+      "\\(y' = 3x^{3x^2 + 1}(2\\ln x + 1)\\)",
+      "\\(y' = 3x^{3x^2 + 1}(2\\ln x + x)\\)",
+      "\\(y' = 3x^{3x^2}(2\\ln x + 1)\\)"
+    ],
+    "correct": 1,
+    "explanation": "Lấy logarit hai vế: \\(\\ln y = 3x^2\\ln x\\). Đạo hàm hai vế theo \\(x\\): \\(\\frac{y'}{y} = 6x\\ln x + 3x^2 \\cdot \\frac{1}{x} = 3x(2\\ln x + 1)\\). Suy ra \\(y' = 3x \\cdot x^{3x^2}(2\\ln x + 1) = 3x^{3x^2 + 1}(2\\ln x + 1)\\)."
+  },
+  {
+    "id": "CK_043",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 27)",
+    "question": "Tính \\(f'(0)\\) của hàm số \\(f(x) = \\begin{cases} x^2\\sin\\frac{1}{x} & \\text{nếu } x \\neq 0 \\\\ 0 & \\text{nếu } x = 0 \\end{cases}\\)",
+    "options": [
+      "\\(f'(0) = 1\\)",
+      "\\(f'(0) = 2\\)",
+      "\\(f(x)\\) không có đạo hàm tại \\(x = 0\\)",
+      "\\(f'(0) = 0\\)"
+    ],
+    "correct": 3,
+    "explanation": "Theo định nghĩa đạo hàm tại \\(x = 0\\): \\(f'(0) = \\lim_{x \\to 0} \\frac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0} \\frac{x^2\\sin\\frac{1}{x}}{x} = \\lim_{x \\to 0} x\\sin\\frac{1}{x} = 0\\) (vì \\(x \\to 0\\) và \\(\\left|\\sin\\frac{1}{x}\\right| \\le 1\\))."
+  },
+  {
+    "id": "CK_044",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 4)",
+    "question": "Cho hàm số \\(y = \\frac{2}{x - 1}\\). Tính \\(y'(0)\\)",
+    "options": [
+      "\\(y'(0) = -1\\)",
+      "\\(y'(0) = 0\\)",
+      "\\(y'(0) = -2\\)",
+      "\\(y'(0) = 2\\)"
+    ],
+    "correct": 2,
+    "explanation": "Ta có \\(y'(x) = -\\frac{2}{(x - 1)^2}\\). Thay \\(x = 0\\) vào được \\(y'(0) = -\\frac{2}{(0 - 1)^2} = -2\\)."
+  },
+  {
+    "id": "CK_045",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 5)",
+    "question": "Khẳng định nào sau đây là đúng?",
+    "options": [
+      "\\((\\arctan 2x)' = -\\frac{2}{\\sqrt{1 + 4x^2}}\\)",
+      "\\((\\arctan 2x)' = -\\frac{2}{1 + 4x^2}\\)",
+      "\\((\\arctan 2x)' = \\frac{2}{1 + 4x^2}\\)",
+      "\\((\\arctan 2x)' = \\frac{2}{\\sqrt{1 + 4x^2}}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức đạo hàm hàm hợp \\((\\arctan u)' = \\frac{u'}{1 + u^2}\\) với \\(u = 2x\\), ta được \\((\\arctan 2x)' = \\frac{(2x)'}{1 + (2x)^2} = \\frac{2}{1 + 4x^2}\\)."
+  },
+  {
+    "id": "CK_046",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 6)",
+    "question": "Khẳng định nào sau đây không đúng?",
+    "options": [
+      "\\((x^3)' = 3x^2\\)",
+      "\\((\\sin 3x)' = 3\\cos 3x\\)",
+      "\\((e^{3x})' = 3e^{3x}\\)",
+      "\\((\\sin 3x)' = -3\\cos 3x\\)"
+    ],
+    "correct": 3,
+    "explanation": "Ta có \\((\\sin 3x)' = (3x)' \\cos 3x = 3\\cos 3x\\), do đó khẳng định \\((\\sin 3x)' = -3\\cos 3x\\) là sai."
+  },
+  {
+    "id": "CK_047",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu #18)",
+    "question": "Nếu \\(f(x) = \\sqrt{1 - \\cos x}\\) thì \\(f'_+(0)\\) và \\(f'_-(0)\\) lần lượt bằng",
+    "options": [
+      "\\(\\frac{1}{2}\\) và \\(1\\)",
+      "\\(-1\\) và \\(1\\)",
+      "\\(\\frac{\\sqrt{2}}{2}\\) và \\(\\frac{\\sqrt{2}}{2}\\)",
+      "\\(\\frac{\\sqrt{2}}{2}\\) và \\(-\\frac{\\sqrt{2}}{2}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Ta có \\(f(x) = \\sqrt{2\\sin^2\\frac{x}{2}} = \\sqrt{2}\\left|\\sin\\frac{x}{2}\\right|\\) và \\(f(0) = 0\\). Tính đạo hàm một phía: \\(f'_+(0) = \\lim_{x\\to 0^+} \\frac{\\sqrt{2}\\sin\\frac{x}{2}}{x} = \\frac{\\sqrt{2}}{2}\\) và \\(f'_-(0) = \\lim_{x\\to 0^-} \\frac{-\\sqrt{2}\\sin\\frac{x}{2}}{x} = -\\frac{\\sqrt{2}}{2}\\)."
+  },
+  {
+    "id": "CK_048",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 1)",
+    "question": "Công thức đạo hàm nào sau đây đúng?",
+    "options": [
+      "\\((\\cot x)' = \\frac{1}{\\cos^2 x}\\)",
+      "\\((\\sqrt{x})' = -\\frac{1}{\\sqrt{x}}\\)",
+      "\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\)",
+      "\\(\\left(\\frac{1}{x}\\right)' = \\frac{1}{x^2}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức đạo hàm hàm lũy thừa \\((x^\\alpha)' = \\alpha x^{\\alpha - 1}\\), ta có \\(\\left(\\frac{1}{x}\\right)' = (x^{-1})' = -x^{-2} = -\\frac{1}{x^2}\\)."
+  },
+  {
+    "id": "CK_049",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 10)",
+    "question": "Nếu \\(f(x) = \\tan(e^x - 1)\\) thì \\(f'(0) = ?\\)",
+    "options": [
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(\\frac{1}{2}\\)",
+      "\\(-1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng đạo hàm hàm hợp: \\(f'(x) = \\frac{(e^x - 1)'}{\\cos^2(e^x - 1)} = \\frac{e^x}{\\cos^2(e^x - 1)}\\). Thay \\(x = 0\\) ta được \\(f'(0) = \\frac{e^0}{\\cos^2 0} = 1\\)."
+  },
+  {
+    "id": "CK_050",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 14)",
+    "question": "Nếu \\(f(x) = \\begin{cases} x^2 & \\text{nếu } x > 0 \\\\ -x^2 & \\text{nếu } x \\le 0 \\end{cases}\\) thì \\(f'(0) = ?\\)",
+    "options": [
+      "\\(-2\\)",
+      "\\(0\\)",
+      "Không tồn tại",
+      "\\(2\\)"
+    ],
+    "correct": 1,
+    "explanation": "Ta có \\(f(0) = 0\\). Tính các đạo hàm một phía tại \\(x = 0\\): \\(f'_+(0) = \\lim_{x\\to 0^+} \\frac{x^2 - 0}{x} = 0\\) và \\(f'_-(0) = \\lim_{x\\to 0^-} \\frac{-x^2 - 0}{x} = 0\\). Vì \\(f'_+(0) = f'_-(0) = 0\\) nên \\(f'(0) = 0\\)."
+  },
+  {
+    "id": "CK_051",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 16)",
+    "question": "Nếu \\(y = \\ln\\left|x + \\sqrt{x^2 - 1}\\right|\\) thì \\(dy = ?\\)",
+    "options": [
+      "\\(dy = \\frac{1}{\\left|x + \\sqrt{x^2 - 1}\\right|}\\,dx\\)",
+      "\\(dy = \\frac{1}{\\sqrt{x^2 - 1}}\\,dx\\)",
+      "\\(dy = \\frac{1}{\\ln\\left|x + \\sqrt{x^2 - 1}\\right|}\\,dx\\)",
+      "\\(dy = \\frac{1}{x + \\sqrt{x^2 - 1}}\\,dx\\)"
+    ],
+    "correct": 1,
+    "explanation": "Tính đạo hàm: \\(y' = \\frac{1 + \\frac{x}{\\sqrt{x^2 - 1}}}{x + \\sqrt{x^2 - 1}} = \\frac{\\sqrt{x^2 - 1} + x}{\\sqrt{x^2 - 1}\\left(x + \\sqrt{x^2 - 1}\\right)} = \\frac{1}{\\sqrt{x^2 - 1}}\\). Vậy vi phân cấp một là \\(dy = y'\\,dx = \\frac{1}{\\sqrt{x^2 - 1}}\\,dx\\)."
+  },
+  {
+    "id": "CK_052",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 7)",
+    "question": "Cho hàm \\(f(x) = (x^2 + 1)^3\\), khi đó \\(f'(x)\\) bằng",
+    "options": [
+      "\\(6x(x^2 + 1)^2\\)",
+      "\\(3(x^2 + 1)^2\\)",
+      "\\(6x^5\\)",
+      "\\(2x(x^2 + 1)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng quy tắc đạo hàm hàm hợp \\((u^3)' = 3u^2 u'\\) với \\(u = x^2 + 1\\), ta có \\(f'(x) = 3(x^2 + 1)^2 \\cdot (x^2 + 1)' = 3(x^2 + 1)^2 \\cdot 2x = 6x(x^2 + 1)^2\\)."
+  },
+  {
+    "id": "CK_053",
+    "chapter": 2,
+    "methodId": "c2_deriv_diff",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 8)",
+    "question": "Nếu \\(f(x) = \\arctan x + 2\\arcsin 2x\\) thì \\(f'(0) = ?\\)",
+    "options": [
+      "\\(\\frac{1}{2}\\)",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(5\\)"
+    ],
+    "correct": 3,
+    "explanation": "Tính đạo hàm: \\(f'(x) = \\frac{1}{1 + x^2} + 2 \\cdot \\frac{(2x)'}{\\sqrt{1 - (2x)^2}} = \\frac{1}{1 + x^2} + \\frac{4}{\\sqrt{1 - 4x^2}}\\). Thay \\(x = 0\\) ta được \\(f'(0) = 1 + 4 = 5\\)."
+  },
+  {
+    "id": "CK_054",
+    "chapter": 2,
+    "methodId": "c2_high_deriv",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 17)",
+    "question": "Tìm đạo hàm cấp 2 của hàm số \\(y = x e^x\\)?",
+    "options": [
+      "\\(y'' = x e^x\\)",
+      "\\(y'' = (x + 2)e^x\\)",
+      "\\(y'' = 2x e^x\\)",
+      "\\(y'' = 0\\)"
+    ],
+    "correct": 1,
+    "explanation": "Tính đạo hàm lần lượt: \\(y' = e^x + x e^x = (x + 1)e^x\\).<br>Suy ra \\(y'' = e^x + (x + 1)e^x = (x + 2)e^x\\)."
+  },
+  {
+    "id": "CK_055",
+    "chapter": 2,
+    "methodId": "c2_high_deriv",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 27)",
+    "question": "Cho \\(y = e^{-3x}\\) thì \\(y^{(100)}(-1)\\) nhận giá trị bằng:",
+    "options": [
+      "\\(3^{100} e^3\\)",
+      "\\(-3^{100} e^3\\)",
+      "\\(3^{100} e\\)",
+      "\\((-3)^{100} e^{-3}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng công thức đạo hàm cấp \\(n\\): \\((e^{ax})^{(n)} = a^n e^{ax}\\), ta có \\(y^{(n)}(x) = (-3)^n e^{-3x}\\).<br>Thay \\(n = 100\\) và \\(x = -1\\): \\(y^{(100)}(-1) = (-3)^{100} e^{-3(-1)} = 3^{100} e^3\\)."
+  },
+  {
+    "id": "CK_056",
+    "chapter": 2,
+    "methodId": "c2_high_deriv",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 35)",
+    "question": "Cho \\(y = x^2 \\cos 2x\\) thì \\(y^{(100)}(0) =\\)",
+    "options": [
+      "\\(2^{98}\\)",
+      "\\(2^{100}\\)",
+      "\\(9900 \\cdot 2^{98}\\)",
+      "\\(-9900 \\cdot 2^{98}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng công thức Leibniz với \\(u = x^2\\), \\(v = \\cos 2x\\). Vì \\(u(0) = u'(0) = 0\\), \\(u''(0) = 2\\) và \\(u^{(k)}(0) = 0\\) với mọi \\(k \\ge 3\\), tại \\(x = 0\\) chỉ còn số hạng \\(k = 2\\):<br>\\(y^{(100)}(0) = C_{100}^2 u''(0) v^{(98)}(0) = 4950 \\cdot 2 \\cdot 2^{98} \\cos\\left(98 \\cdot \\frac{\\pi}{2}\\right) = 9900 \\cdot 2^{98} \\cos 49\\pi = -9900 \\cdot 2^{98}\\)."
+  },
+  {
+    "id": "CK_057",
+    "chapter": 2,
+    "methodId": "c2_high_deriv",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 15)",
+    "question": "Tính đạo hàm cấp 2 của hàm số \\(y = \\sin x - 3x^5\\).",
+    "options": [
+      "\\(y'' = -\\cos x - 15x^4\\)",
+      "\\(y'' = -\\sin x - 60x^3\\)",
+      "\\(y'' = \\sin x - 60x^3\\)",
+      "\\(y'' = \\cos x - 15x^4\\)"
+    ],
+    "correct": 1,
+    "explanation": "Ta tính lần lượt \\(y' = \\cos x - 15x^4\\), suy ra \\(y'' = (\\cos x - 15x^4)' = -\\sin x - 60x^3\\)."
+  },
+  {
+    "id": "CK_058",
+    "chapter": 2,
+    "methodId": "c2_high_deriv",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 9)",
+    "question": "Nếu \\(f(x) = e^{x^2}\\) thì \\(f''(x) = ?\\)",
+    "options": [
+      "\\(2(1 + 2x)e^{x^2}\\)",
+      "\\((1 + 2x^2)e^{x^2}\\)",
+      "\\(4x^2 e^{x^2}\\)",
+      "\\(2(1 + 2x^2)e^{x^2}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Tính đạo hàm cấp một: \\(f'(x) = (x^2)' e^{x^2} = 2x e^{x^2}\\). Lấy đạo hàm lần nữa theo quy tắc tích: \\(f''(x) = (2x)' e^{x^2} + 2x \\cdot 2x e^{x^2} = 2(1 + 2x^2)e^{x^2}\\)."
+  },
+  {
+    "id": "CK_059",
+    "chapter": 2,
+    "methodId": "c2_lhop_taylor",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 30)",
+    "question": "Giới hạn \\(\\lim_{x \\to 0} \\frac{\\ln(1 - x) + x}{x^2}\\) bằng",
+    "options": [
+      "\\(\\frac{1}{2}\\)",
+      "\\(2\\)",
+      "\\(-2\\)",
+      "\\(-\\frac{1}{2}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Khai triển Maclaurin đến cấp \\(2\\): \\(\\ln(1 - x) = -x - \\frac{x^2}{2} + o(x^2)\\). Do đó \\(\\lim_{x \\to 0} \\frac{\\ln(1 - x) + x}{x^2} = \\lim_{x \\to 0} \\frac{-\\frac{x^2}{2} + o(x^2)}{x^2} = -\\frac{1}{2}\\)."
+  },
+  {
+    "id": "CK_060",
+    "chapter": 2,
+    "methodId": "c2_lhop_taylor",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 28)",
+    "question": "Giới hạn \\(\\lim_{x \\to +\\infty} \\frac{(\\ln x)^2}{x}\\) bằng",
+    "options": [
+      "\\(0\\)",
+      "\\(-1\\)",
+      "\\(+\\infty\\)",
+      "\\(1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Giới hạn có dạng \\(\\frac{\\infty}{\\infty}\\). Áp dụng quy tắc L'Hôpital hai lần: \\(\\lim_{x \\to +\\infty} \\frac{(\\ln x)^2}{x} = \\lim_{x \\to +\\infty} \\frac{2\\ln x}{x} = \\lim_{x \\to +\\infty} \\frac{2}{x} = 0\\)."
+  },
+  {
+    "id": "CK_061",
+    "chapter": 2,
+    "methodId": "c2_lhop_taylor",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 11)",
+    "question": "Áp dụng quy tắc L'Hôpital, giới hạn \\(\\lim_{x\\to 0} \\frac{e^{2x} - 1}{x^3} =\\)",
+    "options": [
+      "\\(\\lim_{x\\to 0} \\frac{e^{2x} - 1}{3x^2}\\)",
+      "\\(\\lim_{x\\to 0} \\frac{2e^{2x}}{3x^2}\\)",
+      "\\(\\lim_{x\\to 0} \\frac{e^{2x}}{x^3}\\)",
+      "\\(\\lim_{x\\to 0} \\frac{2e^{2x}}{x^2}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Giới hạn có dạng vô định \\(\\frac{0}{0}\\) khi \\(x \\to 0\\). Áp dụng quy tắc L'Hôpital bằng cách lấy đạo hàm riêng tử số và mẫu số: \\(\\lim_{x\\to 0} \\frac{e^{2x} - 1}{x^3} = \\lim_{x\\to 0} \\frac{(e^{2x} - 1)'}{(x^3)'} = \\lim_{x\\to 0} \\frac{2e^{2x}}{3x^2}\\)."
+  },
+  {
+    "id": "CK_062",
+    "chapter": 2,
+    "methodId": "c2_param_imp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 16)",
+    "question": "Tìm đạo hàm \\(y'(x)\\) của hàm \\(y = y(x)\\) được cho bởi phương trình tham số \\(x = \\sin t\\), \\(y = \\cos^2 t\\)?",
+    "options": [
+      "\\(y'(x) = -2\\sin 2t\\)",
+      "\\(y'(x) = -2\\sin t\\)",
+      "\\(y'(x) = 2\\sin 2t\\)",
+      "\\(y'(x) = 2\\sin t\\)"
+    ],
+    "correct": 1,
+    "explanation": "Ta có \\(x'(t) = \\cos t\\) và \\(y'(t) = -2\\cos t\\sin t\\). Do đó \\(y'(x) = \\frac{y'(t)}{x'(t)} = \\frac{-2\\cos t\\sin t}{\\cos t} = -2\\sin t\\)."
+  },
+  {
+    "id": "CK_063",
+    "chapter": 2,
+    "methodId": "c2_param_imp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 16)",
+    "question": "Tính đạo hàm của hàm số \\(y = y(x)\\) cho bởi phương trình tham số \\(x = 2\\cos t\\), \\(y = 3\\sin t\\), \\(t \\in (0, \\pi)\\).",
+    "options": [
+      "\\(y'(x) = \\frac{3}{2}\\cot t\\)",
+      "\\(y'(x) = \\frac{2}{3}\\tan t\\)",
+      "\\(y'(x) = -\\frac{2}{3}\\tan t\\)",
+      "\\(y'(x) = -\\frac{3}{2}\\cot t\\)"
+    ],
+    "correct": 3,
+    "explanation": "Ta có \\(x'(t) = -2\\sin t \\ne 0\\) trên \\((0, \\pi)\\) và \\(y'(t) = 3\\cos t\\).<br>Suy ra \\(y'(x) = \\frac{y'(t)}{x'(t)} = \\frac{3\\cos t}{-2\\sin t} = -\\frac{3}{2}\\cot t\\)."
+  },
+  {
+    "id": "CK_064",
+    "chapter": 2,
+    "methodId": "c2_param_imp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 4)",
+    "question": "Đạo hàm \\(y'(x)\\) của hàm \\(y = y(x)\\) cho bởi phương trình tham số \\(x = x(t)\\), \\(y = y(t)\\) được xác định bởi công thức sau:",
+    "options": [
+      "\\(y'(x) = \\frac{y'(t)}{x'(t)}\\)",
+      "\\(y'(x) = y'(t) + x'(t)\\)",
+      "\\(y'(x) = y'(t)\\)",
+      "\\(y'(x) = y'(t)x'(t)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Theo công thức đạo hàm của hàm số cho bởi phương trình tham số (với \\(x'(t) \\ne 0\\)), ta có \\(y'(x) = \\frac{dy}{dx} = \\frac{y'(t)}{x'(t)}\\)."
+  },
+  {
+    "id": "CK_065",
+    "chapter": 2,
+    "methodId": "c2_param_imp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2633 (Câu 15)",
+    "question": "Cho hàm \\(y(x)\\) cho bởi tham số \\(\\begin{cases} x = t^2 e^t \\\\ y = (t^3 - 1)e^t \\end{cases}\\) thì \\(y'(x) = ?\\)",
+    "options": [
+      "\\(\\frac{3t}{2e^t}\\)",
+      "\\(\\frac{t^3 + 2t^2 - t}{t^2 - 1}\\)",
+      "\\(\\frac{t^3 + 3t^2 - 1}{t^2 + 2t}\\)",
+      "\\(\\frac{t^3 - 1}{t^2}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Tính đạo hàm theo tham số \\(t\\): \\(x'_t = (t^2 + 2t)e^t\\) và \\(y'_t = (t^3 + 3t^2 - 1)e^t\\). Suy ra \\(y'(x) = \\frac{y'_t}{x'_t} = \\frac{(t^3 + 3t^2 - 1)e^t}{(t^2 + 2t)e^t} = \\frac{t^3 + 3t^2 - 1}{t^2 + 2t}\\)."
+  },
+  {
+    "id": "CK_066",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 25)",
+    "question": "Tích phân suy rộng \\(I = \\int_{1}^{+\\infty} \\frac{x^\\alpha\\,dx}{x^{20} + x + 1}\\) hội tụ khi",
+    "options": [
+      "\\(\\alpha < 19\\)",
+      "\\(\\alpha < 20\\)",
+      "\\(\\alpha \\le 19\\)",
+      "\\(\\alpha > 18\\)"
+    ],
+    "correct": 0,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\([1, +\\infty)\\). Khi \\(x \\to +\\infty\\), \\(\\frac{x^\\alpha}{x^{20} + x + 1} \\sim \\frac{x^\\alpha}{x^{20}} = \\frac{1}{x^{20 - \\alpha}}\\). Theo tiêu chuẩn so sánh tích phân suy rộng loại 1, \\(I\\) hội tụ khi và chỉ khi \\(20 - \\alpha > 1 \\Leftrightarrow \\alpha < 19\\)."
+  },
+  {
+    "id": "CK_067",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 24)",
+    "question": "Tìm tham số \\(\\alpha \\in \\mathbb{R}\\) để tích phân \\(\\int_1^{+\\infty} \\frac{e^{-x}}{x^{\\alpha} + 1}\\,dx\\) hội tụ",
+    "options": [
+      "\\(\\alpha \\ge \\frac{1}{2}\\)",
+      "\\(\\alpha \\le 1\\)",
+      "\\(\\alpha\\) bất kỳ",
+      "\\(\\alpha \\le \\frac{1}{2}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Với mọi \\(\\alpha \\in \\mathbb{R}\\) và mọi \\(x \\ge 1\\), ta có \\(x^{\\alpha} > 0 \\implies x^{\\alpha} + 1 > 1\\), do đó \\(0 < \\frac{e^{-x}}{x^{\\alpha} + 1} < e^{-x}\\). Vì \\(\\int_1^{+\\infty} e^{-x}\\,dx = e^{-1}\\) hội tụ nên theo tiêu chuẩn so sánh, tích phân đã cho hội tụ với mọi \\(\\alpha \\in \\mathbb{R}\\)."
+  },
+  {
+    "id": "CK_068",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 23)",
+    "question": "Tích phân \\(\\int_1^{+\\infty} \\frac{\\arctan(x^2+x+1)}{x^\\alpha + x^2 + 1}\\,dx\\) hội tụ khi và chỉ khi",
+    "options": [
+      "Với mọi \\(\\alpha\\)",
+      "\\(\\alpha > 1\\)",
+      "Không có giá trị \\(\\alpha\\) nào",
+      "\\(\\alpha < 1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Với mọi \\(x \\ge 1\\) và mọi \\(\\alpha \\in \\mathbb{R}\\), ta có \\(x^\\alpha > 0\\) và \\(0 < \\arctan(x^2+x+1) < \\frac{\\pi}{2}\\), suy ra \\(0 < \\frac{\\arctan(x^2+x+1)}{x^\\alpha + x^2 + 1} < \\frac{\\pi}{2x^2}\\). Vì \\(\\int_1^{+\\infty} \\frac{\\pi}{2x^2}\\,dx\\) hội tụ nên theo tiêu chuẩn so sánh tích phân đã cho hội tụ với mọi \\(\\alpha\\)."
+  },
+  {
+    "id": "CK_069",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 23)",
+    "question": "Tích phân \\(\\int_1^{+\\infty} \\frac{\\ln(1+x)}{x^\\alpha}\\,dx\\); \\(\\alpha \\ge 0\\) hội tụ khi và chỉ khi",
+    "options": [
+      "Không có giá trị \\(\\alpha\\) nào",
+      "\\(\\alpha > 1\\)",
+      "\\(\\alpha = 0\\)",
+      "\\(\\alpha \\le 1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Khi \\(\\alpha \\le 1\\), với \\(x \\ge 2\\) ta có \\(\\frac{\\ln(1+x)}{x^\\alpha} > \\frac{1}{x}\\) nên tích phân phân kỳ. Khi \\(\\alpha > 1\\), chọn \\(p = \\frac{\\alpha+1}{2} \\in (1, \\alpha)\\), ta có \\(\\lim_{x \\to +\\infty} \\frac{\\ln(1+x)/x^\\alpha}{1/x^p} = \\lim_{x \\to +\\infty} \\frac{\\ln(1+x)}{x^{\\alpha-p}} = 0\\) và \\(\\int_1^{+\\infty} \\frac{dx}{x^p}\\) hội tụ nên tích phân đã cho hội tụ."
+  },
+  {
+    "id": "CK_070",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 25)",
+    "question": "Cho tích phân \\(I = \\int_2^{+\\infty} \\frac{\\ln(x+1)}{x(x+1)^\\alpha}\\,dx\\). Khẳng định nào sau đây đúng?",
+    "options": [
+      "Với \\(\\alpha = \\frac{1}{3}\\) thì \\(I\\) phân kì",
+      "Với \\(\\alpha = \\frac{1}{2}\\) thì \\(I\\) hội tụ",
+      "Với \\(\\alpha = 0\\) thì \\(I\\) hội tụ",
+      "Với \\(\\alpha = 1\\) thì \\(I\\) phân kì"
+    ],
+    "correct": 1,
+    "explanation": "Khi \\(x \\to +\\infty\\), hàm dương dưới dấu tích phân có \\(\\frac{\\ln(x+1)}{x(x+1)^\\alpha} \\sim \\frac{\\ln x}{x^{1+\\alpha}}\\). Với \\(\\alpha > 0\\), chọn \\(p = 1 + \\frac{\\alpha}{2} > 1\\) ta có \\(\\lim_{x \\to +\\infty} \\frac{\\ln x / x^{1+\\alpha}}{1/x^p} = 0\\) nên \\(I\\) hội tụ (còn tại \\(\\alpha = 0\\) thì \\(I\\) phân kỳ). Do đó với \\(\\alpha = \\frac{1}{2}\\) thì \\(I\\) hội tụ."
+  },
+  {
+    "id": "CK_071",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 10)",
+    "question": "Khẳng định nào dưới đây là đúng?",
+    "options": [
+      "Tích phân suy rộng loại 1 luôn phân kỳ",
+      "Tổng của 2 tích phân suy rộng hội tụ thì hội tụ",
+      "Tích phân xác định có thể hội tụ hoặc phân kỳ",
+      "Tích phân suy rộng loại 2 luôn hội tụ"
+    ],
+    "correct": 1,
+    "explanation": "Theo tính chất tuyến tính của tích phân suy rộng, tổng của hai tích phân suy rộng hội tụ trên cùng một miền lấy tích phân là một tích phân suy rộng hội tụ. Các khẳng định còn lại đều sai."
+  },
+  {
+    "id": "CK_072",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 12)",
+    "question": "Tích phân \\(I = \\int_{-\\infty}^1 \\frac{dx}{(x^2 + 2)^a}\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(a \\ge \\frac{1}{2}\\)",
+      "\\(a > \\frac{1}{2}\\)",
+      "\\(a \\le \\frac{1}{2}\\)",
+      "\\(a < \\frac{1}{2}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Hàm dưới dấu tích phân dương và liên tục trên \\((-\\infty, 1]\\). Khi \\(x \\to -\\infty\\), ta có \\(\\frac{1}{(x^2 + 2)^a} \\sim \\frac{1}{|x|^{2a}}\\).<br>Theo tiêu chuẩn so sánh với \\(\\int_{-\\infty}^{-1} \\frac{dx}{|x|^{2a}}\\), tích phân \\(I\\) hội tụ khi và chỉ khi \\(2a > 1 \\Leftrightarrow a > \\frac{1}{2}\\)."
+  },
+  {
+    "id": "CK_073",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 40)",
+    "question": "Tích phân \\(\\int_1^{+\\infty} \\frac{\\ln(1 + x)}{x^\\alpha}\\,dx\\) phân kỳ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha \\le 2\\)",
+      "\\(1 < \\alpha \\le 2\\)",
+      "\\(\\alpha \\le 1\\)",
+      "\\(\\alpha \\ge 2\\)"
+    ],
+    "correct": 2,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\([1, +\\infty)\\).<br>- Nếu \\(\\alpha \\le 1\\): với mọi \\(x \\ge 1\\) ta có \\(\\frac{\\ln(1 + x)}{x^\\alpha} \\ge \\frac{\\ln 2}{x}\\), mà \\(\\int_1^{+\\infty} \\frac{dx}{x}\\) phân kỳ nên tích phân phân kỳ.<br>- Nếu \\(\\alpha > 1\\): chọn \\(\\beta = \\frac{\\alpha + 1}{2} \\in (1, \\alpha)\\), khi đó \\(\\lim_{x \\to +\\infty} \\frac{\\ln(1 + x)/x^\\alpha}{1/x^\\beta} = \\lim_{x \\to +\\infty} \\frac{\\ln(1 + x)}{x^{\\alpha - \\beta}} = 0\\) và \\(\\int_1^{+\\infty} \\frac{dx}{x^\\beta}\\) hội tụ nên tích phân hội tụ.<br>Vậy tích phân phân kỳ khi và chỉ khi \\(\\alpha \\le 1\\)."
+  },
+  {
+    "id": "CK_074",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 19)",
+    "question": "Tích phân \\(\\int_1^{+\\infty} \\frac{2}{x^{3\\alpha^2 - 2\\alpha}}\\,dx\\) phân kỳ khi và chỉ khi",
+    "options": [
+      "\\(-\\frac{1}{3} < \\alpha < 1\\)",
+      "\\(\\alpha > 1\\)",
+      "\\(\\alpha < -\\frac{1}{3}\\) hoặc \\(\\alpha > 1\\)",
+      "\\(-\\frac{1}{3} \\le \\alpha \\le 1\\)"
+    ],
+    "correct": 3,
+    "explanation": "Tích phân suy rộng loại 1 \\(\\int_1^{+\\infty} \\frac{2}{x^s}\\,dx\\) phân kỳ khi và chỉ khi \\(s \\le 1\\). Giải bất phương trình \\(3\\alpha^2 - 2\\alpha \\le 1 \\iff (3\\alpha + 1)(\\alpha - 1) \\le 0 \\iff -\\frac{1}{3} \\le \\alpha \\le 1\\)."
+  },
+  {
+    "id": "CK_075",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 20)",
+    "question": "Cho \\(\\alpha > 0\\). Tích phân \\(I = \\int_1^{+\\infty} \\frac{x^{\\alpha}\\,dx}{x^{15} + x + 9}\\) hội tụ khi",
+    "options": [
+      "\\(\\alpha < 16\\)",
+      "\\(\\alpha < 14\\)",
+      "\\(\\alpha < 15\\)",
+      "\\(\\alpha < 17\\)"
+    ],
+    "correct": 1,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\([1, +\\infty)\\). Khi \\(x \\to +\\infty\\), ta có \\(\\frac{x^{\\alpha}}{x^{15} + x + 9} \\sim \\frac{x^{\\alpha}}{x^{15}} = \\frac{1}{x^{15 - \\alpha}}\\). Theo tiêu chuẩn so sánh dạng giới hạn với \\(\\int_1^{+\\infty} \\frac{dx}{x^{15 - \\alpha}}\\), tích phân \\(I\\) hội tụ khi và chỉ khi \\(15 - \\alpha > 1 \\iff \\alpha < 14\\)."
+  },
+  {
+    "id": "CK_076",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 24)",
+    "question": "Bằng cách so sánh với tích phân \\(\\int_1^{+\\infty} \\frac{dx}{x^{\\alpha}}\\), khẳng định nào sau đây là đúng?",
+    "options": [
+      "\\(\\int_1^{+\\infty} \\frac{1 + 3\\sin^4(2x)}{\\sqrt{x}}\\,dx\\) phân kỳ",
+      "\\(\\int_1^{+\\infty} \\frac{1 + x}{x^3}\\,dx\\) phân kỳ",
+      "\\(\\int_1^{+\\infty} \\frac{\\cos^2 x}{x^2}\\,dx\\) phân kỳ",
+      "\\(\\int_3^{+\\infty} \\frac{x^2}{x^3 - 1}\\,dx\\) hội tụ"
+    ],
+    "correct": 0,
+    "explanation": "Với mọi \\(x \\ge 1\\), ta có \\(\\frac{1 + 3\\sin^4(2x)}{\\sqrt{x}} \\ge \\frac{1}{\\sqrt{x}} > 0\\). Vì tích phân \\(\\int_1^{+\\infty} \\frac{dx}{x^{1/2}}\\) phân kỳ (\\(\\alpha = \\frac{1}{2} \\le 1\\)) nên theo tiêu chuẩn so sánh, \\(\\int_1^{+\\infty} \\frac{1 + 3\\sin^4(2x)}{\\sqrt{x}}\\,dx\\) phân kỳ."
+  },
+  {
+    "id": "CK_077",
+    "chapter": 3,
+    "methodId": "c3_imp_conv1",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 25)",
+    "question": "Tích phân \\(I = \\int_0^{+\\infty} \\frac{x^m}{1 + x^n}\\,dx\\) \\((n > 0)\\) hội tụ nếu",
+    "options": [
+      "\\(\\begin{cases} m > -3 \\\\ n - m > 1 \\end{cases}\\)",
+      "\\(\\begin{cases} m > 0 \\\\ n < m \\end{cases}\\)",
+      "\\(\\begin{cases} m > -2 \\\\ n - m > 1 \\end{cases}\\)",
+      "\\(\\begin{cases} m > -1 \\\\ n - m > 1 \\end{cases}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Tách \\(I = I_1 + I_2 = \\int_0^1 \\frac{x^m}{1 + x^n}\\,dx + \\int_1^{+\\infty} \\frac{x^m}{1 + x^n}\\,dx\\) với hàm dưới dấu tích phân dương trên \\((0, +\\infty)\\). Khi \\(x \\to 0^+\\), do \\(n > 0\\) nên \\(\\frac{x^m}{1 + x^n} \\sim \\frac{1}{x^{-m}}\\), suy ra \\(I_1\\) hội tụ khi và chỉ khi \\(-m < 1 \\iff m > -1\\). Khi \\(x \\to +\\infty\\), \\(\\frac{x^m}{1 + x^n} \\sim \\frac{1}{x^{n - m}}\\), suy ra \\(I_2\\) hội tụ khi và chỉ khi \\(n - m > 1\\)."
+  },
+  {
+    "id": "CK_078",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 5)",
+    "question": "Với giá trị nào của \\(m\\) cho dưới đây thì tích phân \\(I = \\int_{0}^{1} \\frac{x^m}{e^{x^3} - 1}\\,dx\\) hội tụ",
+    "options": [
+      "\\(m = \\frac{5}{3}\\)",
+      "\\(m = 2\\)",
+      "\\(m = \\frac{5}{2}\\)",
+      "\\(m = 1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\((0, 1]\\) và có điểm bất thường tại \\(x = 0\\). Khi \\(x \\to 0^+\\), \\(e^{x^3} - 1 \\sim x^3\\) nên \\(\\frac{x^m}{e^{x^3} - 1} \\sim \\frac{1}{x^{3 - m}}\\). Tích phân hội tụ khi và chỉ khi \\(3 - m < 1 \\Leftrightarrow m > 2\\). Trong các phương án, chỉ có \\(m = \\frac{5}{2} > 2\\) thỏa mãn."
+  },
+  {
+    "id": "CK_079",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 18)",
+    "question": "Xét sự hội tụ của tích phân suy rộng loại 2: \\(I = \\int_0^1 \\frac{1 - \\cos\\sqrt{x}}{\\tan^3 x}\\,dx\\) bằng tiêu chuẩn so sánh, ta được",
+    "options": [
+      "\\(\\frac{1 - \\cos\\sqrt{x}}{\\tan^3 x} \\sim \\frac{1}{2x^2}\\) khi \\(x \\to 0^+\\), \\(I\\) phân kì",
+      "\\(\\frac{1 - \\cos\\sqrt{x}}{\\tan^3 x} \\sim \\frac{1}{2x}\\) khi \\(x \\to 0^+\\), \\(I\\) phân kì",
+      "\\(\\frac{1 - \\cos\\sqrt{x}}{\\tan^3 x} \\sim \\frac{1}{x^2}\\) khi \\(x \\to 0^+\\), \\(I\\) hội tụ",
+      "\\(\\frac{1 - \\cos\\sqrt{x}}{\\tan^3 x} \\sim \\frac{1}{2x}\\) khi \\(x \\to 0^+\\), \\(I\\) hội tụ"
+    ],
+    "correct": 0,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\((0, 1]\\) và có điểm bất thường tại \\(x = 0\\). Khi \\(x \\to 0^+\\), ta có \\(1 - \\cos\\sqrt{x} \\sim \\frac{(\\sqrt{x})^2}{2} = \\frac{x}{2}\\) và \\(\\tan^3 x \\sim x^3\\), suy ra \\(\\frac{1 - \\cos\\sqrt{x}}{\\tan^3 x} \\sim \\frac{x/2}{x^3} = \\frac{1}{2x^2}\\). Vì \\(\\int_0^1 \\frac{dx}{x^2}\\) phân kì (\\(\\alpha = 2 \\ge 1\\)) nên \\(I\\) phân kì."
+  },
+  {
+    "id": "CK_080",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 23)",
+    "question": "Tích phân \\(\\int_1^2 \\frac{2022}{(x - 1)^{\\sqrt{\\alpha}}}\\,dx\\) hội tụ nếu và chỉ nếu",
+    "options": [
+      "\\(\\alpha > 1\\) hoặc \\(\\alpha < 0\\)",
+      "\\(\\alpha = 0\\)",
+      "\\(0 \\le \\alpha < 1\\)",
+      "Không có giá trị \\(\\alpha\\) nào"
+    ],
+    "correct": 2,
+    "explanation": "Điều kiện để \\(\\sqrt{\\alpha}\\) có nghĩa là \\(\\alpha \\ge 0\\). Khi \\(\\alpha = 0\\), tích phân là \\(\\int_1^2 2022\\,dx\\) xác định nên hội tụ. Khi \\(\\alpha > 0\\), tích phân suy rộng loại 2 dạng \\(\\int_1^2 \\frac{2022}{(x - 1)^p}\\,dx\\) hội tụ khi và chỉ khi \\(p = \\sqrt{\\alpha} < 1 \\iff 0 < \\alpha < 1\\). Kết hợp lại ta được \\(0 \\le \\alpha < 1\\)."
+  },
+  {
+    "id": "CK_081",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 25)",
+    "question": "Tích phân \\(\\int_0^1 \\frac{\\ln(1+x)}{x^\\alpha}\\,dx\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha < 2\\)",
+      "\\(\\alpha \\ge 1\\)",
+      "\\(\\alpha < 1\\)",
+      "\\(\\alpha \\ge 2\\)"
+    ],
+    "correct": 0,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\((0, 1]\\). Khi \\(x \\to 0^+\\), \\(\\ln(1+x) \\sim x\\) nên \\(\\frac{\\ln(1+x)}{x^\\alpha} \\sim \\frac{1}{x^{\\alpha-1}}\\). Theo tiêu chuẩn so sánh cho tích phân suy rộng loại 2 tại \\(x = 0\\), tích phân hội tụ khi và chỉ khi \\(\\alpha - 1 < 1 \\Leftrightarrow \\alpha < 2\\)."
+  },
+  {
+    "id": "CK_082",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 4)",
+    "question": "Tích phân \\(\\int_0^1 \\frac{\\sin x}{\\sqrt{1-x^2}}\\,dx\\)",
+    "options": [
+      "Là tích phân suy rộng loại 2 với điểm bất thường \\(x = 1\\)",
+      "Là tích phân suy rộng loại 2 với điểm bất thường \\(x = 0\\)",
+      "Là tích phân xác định",
+      "Là tích phân bất định"
+    ],
+    "correct": 0,
+    "explanation": "Hàm dưới dấu tích phân \\(f(x) = \\frac{\\sin x}{\\sqrt{1-x^2}}\\) liên tục trên \\([0, 1)\\) và không bị chặn tại \\(x = 1\\) vì \\(\\lim_{x \\to 1^-} f(x) = +\\infty\\). Do đó đây là tích phân suy rộng loại 2 với điểm bất thường \\(x = 1\\)."
+  },
+  {
+    "id": "CK_083",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 39)",
+    "question": "Tích phân \\(\\int_0^2 \\frac{(x - 2)^3}{(7^{x - 2} - 1)^\\alpha}\\,dx\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha \\ge 4\\)",
+      "\\(\\alpha < -2\\)",
+      "\\(\\alpha < 4\\)",
+      "\\(\\alpha \\ge -2\\)"
+    ],
+    "correct": 2,
+    "explanation": "Điểm kỳ dị khả dĩ duy nhất là \\(x = 2\\). Khi \\(x \\to 2^-\\), ta có \\(7^{x - 2} - 1 \\sim (x - 2)\\ln 7\\), nên:<br>\\(\\left|\\frac{(x - 2)^3}{(7^{x - 2} - 1)^\\alpha}\\right| \\sim \\frac{|x - 2|^3}{(|x - 2|\\ln 7)^\\alpha} = \\frac{1}{(\\ln 7)^\\alpha (2 - x)^{\\alpha - 3}}\\).<br>Theo tiêu chuẩn so sánh cho tích phân suy rộng loại 2 tại \\(x = 2\\), tích phân hội tụ khi và chỉ khi \\(\\alpha - 3 < 1 \\Leftrightarrow \\alpha < 4\\)."
+  },
+  {
+    "id": "CK_084",
+    "chapter": 3,
+    "methodId": "c3_imp_conv2",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 40)",
+    "question": "Tích phân suy rộng \\(\\int_{0}^{1} \\frac{\\sin x^2}{(e^{x^2} - 1 + x^{a^2})\\arctan x}\\,dx\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(a > \\sqrt{3}\\)",
+      "\\(a > \\sqrt{2}\\)",
+      "\\(-\\sqrt{3} < a < \\sqrt{3}\\)",
+      "\\(-\\sqrt{2} < a < \\sqrt{2}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Hàm dưới dấu tích phân dương trên \\((0, 1]\\) với điểm bất thường \\(x = 0\\). Khi \\(x \\to 0^+\\), \\(\\sin x^2 \\sim x^2\\), \\(e^{x^2} - 1 \\sim x^2\\) và \\(\\arctan x \\sim x\\). Nếu \\(a^2 < 2\\) thì \\(e^{x^2} - 1 + x^{a^2} \\sim x^{a^2}\\), suy ra \\(f(x) \\sim \\frac{x^2}{x^{a^2} \\cdot x} = \\frac{1}{x^{a^2 - 1}}\\), hội tụ vì \\(a^2 - 1 < 1\\). Nếu \\(a^2 \\ge 2\\) thì \\(e^{x^2} - 1 + x^{a^2} \\sim c x^2\\) (\\(c \\in \\{1, 2\\}\\)), suy ra \\(f(x) \\sim \\frac{1}{c x}\\), phân kỳ. Vậy tích phân hội tụ khi và chỉ khi \\(a^2 < 2 \\Leftrightarrow -\\sqrt{2} < a < \\sqrt{2}\\)."
+  },
+  {
+    "id": "CK_085",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 24)",
+    "question": "Tính \\(I = \\int_2^{+\\infty} \\frac{dx}{x\\sqrt{x^3+1}}\\)",
+    "options": [
+      "\\(\\frac{1}{3}\\ln 2\\)",
+      "\\(\\frac{1}{5}\\)",
+      "\\(0\\)",
+      "\\(\\frac{2}{3}\\ln\\frac{5}{3}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đặt \\(u = \\sqrt{x^3+1} \\Rightarrow x^3 = u^2 - 1\\) và \\(\\frac{dx}{x} = \\frac{x^2\\,dx}{x^3} = \\frac{2u\\,du}{3(u^2-1)}\\). Đổi cận: \\(x = 2 \\Rightarrow u = 3\\), \\(x \\to +\\infty \\Rightarrow u \\to +\\infty\\). Ta có \\(I = \\int_3^{+\\infty} \\frac{2\\,du}{3(u^2-1)} = \\frac{1}{3}\\left[\\ln\\frac{u-1}{u+1}\\right]_3^{+\\infty} = \\frac{1}{3}\\left(0 - \\ln\\frac{1}{2}\\right) = \\frac{1}{3}\\ln 2\\)."
+  },
+  {
+    "id": "CK_086",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 18)",
+    "question": "Tính \\(I = \\int_2^{+\\infty} \\frac{dx}{x\\ln^2 x}\\)",
+    "options": [
+      "\\(I = +\\infty\\)",
+      "\\(I = \\frac{5}{4}\\)",
+      "\\(\\frac{1}{\\ln 2}\\)",
+      "\\(I = \\frac{7}{5}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đặt \\(u = \\ln x \\Rightarrow du = \\frac{dx}{x}\\). Khi \\(x = 2 \\Rightarrow u = \\ln 2\\), \\(x \\to +\\infty \\Rightarrow u \\to +\\infty\\). Suy ra \\(I = \\int_{\\ln 2}^{+\\infty} \\frac{du}{u^2} = \\left[-\\frac{1}{u}\\right]_{\\ln 2}^{+\\infty} = \\frac{1}{\\ln 2}\\)."
+  },
+  {
+    "id": "CK_087",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 32)",
+    "question": "Tính \\(\\int_0^2 \\frac{dx}{\\sqrt[3]{(x - 1)^2}}\\).",
+    "options": [
+      "\\(3 - 3\\sqrt[3]{2}\\)",
+      "\\(6\\)",
+      "\\(-\\infty\\)",
+      "\\(+\\infty\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đây là tích phân suy rộng loại 2 có điểm kỳ dị tại \\(x = 1 \\in (0, 2)\\). Tách tích phân tại \\(x = 1\\):<br>\\(\\int_0^1 (x - 1)^{-2/3}\\,dx = \\lim_{\\varepsilon \\to 0^+} \\left[3\\sqrt[3]{x - 1}\\right]_0^{1 - \\varepsilon} = 3\\) và \\(\\int_1^2 (x - 1)^{-2/3}\\,dx = \\lim_{\\delta \\to 0^+} \\left[3\\sqrt[3]{x - 1}\\right]_{1 + \\delta}^2 = 3\\).<br>Cả hai tích phân đều hội tụ nên \\(I = 3 + 3 = 6\\)."
+  },
+  {
+    "id": "CK_088",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 19)",
+    "question": "Tính \\(I = \\int_0^{+\\infty} x e^{-x}\\,dx\\)",
+    "options": [
+      "\\(I = -\\frac{1}{2}\\)",
+      "\\(I = 0\\)",
+      "\\(I = +\\infty\\)",
+      "\\(I = 1\\)"
+    ],
+    "correct": 3,
+    "explanation": "Tích phân từng phần với \\(u = x\\), \\(dv = e^{-x}\\,dx \\Rightarrow du = dx\\), \\(v = -e^{-x}\\):<br>\\(\\int_0^b x e^{-x}\\,dx = \\left[-x e^{-x}\\right]_0^b + \\int_0^b e^{-x}\\,dx = -(b + 1)e^{-b} + 1\\).<br>Cho \\(b \\to +\\infty\\), vì \\(\\lim_{b \\to +\\infty} (b + 1)e^{-b} = 0\\) nên \\(I = 1\\)."
+  },
+  {
+    "id": "CK_089",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 10)",
+    "question": "Tích phân \\(\\int_{1}^{+\\infty} \\sqrt{x} \\ln\\left(1 + \\frac{1}{x^2}\\right) dx\\)",
+    "options": [
+      "Là tích phân suy rộng loại 2 với điểm bất thường \\(x = 1\\)",
+      "Là tích phân suy rộng loại 1",
+      "Là tích phân suy rộng loại 2 với điểm bất thường \\(x = 0\\)",
+      "Là tích phân suy rộng hỗn hợp (loại 1 kết hợp loại 2)"
+    ],
+    "correct": 1,
+    "explanation": "Hàm dưới dấu tích phân \\(f(x) = \\sqrt{x}\\ln\\left(1 + \\frac{1}{x^2}\\right)\\) liên tục tại mọi điểm trên \\([1, +\\infty)\\) và chỉ có cận trên vô hạn (\\(+\\infty\\)), nên đây là tích phân suy rộng loại 1."
+  },
+  {
+    "id": "CK_090",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 11)",
+    "question": "Tích phân \\(\\int_{0}^{3} \\frac{1}{x}\\,dx\\)",
+    "options": [
+      "Là tích phân suy rộng loại 2 với điểm bất thường \\(x = 0\\)",
+      "Là tích phân xác định",
+      "Là tích phân suy rộng loại 1",
+      "Là tích phân bất định"
+    ],
+    "correct": 0,
+    "explanation": "Tích phân lấy trên đoạn hữu hạn \\([0, 3]\\) nhưng hàm dưới dấu tích phân \\(f(x) = \\frac{1}{x}\\) không bị chặn khi \\(x \\to 0^+\\), nên đây là tích phân suy rộng loại 2 với điểm bất thường \\(x = 0\\)."
+  },
+  {
+    "id": "CK_091",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 18)",
+    "question": "Tính \\(I = \\int_1^{+\\infty} \\frac{dx}{x(x+2)}\\)",
+    "options": [
+      "\\(I = -\\frac{1}{2}\\ln 3\\)",
+      "\\(I = +\\infty\\)",
+      "\\(I = \\frac{1}{2}\\ln 3\\)",
+      "\\(I = \\ln 3\\)"
+    ],
+    "correct": 2,
+    "explanation": "Phân tích phân thức: \\(\\frac{1}{x(x+2)} = \\frac{1}{2}\\left(\\frac{1}{x} - \\frac{1}{x+2}\\right)\\). Do đó \\(I = \\lim_{b \\to +\\infty} \\frac{1}{2}\\left[\\ln\\frac{x}{x+2}\\right]_1^b = \\frac{1}{2}\\left(0 - \\ln\\frac{1}{3}\\right) = \\frac{1}{2}\\ln 3\\)."
+  },
+  {
+    "id": "CK_092",
+    "chapter": 3,
+    "methodId": "c3_imp_val",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 25)",
+    "question": "Tính \\(I = \\int_0^3 \\frac{dx}{\\sqrt[3]{3-x}}\\)",
+    "options": [
+      "\\(\\frac{3^{1/3}}{2}\\)",
+      "\\(\\frac{3^{5/3}}{2}\\)",
+      "\\(\\frac{3^{2/3}}{2}\\)",
+      "\\(\\frac{3^{4/3}}{2}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đây là tích phân suy rộng loại 2 tại \\(x = 3\\). Tính nguyên hàm trực tiếp: \\(I = \\lim_{b \\to 3^-} \\int_0^b (3 - x)^{-1/3}\\,dx = \\lim_{b \\to 3^-} \\left[-\\frac{3}{2}(3 - x)^{2/3}\\right]_0^b = \\frac{3}{2} \\cdot 3^{2/3} = \\frac{3^{5/3}}{2}\\)."
+  },
+  {
+    "id": "CK_093",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 17)",
+    "question": "Hàm \\(F(x) = \\ln\\left|x + \\sqrt{x^2 + a}\\right|\\); (\\(a > 0\\)) là một nguyên hàm của hàm số",
+    "options": [
+      "\\(f(x) = -\\frac{1}{\\sqrt{x^2 + a}}\\)",
+      "\\(f(x) = \\frac{1}{x + \\sqrt{x^2 + a}}\\)",
+      "\\(f(x) = \\frac{1}{\\sqrt{x^2 + a}}\\)",
+      "\\(f(x) = -\\frac{1}{x + \\sqrt{x^2 + a}}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đạo hàm \\(F(x)\\): \\(F'(x) = \\frac{\\left(x + \\sqrt{x^2 + a}\\right)'}{x + \\sqrt{x^2 + a}} = \\frac{1 + \\frac{x}{\\sqrt{x^2 + a}}}{x + \\sqrt{x^2 + a}} = \\frac{x + \\sqrt{x^2 + a}}{\\sqrt{x^2 + a}\\left(x + \\sqrt{x^2 + a}\\right)} = \\frac{1}{\\sqrt{x^2 + a}}\\)."
+  },
+  {
+    "id": "CK_094",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 18)",
+    "question": "Cho \\(\\int_{2}^{5} f(x)\\,dx = 10\\). Tính \\(I = \\int_{5}^{2} [2 - 4f(x)]\\,dx\\).",
+    "options": [
+      "\\(I = 34\\)",
+      "\\(I = 40\\)",
+      "\\(I = 24\\)",
+      "\\(I = 36\\)"
+    ],
+    "correct": 0,
+    "explanation": "Ta có \\(I = \\int_{5}^{2} 2\\,dx - 4\\int_{5}^{2} f(x)\\,dx = 2(2 - 5) + 4\\int_{2}^{5} f(x)\\,dx = -6 + 4 \\cdot 10 = 34\\)."
+  },
+  {
+    "id": "CK_095",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 24)",
+    "question": "Cho \\(f\\) và \\(g\\) liên tục trên \\([a, b]\\). Khẳng định nào sau đây là sai?",
+    "options": [
+      "\\(\\int_{a}^{b} (f + g) = \\int_{a}^{b} f + \\int_{a}^{b} g\\)",
+      "\\(\\int_{a}^{b} f \\cdot g = \\int_{a}^{b} f \\cdot \\int_{a}^{b} g\\)",
+      "\\(\\int_{a}^{b} f = -\\int_{b}^{a} f\\)",
+      "\\(\\int_{a}^{b} kf = k\\int_{a}^{b} f;\\; k \\in \\mathbb{R}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Tích phân xác định có tính chất tuyến tính và đổi dấu khi đảo cận, nhưng nói chung tích phân của một tích không bằng tích các tích phân: \\(\\int_{a}^{b} f \\cdot g \\neq \\int_{a}^{b} f \\cdot \\int_{a}^{b} g\\)."
+  },
+  {
+    "id": "CK_096",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 4)",
+    "question": "Nguyên hàm của hàm \\(\\frac{\\cos x}{\\sin^2 x + 1}\\) là",
+    "options": [
+      "\\(\\arctan(\\sin x) + C\\)",
+      "\\(\\tan\\frac{x}{2} + C\\)",
+      "\\(\\ln(\\sin^2 x) + C\\)",
+      "\\(\\ln\\frac{1 - \\sin x}{1 + \\sin x} + C\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đặt \\(u = \\sin x \\Rightarrow du = \\cos x\\,dx\\). Khi đó \\(\\int \\frac{\\cos x}{\\sin^2 x + 1}\\,dx = \\int \\frac{du}{u^2 + 1} = \\arctan u + C = \\arctan(\\sin x) + C\\)."
+  },
+  {
+    "id": "CK_097",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 10)",
+    "question": "Tích phân \\(\\int x^2\\,dx\\)",
+    "options": [
+      "Là tích phân xác định",
+      "Là tích phân bất định",
+      "Là tích phân suy rộng hỗn hợp (loại 1 kết hợp loại 2)",
+      "Là tích phân của hàm âm"
+    ],
+    "correct": 1,
+    "explanation": "Biểu thức \\(\\int x^2\\,dx\\) không có cận lấy tích phân, biểu diễn họ tất cả các nguyên hàm của \\(x^2\\), nên là tích phân bất định."
+  },
+  {
+    "id": "CK_098",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 20)",
+    "question": "Tính tích phân \\(\\int 6x^2 e^{x^3}\\,dx\\).",
+    "options": [
+      "\\(3e^{x^3} + C\\)",
+      "\\(\\frac{1}{3}e^{x^3} + C\\)",
+      "\\(2e^{x^3} + C\\)",
+      "\\(\\frac{1}{2}e^{x^2} + C\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đặt \\(u = x^3 \\Rightarrow du = 3x^2\\,dx\\), suy ra \\(6x^2\\,dx = 2\\,du\\). Khi đó \\(\\int 6x^2 e^{x^3}\\,dx = \\int 2e^u\\,du = 2e^u + C = 2e^{x^3} + C\\)."
+  },
+  {
+    "id": "CK_099",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 39)",
+    "question": "Cho \\(\\int_{0}^{\\ln 2} \\frac{dx}{e^x + 3e^{-x} + 4} = \\frac{1}{c}(\\ln a - \\ln b + \\ln c)\\), khi đó \\(2a - b + c\\) bằng",
+    "options": [
+      "\\(10\\)",
+      "\\(6\\)",
+      "\\(12\\)",
+      "\\(3\\)"
+    ],
+    "correct": 3,
+    "explanation": "Nhân cả tử và mẫu với \\(e^x\\) rồi đặt \\(t = e^x \\Rightarrow dt = e^x\\,dx\\); đổi cận \\(x = 0 \\Rightarrow t = 1\\), \\(x = \\ln 2 \\Rightarrow t = 2\\). Ta có \\(I = \\int_{1}^{2} \\frac{dt}{(t + 1)(t + 3)} = \\frac{1}{2}\\int_{1}^{2} \\left(\\frac{1}{t + 1} - \\frac{1}{t + 3}\\right) dt = \\frac{1}{2}\\left[\\ln\\frac{t + 1}{t + 3}\\right]_{1}^{2} = \\frac{1}{2}\\left(\\ln\\frac{3}{5} - \\ln\\frac{1}{2}\\right) = \\frac{1}{2}(\\ln 3 - \\ln 5 + \\ln 2)\\). Suy ra \\(a = 3\\), \\(b = 5\\), \\(c = 2\\), nên \\(2a - b + c = 2 \\cdot 3 - 5 + 2 = 3\\)."
+  },
+  {
+    "id": "CK_100",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 11)",
+    "question": "Tính tích phân không xác định \\(I = \\int \\frac{dx}{x^2 + 4x + 5}\\)",
+    "options": [
+      "\\(I = \\frac{1}{2}\\arctan(x - 2) + C\\)",
+      "\\(I = \\frac{1}{2}\\arctan(x + 2) + C\\)",
+      "\\(I = \\arctan(x - 2) + C\\)",
+      "\\(I = \\arctan(x + 2) + C\\)"
+    ],
+    "correct": 3,
+    "explanation": "Biến đổi mẫu số \\(x^2 + 4x + 5 = (x + 2)^2 + 1\\). Khi đó \\(I = \\int \\frac{d(x + 2)}{(x + 2)^2 + 1} = \\arctan(x + 2) + C\\)."
+  },
+  {
+    "id": "CK_101",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 12)",
+    "question": "Độ dài đường cong cho bởi phương trình tham số \\(x = t^2\\), \\(y = t\\), \\(1 \\le t \\le 2\\) được tính bởi công thức",
+    "options": [
+      "\\(L = \\int_1^2 \\sqrt{4t^2 + 1}\\,dt\\)",
+      "\\(L = \\int_0^1 \\sqrt{4t^2 + 1}\\,dt\\)",
+      "\\(L = \\int_1^2 \\sqrt{t^4 + t^2}\\,dt\\)",
+      "\\(L = \\int_1^2 \\sqrt{t^2 + t}\\,dt\\)"
+    ],
+    "correct": 0,
+    "explanation": "Ta có \\(x'(t) = 2t\\) và \\(y'(t) = 1\\). Áp dụng công thức tính độ dài cung tham số: \\(L = \\int_1^2 \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\,dt = \\int_1^2 \\sqrt{4t^2 + 1}\\,dt\\)."
+  },
+  {
+    "id": "CK_102",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 13)",
+    "question": "Hàm số \\(F(x) = \\ln(\\sin x - 3\\cos x)\\) là 1 nguyên hàm của hàm nào dưới đây (giả sử điều kiện xác định được đảm bảo)",
+    "options": [
+      "\\(f(x) = \\frac{\\sin x - 3\\cos x}{3\\sin x + \\cos x}\\)",
+      "\\(f(x) = \\frac{-\\cos x - 3\\sin x}{\\sin x - 3\\cos x}\\)",
+      "\\(f(x) = \\frac{\\cos x + 3\\sin x}{\\sin x - 3\\cos x}\\)",
+      "\\(f(x) = \\cos x + 3\\sin x\\)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức \\((\\ln u)' = \\frac{u'}{u}\\) với \\(u = \\sin x - 3\\cos x\\), ta có \\(F'(x) = \\frac{(\\sin x - 3\\cos x)'}{\\sin x - 3\\cos x} = \\frac{\\cos x + 3\\sin x}{\\sin x - 3\\cos x}\\)."
+  },
+  {
+    "id": "CK_103",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 19)",
+    "question": "Diện tích hình phẳng được giới hạn bởi đường \\(y = \\ln x\\); \\(y = 0\\) và \\(x = e\\) bằng",
+    "options": [
+      "\\(e - 1\\)",
+      "\\(1\\)",
+      "\\(1 - e\\)",
+      "\\(e + 1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Hoành độ giao điểm của \\(y = \\ln x\\) và \\(y = 0\\) là \\(x = 1\\). Trên \\([1, e]\\) ta có \\(\\ln x \\ge 0\\). Áp dụng tích phân từng phần: \\(S = \\int_1^e \\ln x\\,dx = \\left.(x\\ln x - x)\\right|_1^e = (e - e) - (0 - 1) = 1\\)."
+  },
+  {
+    "id": "CK_104",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 20)",
+    "question": "Tìm nguyên hàm của \\(f(x) = \\frac{x + 1}{\\sqrt{4 - x^2}}\\)",
+    "options": [
+      "\\(-\\arcsin\\frac{x}{2} + C\\)",
+      "\\(-\\sqrt{4 - x^2} + \\arcsin\\frac{x}{2} + C\\)",
+      "\\(\\arcsin\\frac{x}{2} + C\\)",
+      "\\(\\sqrt{4 - x^2} - \\arcsin\\frac{x}{2} + C\\)"
+    ],
+    "correct": 1,
+    "explanation": "Tách tử số: \\(\\int \\frac{x + 1}{\\sqrt{4 - x^2}}\\,dx = \\int \\frac{x\\,dx}{\\sqrt{4 - x^2}} + \\int \\frac{dx}{\\sqrt{4 - x^2}} = -\\frac{1}{2}\\int \\frac{d(4 - x^2)}{\\sqrt{4 - x^2}} + \\arcsin\\frac{x}{2} = -\\sqrt{4 - x^2} + \\arcsin\\frac{x}{2} + C\\)."
+  },
+  {
+    "id": "CK_105",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 4)",
+    "question": "Hàm \\(F(x) = \\arcsin x\\) là một nguyên hàm của hàm số",
+    "options": [
+      "\\(f(x) = \\frac{1}{\\sqrt{1 - x^2}}\\) trên \\((-1, 1)\\)",
+      "\\(f(x) = -\\frac{1}{\\sqrt{1 - x^2}}\\) trên \\((-1, 1)\\)",
+      "\\(f(x) = \\frac{1}{\\sqrt{1 + x^2}}\\) trên \\((-1, 1)\\)",
+      "\\(f(x) = -\\frac{1}{\\sqrt{1 + x^2}}\\) trên \\((-1, 1)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Lấy đạo hàm trên khoảng \\((-1, 1)\\) ta được \\(F'(x) = (\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}\\). Do đó \\(F(x)\\) là một nguyên hàm của \\(f(x) = \\frac{1}{\\sqrt{1 - x^2}}\\) trên \\((-1, 1)\\)."
+  },
+  {
+    "id": "CK_106",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 5)",
+    "question": "Biết rằng \\(f(x)\\) liên tục trên \\([a, b]\\) và \\(F(x)\\) là một nguyên hàm của \\(f(x)\\) trên \\([a, b]\\). Giá trị của \\(\\int_a^b f(x)\\,dx\\) là",
+    "options": [
+      "\\(F(a) + F(b)\\)",
+      "\\(F(a) - F(b)\\)",
+      "\\(F(b) - F(a)\\)",
+      "\\(F(b) + F(-a)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Theo công thức Newton – Leibniz, với \\(F(x)\\) là một nguyên hàm của \\(f(x)\\) liên tục trên \\([a, b]\\) ta có \\(\\int_a^b f(x)\\,dx = F(b) - F(a)\\)."
+  },
+  {
+    "id": "CK_107",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 6)",
+    "question": "Tích phân \\(I = \\int (2^x + x^2)\\,dx =\\)",
+    "options": [
+      "\\(\\frac{2^x}{\\ln 2} - x^3 + C\\)",
+      "\\(\\frac{2^x}{\\ln 2} - \\frac{x^3}{3} + C\\)",
+      "\\(\\frac{2^x}{\\ln 2} + \\frac{x^3}{3} + C\\)",
+      "\\(\\frac{2^x}{\\ln 2} + x^3 + C\\)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng bảng nguyên hàm cơ bản: \\(\\int 2^x\\,dx = \\frac{2^x}{\\ln 2} + C_1\\) và \\(\\int x^2\\,dx = \\frac{x^3}{3} + C_2\\). Suy ra \\(I = \\frac{2^x}{\\ln 2} + \\frac{x^3}{3} + C\\)."
+  },
+  {
+    "id": "CK_108",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 11)",
+    "question": "Cho \\(\\int_4^5 f(x)\\,dx = 16\\) và \\(\\int_5^8 \\frac{f(x)}{2}\\,dx = 10\\). Tính \\(I = \\int_4^8 f(x)\\,dx\\)",
+    "options": [
+      "\\(I = 18\\)",
+      "\\(I = 6\\)",
+      "\\(I = 36\\)",
+      "\\(I = 26\\)"
+    ],
+    "correct": 2,
+    "explanation": "Từ \\(\\int_5^8 \\frac{f(x)}{2}\\,dx = 10\\) suy ra \\(\\int_5^8 f(x)\\,dx = 20\\). Áp dụng tính chất cộng tính của tích phân xác định: \\(I = \\int_4^5 f(x)\\,dx + \\int_5^8 f(x)\\,dx = 16 + 20 = 36\\)."
+  },
+  {
+    "id": "CK_109",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 12)",
+    "question": "Cho \\(\\int_{-1}^2 f(x)\\,dx = 2\\). Khi đó \\(\\int_{-1}^2 \\left[x + \\frac{1}{2}f(x)\\right]\\,dx\\) bằng",
+    "options": [
+      "\\(\\frac{11}{2}\\)",
+      "\\(\\frac{5}{2}\\)",
+      "\\(\\frac{9}{2}\\)",
+      "\\(\\frac{7}{2}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng tính chất tuyến tính: \\(\\int_{-1}^2 \\left[x + \\frac{1}{2}f(x)\\right]\\,dx = \\int_{-1}^2 x\\,dx + \\frac{1}{2}\\int_{-1}^2 f(x)\\,dx = \\left[\\frac{x^2}{2}\\right]_{-1}^2 + \\frac{1}{2} \\cdot 2 = \\frac{3}{2} + 1 = \\frac{5}{2}\\)."
+  },
+  {
+    "id": "CK_110",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 19)",
+    "question": "Diện tích hình phẳng giới hạn bởi đồ thị các hàm số: \\(y = -2x^3 + x^2 + x + 5\\); \\(y = x^2 - x + 5\\) là",
+    "options": [
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(-2\\)",
+      "\\(2\\)"
+    ],
+    "correct": 0,
+    "explanation": "Hiệu hai hàm số là \\((-2x^3 + x^2 + x + 5) - (x^2 - x + 5) = -2x^3 + 2x\\), có các nghiệm \\(x \\in \\{-1; 0; 1\\}\\). Vì hàm \\(|-2x^3 + 2x|\\) chẵn nên \\(S = \\int_{-1}^1 |-2x^3 + 2x|\\,dx = 2\\int_0^1 (2x - 2x^3)\\,dx = 2\\left[x^2 - \\frac{x^4}{2}\\right]_0^1 = 1\\)."
+  },
+  {
+    "id": "CK_111",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 5)",
+    "question": "Nếu hàm \\(F(x)\\) là một nguyên hàm của \\(f(x)\\) trên \\((a, b)\\) thì với mỗi hằng số \\(C\\)",
+    "options": [
+      "\\(G(x) = f(x) + C\\) cũng là nguyên hàm của \\(f\\) trên \\((a, b)\\)",
+      "\\(G(x) = F(x) + C\\) cũng là nguyên hàm của \\(f\\) trên \\((a, b)\\)",
+      "\\(G(x) = -F(x) + C\\) cũng là nguyên hàm của \\(f\\) trên \\((a, b)\\)",
+      "\\(G(x) = -f(x) + C\\) cũng là nguyên hàm của \\(f\\) trên \\((a, b)\\)"
+    ],
+    "correct": 1,
+    "explanation": "Vì \\(F'(x) = f(x)\\) trên \\((a, b)\\) nên \\((F(x) + C)' = F'(x) + 0 = f(x)\\), suy ra \\(G(x) = F(x) + C\\) cũng là một nguyên hàm của \\(f\\) trên \\((a, b)\\)."
+  },
+  {
+    "id": "CK_112",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 10)",
+    "question": "Nếu \\(F(x)\\) là một nguyên hàm của \\(f(x)\\) thì",
+    "options": [
+      "\\(F'(x) = f(x) + C\\), với \\(C\\) là hằng số bất kì.",
+      "\\(F'(3x) = 3f'(x)\\)",
+      "\\(F'(2x) = f(2x)\\)",
+      "\\(f'(x) = F(x)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(F\\) là một nguyên hàm của \\(f\\) nên \\(F'(u) = f(u)\\) với mọi \\(u\\) thuộc tập xác định. Thay \\(u = 2x\\) ta được \\(F'(2x) = f(2x)\\)."
+  },
+  {
+    "id": "CK_113",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 11)",
+    "question": "Nguyên hàm của hàm \\(\\frac{1}{x^2+2x+5}\\) là",
+    "options": [
+      "\\(\\frac{1}{2}\\arctan\\frac{x+1}{2} + C\\)",
+      "\\(\\ln(x^2+2x+5) + C\\)",
+      "\\(\\arctan\\frac{x+1}{2} + C\\)",
+      "\\(\\frac{1}{2}\\arctan\\frac{x}{2} + C\\)"
+    ],
+    "correct": 0,
+    "explanation": "Biến đổi mẫu số: \\(x^2 + 2x + 5 = (x+1)^2 + 2^2\\). Áp dụng công thức \\(\\int \\frac{du}{u^2 + a^2} = \\frac{1}{a}\\arctan\\frac{u}{a} + C\\), ta được \\(\\frac{1}{2}\\arctan\\frac{x+1}{2} + C\\)."
+  },
+  {
+    "id": "CK_114",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 4)",
+    "question": "Tìm 1 nguyên hàm của hàm \\(f(x) = a^x\\) (\\(0 < a \\ne 1\\))",
+    "options": [
+      "\\(F(x) = a^x \\ln a\\)",
+      "\\(F(x) = \\frac{a^{x+1}}{x+1}\\)",
+      "\\(F(x) = \\frac{a^x}{\\ln a}\\)",
+      "\\(F(x) = a^{x+1}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(\\left(\\frac{a^x}{\\ln a}\\right)' = \\frac{a^x \\ln a}{\\ln a} = a^x\\) nên \\(F(x) = \\frac{a^x}{\\ln a}\\) là một nguyên hàm của \\(f(x) = a^x\\)."
+  },
+  {
+    "id": "CK_115",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 6)",
+    "question": "Tích phân \\(I = \\int \\frac{dx}{3x-5} =\\)",
+    "options": [
+      "\\(\\frac{\\ln|3x-5|}{5} + C\\)",
+      "\\(\\frac{\\ln|3x+5|}{3} + C\\)",
+      "\\(\\frac{\\ln|3x-5|}{3} + C\\)",
+      "\\(\\frac{\\ln|3x+5|}{5} + C\\)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức \\(\\int \\frac{dx}{ax+b} = \\frac{1}{a}\\ln|ax+b| + C\\) với \\(a = 3\\), \\(b = -5\\), ta có \\(I = \\frac{\\ln|3x-5|}{3} + C\\)."
+  },
+  {
+    "id": "CK_116",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 11)",
+    "question": "Họ nguyên hàm của hàm số \\(f(x) = \\frac{1}{\\cos^2 x}\\) là:",
+    "options": [
+      "\\(F(x) = -\\cot x + C\\), với \\(C\\) là hằng số tùy ý",
+      "\\(F(x) = \\tan x + C\\), với \\(C\\) là hằng số tùy ý",
+      "\\(F(x) = -\\frac{1}{\\sin x} + C\\), với \\(C\\) là hằng số tùy ý",
+      "\\(F(x) = -\\frac{1}{\\cos x} + C\\), với \\(C\\) là hằng số tùy ý"
+    ],
+    "correct": 1,
+    "explanation": "Vì \\((\\tan x)' = \\frac{1}{\\cos^2 x}\\), họ nguyên hàm của \\(f(x) = \\frac{1}{\\cos^2 x}\\) là \\(F(x) = \\tan x + C\\) với \\(C\\) là hằng số tùy ý."
+  },
+  {
+    "id": "CK_117",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 30)",
+    "question": "Biết \\(\\int_0^{\\pi/2} \\frac{3\\cos x}{4 - \\sin x}\\,dx = a\\ln 2 + b\\ln 3\\). Tính \\(a + b\\).",
+    "options": [
+      "\\(6\\)",
+      "\\(0\\)",
+      "\\(9\\)",
+      "\\(3\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đặt \\(u = 4 - \\sin x \\Rightarrow du = -\\cos x\\,dx\\). Đổi cận: \\(x = 0 \\Rightarrow u = 4\\); \\(x = \\frac{\\pi}{2} \\Rightarrow u = 3\\).<br>\\(I = \\int_4^3 \\frac{-3\\,du}{u} = 3\\int_3^4 \\frac{du}{u} = 3(\\ln 4 - \\ln 3) = 6\\ln 2 - 3\\ln 3\\).<br>Suy ra \\(a = 6\\), \\(b = -3\\), nên \\(a + b = 3\\)."
+  },
+  {
+    "id": "CK_118",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 31)",
+    "question": "Diện tích hình phẳng giới hạn bởi: \\(x = -1\\), \\(x = 2\\), \\(y = 0\\), \\(y = x^2 - 2x\\) là",
+    "options": [
+      "\\(\\frac{4}{3}\\)",
+      "\\(1\\)",
+      "\\(\\frac{8}{3}\\)",
+      "\\(0\\)"
+    ],
+    "correct": 2,
+    "explanation": "Ta có \\(x^2 - 2x = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\), trong đó \\(x^2 - 2x \\ge 0\\) trên \\([-1, 0]\\) và \\(x^2 - 2x \\le 0\\) trên \\([0, 2]\\).<br>\\(S = \\int_{-1}^2 |x^2 - 2x|\\,dx = \\int_{-1}^0 (x^2 - 2x)\\,dx + \\int_0^2 (2x - x^2)\\,dx = \\left[\\frac{x^3}{3} - x^2\\right]_{-1}^0 + \\left[x^2 - \\frac{x^3}{3}\\right]_0^2 = \\frac{4}{3} + \\frac{4}{3} = \\frac{8}{3}\\)."
+  },
+  {
+    "id": "CK_119",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 11)",
+    "question": "Tính tích phân \\(I = \\int_1^2 x\\sqrt{4 - x^2}\\,dx\\)",
+    "options": [
+      "\\(I = -\\sqrt{3}\\)",
+      "\\(I = \\frac{\\sqrt{3}}{2}\\)",
+      "\\(I = -\\frac{\\sqrt{3}}{2}\\)",
+      "\\(I = \\sqrt{3}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đặt \\(u = 4 - x^2 \\Rightarrow x\\,dx = -\\frac{1}{2}du\\). Đổi cận: \\(x = 1 \\Rightarrow u = 3\\); \\(x = 2 \\Rightarrow u = 0\\).<br>\\(I = \\int_3^0 \\left(-\\frac{1}{2}\\right)\\sqrt{u}\\,du = \\frac{1}{2}\\int_0^3 u^{1/2}\\,du = \\frac{1}{3}\\left[u^{3/2}\\right]_0^3 = \\sqrt{3}\\)."
+  },
+  {
+    "id": "CK_120",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 18)",
+    "question": "Tích phân \\(I = \\int \\frac{\\ln^6 x}{x}\\,dx =\\)",
+    "options": [
+      "\\(\\frac{\\ln^6 x}{7} + C\\)",
+      "\\(\\frac{\\ln^7 x}{6} + C\\)",
+      "\\(-\\frac{\\ln^7 x}{7} + C\\)",
+      "\\(\\frac{\\ln^7 x}{7} + C\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đặt \\(u = \\ln x \\Rightarrow du = \\frac{dx}{x}\\). Khi đó \\(I = \\int u^6\\,du = \\frac{u^7}{7} + C = \\frac{\\ln^7 x}{7} + C\\)."
+  },
+  {
+    "id": "CK_121",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 23)",
+    "question": "Tập tất cả các nguyên hàm của hàm số \\(f(x) = \\frac{1}{x}\\), trong đó \\(x < 0\\) là",
+    "options": [
+      "\\(\\ln(-x)\\)",
+      "\\(\\ln(-x) + C\\)",
+      "\\(\\ln x\\)",
+      "\\(\\ln x + C\\)"
+    ],
+    "correct": 1,
+    "explanation": "Ta có \\(\\int \\frac{1}{x}\\,dx = \\ln|x| + C\\). Vì \\(x < 0\\) nên \\(|x| = -x\\), do đó tập tất cả các nguyên hàm là \\(\\ln(-x) + C\\)."
+  },
+  {
+    "id": "CK_122",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 25)",
+    "question": "Cho hàm \\(f(x)\\) xác định trên \\(D \\setminus \\left\\{\\frac{1}{2}\\right\\}\\) thỏa mãn \\(f'(x) = \\frac{2}{2x - 1}\\) và \\(f(0) = 1\\), \\(f(1) = 2\\). Tính \\(f(-1) + f(3) =?\\)",
+    "options": [
+      "\\(-3 - \\ln 15\\)",
+      "\\(3\\ln 15\\)",
+      "\\(3 + \\ln 15\\)",
+      "\\(-3\\ln 15\\)"
+    ],
+    "correct": 2,
+    "explanation": "Nguyên hàm là \\(\\int \\frac{2}{2x - 1}\\,dx = \\ln|2x - 1| + C\\) trên từng khoảng rời nhau \\(\\left(-\\infty, \\frac{1}{2}\\right)\\) và \\(\\left(\\frac{1}{2}, +\\infty\\right)\\):<br>- Với \\(x < \\frac{1}{2}\\): \\(f(x) = \\ln(1 - 2x) + C_1\\); từ \\(f(0) = 1 \\Rightarrow C_1 = 1\\), nên \\(f(-1) = \\ln 3 + 1\\).<br>- Với \\(x > \\frac{1}{2}\\): \\(f(x) = \\ln(2x - 1) + C_2\\); từ \\(f(1) = 2 \\Rightarrow C_2 = 2\\), nên \\(f(3) = \\ln 5 + 2\\).<br>Vậy \\(f(-1) + f(3) = 3 + \\ln 3 + \\ln 5 = 3 + \\ln 15\\)."
+  },
+  {
+    "id": "CK_123",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 21)",
+    "question": "Họ nguyên hàm của hàm \\(\\frac{\\sin x}{\\cos^2 x + 1}\\) là",
+    "options": [
+      "\\(\\arctan(\\cos x) + C\\)",
+      "\\(-\\arctan(\\cos x) + C\\)",
+      "\\(\\tan x + C\\)",
+      "\\(-\\tan x + C\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đặt \\(u = \\cos x \\Rightarrow du = -\\sin x\\,dx\\). Khi đó \\(\\int \\frac{\\sin x}{\\cos^2 x + 1}\\,dx = \\int \\frac{-du}{u^2 + 1} = -\\arctan u + C = -\\arctan(\\cos x) + C\\)."
+  },
+  {
+    "id": "CK_124",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 22)",
+    "question": "Sử dụng phép đổi biến \\(u = x^2\\), tích phân \\(\\int_{0}^{2} 2x e^{x^2}\\,dx\\) trở thành",
+    "options": [
+      "\\(\\int_{0}^{4} e^u\\,du\\)",
+      "\\(\\frac{1}{2}\\int_{0}^{4} e^u\\,du\\)",
+      "\\(2\\int_{0}^{4} e^u\\,du\\)",
+      "\\(2\\int_{0}^{2} e^u\\,du\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đặt \\(u = x^2 \\Rightarrow du = 2x\\,dx\\). Đổi cận: \\(x = 0 \\Rightarrow u = 0\\); \\(x = 2 \\Rightarrow u = 4\\). Suy ra \\(\\int_{0}^{2} 2x e^{x^2}\\,dx = \\int_{0}^{4} e^u\\,du\\)."
+  },
+  {
+    "id": "CK_125",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 10)",
+    "question": "Độ dài cung \\(y = x^4\\); \\(x \\in [1; 3]\\) là \\(l =\\)",
+    "options": [
+      "\\(\\int_1^3 \\sqrt{1 + x^6}\\,dx\\)",
+      "\\(\\int_1^3 \\sqrt{1 + 16x^6}\\,dx\\)",
+      "\\(\\int_1^3 \\sqrt{1 - x^6}\\,dx\\)",
+      "\\(\\int_1^3 \\sqrt{1 - 16x^6}\\,dx\\)"
+    ],
+    "correct": 1,
+    "explanation": "Ta có \\(y' = 4x^3 \\implies (y')^2 = 16x^6\\). Áp dụng công thức độ dài cung phẳng \\(l = \\int_a^b \\sqrt{1 + (y')^2}\\,dx\\), ta được \\(l = \\int_1^3 \\sqrt{1 + 16x^6}\\,dx\\)."
+  },
+  {
+    "id": "CK_126",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 11)",
+    "question": "Hàm số \\(F(x) = \\arctan e^x\\) là một nguyên hàm của hàm nào dưới đây",
+    "options": [
+      "\\(f(x) = \\frac{1}{e^{2x} + 1}\\)",
+      "\\(f(x) = \\frac{1}{e^x - e^{-x}}\\)",
+      "\\(f(x) = \\frac{1}{e^x + e^{-x}}\\)",
+      "\\(f(x) = \\frac{1}{e^{2x} - 1}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Lấy đạo hàm theo quy tắc hàm hợp: \\(F'(x) = \\frac{(e^x)'}{1 + (e^x)^2} = \\frac{e^x}{1 + e^{2x}} = \\frac{1}{e^{-x} + e^x} = \\frac{1}{e^x + e^{-x}}\\)."
+  },
+  {
+    "id": "CK_127",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 12)",
+    "question": "Tính tích phân \\(I = \\int \\frac{dx}{(x + 1)^2 + 4}\\)",
+    "options": [
+      "\\(I = \\arctan\\frac{x + 1}{4} + C\\)",
+      "\\(I = \\frac{1}{2}\\arctan\\frac{x + 1}{2} + C\\)",
+      "\\(I = -\\frac{1}{x + 1} + C\\)",
+      "\\(I = \\arcsin\\frac{x + 1}{4} + C\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng công thức \\(\\int \\frac{du}{u^2 + a^2} = \\frac{1}{a}\\arctan\\frac{u}{a} + C\\) với \\(u = x + 1\\) và \\(a = 2\\), ta được \\(I = \\frac{1}{2}\\arctan\\frac{x + 1}{2} + C\\)."
+  },
+  {
+    "id": "CK_128",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 13)",
+    "question": "Tính tích phân \\(I = \\int \\frac{dx}{\\sqrt{x^2 + 2x + 10}}\\)",
+    "options": [
+      "\\(I = \\ln\\left|x - \\sqrt{x^2 + 2x + 10}\\right| + C\\)",
+      "\\(I = \\ln\\left|x + \\sqrt{x^2 + 2x + 10}\\right| + C\\)",
+      "\\(I = \\ln\\left|x + 1 + \\sqrt{x^2 + 2x + 10}\\right| + C\\)",
+      "\\(I = \\ln\\left|x + 1 - \\sqrt{x^2 + 2x + 10}\\right| + C\\)"
+    ],
+    "correct": 2,
+    "explanation": "Viết \\(x^2 + 2x + 10 = (x + 1)^2 + 9\\) và đặt \\(u = x + 1\\). Áp dụng công thức \\(\\int \\frac{du}{\\sqrt{u^2 + a^2}} = \\ln\\left|u + \\sqrt{u^2 + a^2}\\right| + C\\), ta được \\(I = \\ln\\left|x + 1 + \\sqrt{x^2 + 2x + 10}\\right| + C\\)."
+  },
+  {
+    "id": "CK_129",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 18)",
+    "question": "Diện tích hình phẳng giới hạn bởi các đường \\(y = e^x\\); \\(y = 1\\); \\(x = 1\\) là",
+    "options": [
+      "\\(3 + e\\)",
+      "\\(3 - e\\)",
+      "\\(e + 2\\)",
+      "\\(e - 2\\)"
+    ],
+    "correct": 3,
+    "explanation": "Giao điểm của \\(y = e^x\\) và \\(y = 1\\) có hoành độ \\(x = 0\\). Trên đoạn \\([0, 1]\\) ta có \\(e^x \\ge 1\\), suy ra diện tích hình phẳng là \\(S = \\int_0^1 (e^x - 1)\\,dx = \\left.(e^x - x)\\right|_0^1 = (e - 1) - (1 - 0) = e - 2\\)."
+  },
+  {
+    "id": "CK_130",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 23)",
+    "question": "Biết \\(f'(x) = 2\\sin^2 x + 1\\), \\(f(0) = 4\\), khi đó \\(\\int_0^{\\pi/4} f(x)\\,dx\\) bằng",
+    "options": [
+      "\\(\\frac{\\pi^2 - 4}{16}\\)",
+      "\\(\\frac{\\pi^2 + 16\\pi}{16}\\)",
+      "\\(\\frac{\\pi^2 + 16\\pi - 4}{16}\\)",
+      "\\(\\frac{\\pi^2 + 4}{4}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Hạ bậc \\(f'(x) = 2\\sin^2 x + 1 = 2 - \\cos 2x\\). Lấy nguyên hàm: \\(f(x) = 2x - \\frac{1}{2}\\sin 2x + C\\). Từ \\(f(0) = 4 \\implies C = 4\\), suy ra \\(f(x) = 2x - \\frac{1}{2}\\sin 2x + 4\\). Khi đó \\(\\int_0^{\\pi/4} f(x)\\,dx = \\left.\\left(x^2 + \\frac{1}{4}\\cos 2x + 4x\\right)\\right|_0^{\\pi/4} = \\left(\\frac{\\pi^2}{16} + 0 + \\pi\\right) - \\frac{1}{4} = \\frac{\\pi^2 + 16\\pi - 4}{16}\\)."
+  },
+  {
+    "id": "CK_131",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 4)",
+    "question": "Tích phân \\(I = \\int \\sin(5x - 2)\\,dx =\\)",
+    "options": [
+      "\\(-\\frac{\\cos(5x - 2)}{5} + C\\)",
+      "\\(\\frac{\\cos(5x - 2)}{5} + C\\)",
+      "\\(-\\frac{\\cos(5x - 2)}{2} + C\\)",
+      "\\(\\frac{\\cos(5x - 2)}{2} + C\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đưa vào dấu vi phân \\(d(5x - 2) = 5\\,dx\\): \\(I = \\frac{1}{5}\\int \\sin(5x - 2)\\,d(5x - 2) = -\\frac{\\cos(5x - 2)}{5} + C\\)."
+  },
+  {
+    "id": "CK_132",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 5)",
+    "question": "Tìm 1 nguyên hàm của hàm \\(f(x) = a^x\\) \\((0 < a \\neq 1)\\)",
+    "options": [
+      "\\(F(x) = a^{x+1}\\)",
+      "\\(F(x) = \\frac{a^{x+1}}{x+1}\\)",
+      "\\(F(x) = a^x \\ln a\\)",
+      "\\(F(x) = \\frac{a^x}{\\ln a}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Theo bảng nguyên hàm cơ bản, \\(\\int a^x\\,dx = \\frac{a^x}{\\ln a} + C\\) với \\(0 < a \\neq 1\\). Chọn \\(C = 0\\) ta được một nguyên hàm là \\(F(x) = \\frac{a^x}{\\ln a}\\)."
+  },
+  {
+    "id": "CK_133",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 6)",
+    "question": "Một nguyên hàm của \\(f(x) = \\frac{1}{4x^3}\\) là",
+    "options": [
+      "\\(F(x) = \\frac{1}{2x^2}\\)",
+      "\\(F(x) = -\\frac{1}{8x^2}\\)",
+      "\\(F(x) = \\frac{1}{8x^2}\\)",
+      "\\(F(x) = -\\frac{1}{2x^2}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Ta có \\(\\int \\frac{1}{4x^3}\\,dx = \\frac{1}{4}\\int x^{-3}\\,dx = \\frac{1}{4} \\cdot \\frac{x^{-2}}{-2} + C = -\\frac{1}{8x^2} + C\\). Chọn \\(C = 0\\) ta được \\(F(x) = -\\frac{1}{8x^2}\\)."
+  },
+  {
+    "id": "CK_134",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 11)",
+    "question": "Tính tích phân \\(I = \\int_0^3 |x - 1|\\,dx\\)",
+    "options": [
+      "\\(\\frac{5}{2}\\)",
+      "\\(\\frac{7}{2}\\)",
+      "\\(2\\)",
+      "\\(\\frac{3}{2}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Tách cận tại điểm đổi dấu \\(x = 1\\): \\(I = \\int_0^1 (1 - x)\\,dx + \\int_1^3 (x - 1)\\,dx = \\left[x - \\frac{x^2}{2}\\right]_0^1 + \\left[\\frac{x^2}{2} - x\\right]_1^3 = \\frac{1}{2} + 2 = \\frac{5}{2}\\)."
+  },
+  {
+    "id": "CK_135",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 12)",
+    "question": "Độ dài đường cong cho bởi phương trình trong tọa độ cực \\(r = 4\\varphi\\), \\(1 \\le \\varphi \\le 2\\) được tính bởi công thức",
+    "options": [
+      "\\(L = \\int_1^2 8\\varphi^2\\,d\\varphi\\)",
+      "\\(L = \\int_1^2 \\sqrt{16\\varphi^2 + 16}\\,d\\varphi\\)",
+      "\\(L = \\int_1^2 16\\varphi^2\\,d\\varphi\\)",
+      "\\(L = \\int_1^2 \\sqrt{1 + 16\\varphi^2}\\,d\\varphi\\)"
+    ],
+    "correct": 1,
+    "explanation": "Với \\(r = 4\\varphi\\) ta có \\(r' = 4\\). Áp dụng công thức độ dài cung trong tọa độ cực: \\(L = \\int_{\\varphi_1}^{\\varphi_2} \\sqrt{r^2 + (r')^2}\\,d\\varphi = \\int_1^2 \\sqrt{16\\varphi^2 + 16}\\,d\\varphi\\)."
+  },
+  {
+    "id": "CK_136",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 19)",
+    "question": "Cho hình phẳng \\(D\\) giới hạn bởi các đường \\(y = \\sqrt{2 + \\cos x}\\); trục hoành và \\(x = \\frac{\\pi}{2}\\); \\(x = 0\\). Khối tròn xoay tạo thành khi quay \\(D\\) quanh trục \\(Ox\\) có thể tích \\(V = ?\\)",
+    "options": [
+      "\\(V = \\pi(\\pi - 1)\\)",
+      "\\(V = \\pi(\\pi + 1)\\)",
+      "\\(V = \\pi - 1\\)",
+      "\\(V = \\pi + 1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng công thức thể tích khối tròn xoay quanh trục \\(Ox\\): \\(V = \\pi\\int_0^{\\pi/2} y^2\\,dx = \\pi\\int_0^{\\pi/2} (2 + \\cos x)\\,dx = \\pi\\left[2x + \\sin x\\right]_0^{\\pi/2} = \\pi(\\pi + 1)\\)."
+  },
+  {
+    "id": "CK_137",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 20)",
+    "question": "Tìm nguyên hàm của hàm số \\(f(x) = \\tan 2x\\)",
+    "options": [
+      "\\(\\ln |\\cos(2x)| + C\\)",
+      "\\(-\\frac{1}{2}\\ln |\\cos(2x)| + C\\)",
+      "\\(-\\frac{1}{2}\\ln |\\cos(2x)| - x + C\\)",
+      "\\(-\\frac{1}{2}\\ln |\\cos(2x)| + x + C\\)"
+    ],
+    "correct": 1,
+    "explanation": "Viết \\(\\int \\tan 2x\\,dx = \\int \\frac{\\sin 2x}{\\cos 2x}\\,dx = -\\frac{1}{2}\\int \\frac{d(\\cos 2x)}{\\cos 2x} = -\\frac{1}{2}\\ln|\\cos(2x)| + C\\)."
+  },
+  {
+    "id": "CK_138",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 23)",
+    "question": "Diện tích hình phẳng được giới hạn bởi đường \\(y = x^3 - x\\) và \\(y = x - x^2\\) bằng",
+    "options": [
+      "\\(\\frac{9}{4}\\)",
+      "\\(\\frac{81}{12}\\)",
+      "\\(3\\)",
+      "\\(\\frac{37}{12}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Hoành độ giao điểm: \\(x^3 - x = x - x^2 \\Leftrightarrow x^3 + x^2 - 2x = 0 \\Leftrightarrow x \\in \\{-2; 0; 1\\}\\). Xét dấu biểu thức \\(x^3 + x^2 - 2x\\) trên từng đoạn, ta có \\(S = \\int_{-2}^0 (x^3 + x^2 - 2x)\\,dx - \\int_0^1 (x^3 + x^2 - 2x)\\,dx = \\frac{8}{3} + \\frac{5}{12} = \\frac{37}{12}\\)."
+  },
+  {
+    "id": "CK_139",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 24)",
+    "question": "Cho \\(\\int_0^6 f(x)\\,dx = 12\\). Giá trị của \\(\\int_0^2 f(3x)\\,dx\\) là",
+    "options": [
+      "\\(2\\)",
+      "\\(36\\)",
+      "\\(4\\)",
+      "\\(6\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đổi biến \\(t = 3x \\Rightarrow dx = \\frac{dt}{3}\\); khi \\(x = 0 \\Rightarrow t = 0\\), \\(x = 2 \\Rightarrow t = 6\\). Suy ra \\(\\int_0^2 f(3x)\\,dx = \\frac{1}{3}\\int_0^6 f(t)\\,dt = \\frac{12}{3} = 4\\)."
+  },
+  {
+    "id": "CK_140",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 4)",
+    "question": "Nếu hàm \\(F(x)\\) là nguyên hàm bất kỳ của hàm \\(f(x)\\) trên \\((a, b)\\) thì tích phân không xác định của hàm \\(f(x)\\) trên khoảng này là (\\(C\\) là hằng số tùy ý)",
+    "options": [
+      "\\(\\int f(x)\\,dx = f(x) + C\\)",
+      "\\(\\int f(x)\\,dx = -F(x) + C\\)",
+      "\\(\\int f(x)\\,dx = F(x) + C\\)",
+      "\\(\\int f(x)\\,dx = -f(x) + C\\)"
+    ],
+    "correct": 2,
+    "explanation": "Theo định nghĩa tích phân bất định, họ tất cả các nguyên hàm của \\(f(x)\\) trên khoảng \\((a, b)\\) được viết là \\(\\int f(x)\\,dx = F(x) + C\\)."
+  },
+  {
+    "id": "CK_141",
+    "chapter": 3,
+    "methodId": "c3_indef_def",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 5)",
+    "question": "Họ nguyên hàm của \\(\\sin 3x\\) là",
+    "options": [
+      "\\(\\frac{\\cos 3x}{3} + C\\)",
+      "\\(-\\frac{\\cos 3x}{3} + C\\)",
+      "\\(\\frac{\\sin 3x}{3} + C\\)",
+      "\\(-\\frac{\\sin 3x}{3} + C\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng công thức \\(\\int \\sin(ax)\\,dx = -\\frac{\\cos(ax)}{a} + C\\) với \\(a = 3\\), ta được \\(\\int \\sin 3x\\,dx = -\\frac{\\cos 3x}{3} + C\\)."
+  },
+  {
+    "id": "CK_142",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 1)",
+    "question": "Cho chuỗi (I): \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{n^2 + n + 1}\\), (II): \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{2n + 1}\\), ta có mệnh đề sau:",
+    "options": [
+      "(I), (II) đều hội tụ tuyệt đối",
+      "(I), (II) đều hội tụ tương đối",
+      "(I) HT tuyệt đối, (II) HT tương đối",
+      "(I) HT tương đối, (II) HT tuyệt đối"
+    ],
+    "correct": 2,
+    "explanation": "Với (I): \\(\\frac{1}{n^2 + n + 1} \\sim \\frac{1}{n^2}\\) nên \\(\\sum |u_n|\\) hội tụ, suy ra (I) hội tụ tuyệt đối. Với (II): \\(\\frac{1}{2n + 1} \\sim \\frac{1}{2n}\\) nên \\(\\sum |v_n|\\) phân kỳ, nhưng (II) đan dấu với \\(\\frac{1}{2n + 1}\\) giảm về \\(0\\) nên hội tụ theo Leibniz; suy ra (II) hội tụ tương đối."
+  },
+  {
+    "id": "CK_143",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 19)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{\\sin n}{\\sqrt{n^4 + 3n + 1}}\\) là chuỗi",
+    "options": [
+      "đan dấu",
+      "phân kì",
+      "bán hội tụ",
+      "hội tụ tuyệt đối"
+    ],
+    "correct": 3,
+    "explanation": "Ta có \\(\\left|\\frac{\\sin n}{\\sqrt{n^4 + 3n + 1}}\\right| \\le \\frac{1}{\\sqrt{n^4}} = \\frac{1}{n^2}\\) với mọi \\(n \\ge 1\\). Vì chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^2}\\) hội tụ nên chuỗi \\(\\sum_{n=1}^{+\\infty} \\left|\\frac{\\sin n}{\\sqrt{n^4 + 3n + 1}}\\right|\\) hội tụ; suy ra chuỗi đã cho hội tụ tuyệt đối."
+  },
+  {
+    "id": "CK_144",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 7)",
+    "question": "Chuỗi nào dưới đây là chuỗi đan dấu",
+    "options": [
+      "\\(S = -1 - \\frac{1}{2} - \\frac{1}{3} - \\frac{1}{4} - \\dots\\)",
+      "\\(S = 1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots\\)",
+      "\\(S = \\frac{1}{2} + \\frac{1}{2^2} + \\frac{1}{2^3} + \\dots\\)",
+      "\\(S = 1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\dots\\)"
+    ],
+    "correct": 1,
+    "explanation": "Chuỗi đan dấu là chuỗi có dấu các số hạng liên tiếp thay đổi xen kẽ giữa dấu cộng và dấu trừ, tức \\(S = 1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots = \\sum_{n=1}^{+\\infty} \\frac{(-1)^{n-1}}{n}\\)."
+  },
+  {
+    "id": "CK_145",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 16)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{\\sin(3n)}{n!}\\); Mệnh đề nào đúng?",
+    "options": [
+      "Chuỗi hội tụ tuyệt đối",
+      "Chuỗi có số hạng tổng quát dần đến \\(-1\\)",
+      "Chuỗi hội tụ có điều kiện",
+      "Chuỗi phân kỳ"
+    ],
+    "correct": 0,
+    "explanation": "Xét chuỗi trị tuyệt đối, ta có \\(\\left|\\frac{\\sin(3n)}{n!}\\right| \\le \\frac{1}{n!}\\) với mọi \\(n \\ge 1\\). Chuỗi dương \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n!}\\) hội tụ (theo tiêu chuẩn D'Alembert: \\(\\frac{1/(n+1)!}{1/n!} = \\frac{1}{n+1} \\to 0 < 1\\)), nên theo tiêu chuẩn so sánh, \\(\\sum_{n=1}^{+\\infty} \\left|\\frac{\\sin(3n)}{n!}\\right|\\) hội tụ. Vậy chuỗi đã cho hội tụ tuyệt đối."
+  },
+  {
+    "id": "CK_146",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 21)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n n^{30}}{n^{\\alpha} + n^2 + 1}\\) là bán hội tụ khi và chỉ khi",
+    "options": [
+      "\\(30 \\le \\alpha < 31\\)",
+      "\\(30 \\le \\alpha \\le 31\\)",
+      "\\(30 < \\alpha \\le 31\\)",
+      "\\(30 < \\alpha < 31\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đặt \\(a_n = \\frac{n^{30}}{n^{\\alpha} + n^2 + 1} > 0\\). Nếu \\(\\alpha \\le 30\\) thì \\(a_n \\not\\to 0\\) nên chuỗi phân kỳ. Với \\(\\alpha > 30\\), ta có \\(a_n \\sim \\frac{1}{n^{\\alpha - 30}}\\), dãy \\((a_n)\\) đơn điệu giảm về \\(0\\) kể từ một chỉ số đủ lớn nên chuỗi đan dấu hội tụ theo tiêu chuẩn Leibniz. Mặt khác, chuỗi trị tuyệt đối \\(\\sum_{n=1}^{+\\infty} a_n\\) phân kỳ khi và chỉ khi \\(\\alpha - 30 \\le 1 \\iff \\alpha \\le 31\\). Vậy chuỗi bán hội tụ khi và chỉ khi \\(30 < \\alpha \\le 31\\)."
+  },
+  {
+    "id": "CK_147",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 15)",
+    "question": "Biết chuỗi số có dấu bất kỳ \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ, khẳng định nào sau đây luôn đúng",
+    "options": [
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ tương đối",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} (-1)^n a_n\\) hội tụ",
+      "\\(\\lim_{n \\to \\infty} |a_n| = 0\\)",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ tuyệt đối"
+    ],
+    "correct": 2,
+    "explanation": "Theo điều kiện cần của sự hội tụ, chuỗi \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ suy ra \\(\\lim_{n \\to \\infty} a_n = 0\\), tương đương với \\(\\lim_{n \\to \\infty} |a_n| = 0\\)."
+  },
+  {
+    "id": "CK_148",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 2)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{\\infty} \\cos(n\\pi)\\) là",
+    "options": [
+      "Chuỗi lũy thừa",
+      "Chuỗi số dương",
+      "Chuỗi số âm",
+      "Chuỗi đan dấu"
+    ],
+    "correct": 3,
+    "explanation": "Vì \\(\\cos(n\\pi) = (-1)^n\\) với mọi số nguyên dương \\(n\\), chuỗi có dạng \\(\\sum_{n=1}^{\\infty} (-1)^n\\), nên đây là chuỗi đan dấu."
+  },
+  {
+    "id": "CK_149",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 21)",
+    "question": "Biết chuỗi số \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ tuyệt đối. Khẳng định nào sai",
+    "options": [
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} (-a_n)\\) hội tụ",
+      "\\(\\lim_{n \\to \\infty} a_n = 0\\)",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} (-1)^n a_n\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{a_n^2+1}\\) hội tụ"
+    ],
+    "correct": 3,
+    "explanation": "Vì \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ nên \\(\\lim_{n \\to \\infty} a_n = 0\\), dẫn đến \\(\\lim_{n \\to \\infty} \\frac{1}{a_n^2 + 1} = 1 \\ne 0\\). Do đó chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{a_n^2 + 1}\\) luôn phân kỳ, nên khẳng định này sai."
+  },
+  {
+    "id": "CK_150",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 14)",
+    "question": "Cho hai chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^{2n}}{\\sqrt{n}}\\) (I) và \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^{n+1}}{\\sqrt{n}}\\) (II). Nhận định nào sau đây đúng?",
+    "options": [
+      "Chuỗi (I) hội tụ, chuỗi (II) phân kỳ.",
+      "Nếu chuỗi (I) phân kỳ thì chuỗi (II) phân kỳ.",
+      "Chuỗi (I) phân kỳ, chuỗi (II) hội tụ.",
+      "Cả hai chuỗi (I) và (II) đều phân kỳ."
+    ],
+    "correct": 2,
+    "explanation": "Chuỗi (I) bằng \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^{1/2}}\\), phân kỳ vì \\(\\alpha = \\frac{1}{2} \\le 1\\). Chuỗi (II) là chuỗi đan dấu có \\(u_n = \\frac{1}{\\sqrt{n}}\\) giảm dần về \\(0\\), nên hội tụ theo tiêu chuẩn Leibniz."
+  },
+  {
+    "id": "CK_151",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 2)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n n^2\\) là",
+    "options": [
+      "Chuỗi số dương",
+      "Chuỗi số âm",
+      "Chuỗi cấp số nhân",
+      "Chuỗi đan dấu"
+    ],
+    "correct": 3,
+    "explanation": "Số hạng tổng quát có dạng \\((-1)^n u_n\\) với \\(u_n = n^2 > 0\\) mọi \\(n \\ge 1\\), nên các số hạng đổi dấu luân phiên; đây là chuỗi đan dấu."
+  },
+  {
+    "id": "CK_152",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 1)",
+    "question": "Chuỗi nào dưới đây là chuỗi đan dấu?",
+    "options": [
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{n^2 + 1}\\)",
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^2 + 1}\\)",
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{1}{n}\\)",
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{1}{1 - n}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{n^2 + 1}\\) có dạng \\(\\sum_{n=1}^{+\\infty} (-1)^n u_n\\) với \\(u_n = \\frac{1}{n^2 + 1} > 0\\) mọi \\(n \\ge 1\\), nên các số hạng đổi dấu luân phiên và là chuỗi đan dấu."
+  },
+  {
+    "id": "CK_153",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 9)",
+    "question": "Biết chuỗi số dương \\(\\sum_{n=1}^{\\infty} a_n\\) hội tụ, \\(S_n\\) là tổng riêng thứ \\(n\\). Khẳng định nào sau đây sai?",
+    "options": [
+      "Chuỗi đan dấu \\(\\sum_{n=1}^{\\infty} (-1)^n a_n\\) phân kỳ",
+      "\\(\\{S_n\\}\\) là dãy số tăng",
+      "\\(\\lim_{n \\to \\infty} a_n = 0\\)",
+      "\\(\\{S_n\\}\\) là dãy số bị chặn"
+    ],
+    "correct": 0,
+    "explanation": "Vì chuỗi số dương \\(\\sum_{n=1}^{\\infty} a_n\\) hội tụ, ta có \\(\\sum_{n=1}^{\\infty} |(-1)^n a_n| = \\sum_{n=1}^{\\infty} a_n\\) hội tụ, tức là chuỗi \\(\\sum_{n=1}^{\\infty} (-1)^n a_n\\) hội tụ tuyệt đối (do đó hội tụ). Vậy khẳng định chuỗi đan dấu đó phân kỳ là sai."
+  },
+  {
+    "id": "CK_154",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 23)",
+    "question": "Cho hai chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^{2n+1}}{2n+1}\\) (I) và \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^{n+1}}{n+1}\\) (II). Khẳng định nào sau đây đúng?",
+    "options": [
+      "Cả hai chuỗi (I) và (II) đều hội tụ.",
+      "Chuỗi (I) hội tụ, chuỗi (II) phân kỳ.",
+      "Cả hai chuỗi (I) và (II) đều phân kỳ.",
+      "Chuỗi (I) phân kỳ, chuỗi (II) hội tụ."
+    ],
+    "correct": 3,
+    "explanation": "Chuỗi (I) có \\((-1)^{2n+1} = -1\\) nên (I) bằng \\(-\\sum_{n=1}^{+\\infty} \\frac{1}{2n+1}\\); do \\(\\frac{1}{2n+1} \\sim \\frac{1}{2n}\\) nên (I) phân kỳ. Chuỗi (II) là chuỗi đan dấu với \\(\\frac{1}{n+1}\\) giảm về \\(0\\) nên hội tụ theo tiêu chuẩn Leibniz."
+  },
+  {
+    "id": "CK_155",
+    "chapter": 4,
+    "methodId": "c4_alt",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 3)",
+    "question": "Cho chuỗi đan dấu \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{n^\\alpha}\\). Khi đó chuỗi hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha = 0\\)",
+      "\\(\\alpha > 0\\)",
+      "\\(\\alpha = -1\\)",
+      "\\(\\alpha < 0\\)"
+    ],
+    "correct": 1,
+    "explanation": "Với \\(\\alpha > 0\\), dãy \\(u_n = \\frac{1}{n^\\alpha}\\) dương, giảm ngặt và \\(\\lim_{n \\to +\\infty} u_n = 0\\), nên chuỗi hội tụ theo tiêu chuẩn Leibniz. Với \\(\\alpha \\le 0\\), số hạng tổng quát không tiến về \\(0\\) nên chuỗi phân kỳ. Vậy chuỗi hội tụ khi và chỉ khi \\(\\alpha > 0\\)."
+  },
+  {
+    "id": "CK_156",
+    "chapter": 4,
+    "methodId": "c4_dal_cauchy",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 17)",
+    "question": "Cho \\(a > 0\\). Chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{an}{5n + 2}\\right)^n\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(a \\ge 5\\)",
+      "\\(a < 5\\)",
+      "\\(a < 4\\)",
+      "\\(a \\ge 4\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đây là chuỗi dương. Áp dụng tiêu chuẩn Cauchy: \\(C = \\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\lim_{n\\to\\infty} \\frac{an}{5n + 2} = \\frac{a}{5}\\). Chuỗi hội tụ khi \\(\\frac{a}{5} < 1 \\iff a < 5\\) và phân kỳ khi \\(a > 5\\). Tại \\(a = 5\\), \\(\\lim_{n\\to\\infty} \\left(\\frac{5n}{5n+2}\\right)^n = e^{-2/5} \\neq 0\\) nên chuỗi phân kỳ. Vậy chuỗi hội tụ khi và chỉ khi \\(a < 5\\)."
+  },
+  {
+    "id": "CK_157",
+    "chapter": 4,
+    "methodId": "c4_dal_cauchy",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 9)",
+    "question": "Nếu tồn tại \\(\\lim_{n\\to +\\infty} \\sqrt[n]{|u_n|} = 0\\), kết luận nào đúng về chuỗi số \\(\\sum_{n=1}^{+\\infty} u_n\\)?",
+    "options": [
+      "Chuỗi bán hội tụ",
+      "Chuỗi phân kỳ",
+      "Chuỗi chỉ hội tụ khi \\((u_n)\\) là dãy đơn điệu giảm",
+      "Chuỗi hội tụ tuyệt đối"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng tiêu chuẩn căn Cauchy cho chuỗi số dương \\(\\sum_{n=1}^{+\\infty} |u_n|\\), ta có \\(C = \\lim_{n\\to +\\infty} \\sqrt[n]{|u_n|} = 0 < 1\\) nên chuỗi \\(\\sum_{n=1}^{+\\infty} |u_n|\\) hội tụ. Vậy chuỗi \\(\\sum_{n=1}^{+\\infty} u_n\\) hội tụ tuyệt đối."
+  },
+  {
+    "id": "CK_158",
+    "chapter": 4,
+    "methodId": "c4_dal_cauchy",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 14)",
+    "question": "Cho \\(S = \\sum_{n=1}^{+\\infty} a_n\\) với \\(a_n = \\frac{4^n n!}{n^n}\\). Tính \\(L = \\lim_{n \\to +\\infty} \\frac{a_{n+1}}{a_n}\\), ta có",
+    "options": [
+      "\\(L = \\frac{1}{4}\\)",
+      "\\(L = \\frac{4}{e}\\)",
+      "\\(L = \\frac{\\pi}{16}\\)",
+      "\\(L = 0\\)"
+    ],
+    "correct": 1,
+    "explanation": "Xét tỉ số D'Alembert: \\(\\frac{a_{n+1}}{a_n} = \\frac{4^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{4^n n!} = \\frac{4}{\\left(1 + \\frac{1}{n}\\right)^n}\\). Cho \\(n \\to +\\infty\\), ta được \\(L = \\frac{4}{e}\\)."
+  },
+  {
+    "id": "CK_159",
+    "chapter": 4,
+    "methodId": "c4_dal_cauchy",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 25)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\left(\\frac{n}{3n + 2}\\right)^{n/2}\\)",
+    "options": [
+      "có số hạng tổng quát dần về 1 khi \\(n \\to \\infty\\)",
+      "phân kỳ theo tiêu chuẩn D’Alembert",
+      "hội tụ theo tiêu chuẩn Cauchy",
+      "phân kỳ theo tiêu chuẩn tích phân"
+    ],
+    "correct": 2,
+    "explanation": "Chuỗi có số hạng dương \\(u_n = \\left(\\frac{n}{3n + 2}\\right)^{n/2}\\). Áp dụng tiêu chuẩn Cauchy:<br>\\(C = \\lim_{n \\to +\\infty} \\sqrt[n]{u_n} = \\lim_{n \\to +\\infty} \\sqrt{\\frac{n}{3n + 2}} = \\frac{1}{\\sqrt{3}} < 1\\).<br>Vậy chuỗi hội tụ theo tiêu chuẩn Cauchy."
+  },
+  {
+    "id": "CK_160",
+    "chapter": 4,
+    "methodId": "c4_dal_cauchy",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 16)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\left(\\frac{4n + 7}{5n + 3}\\right)^n\\)",
+    "options": [
+      "phân kỳ theo tiêu chuẩn D’Alembert",
+      "phân kỳ theo tiêu chuẩn tích phân",
+      "có số hạng tổng quát dần về 1",
+      "hội tụ theo tiêu chuẩn Cauchy"
+    ],
+    "correct": 3,
+    "explanation": "Chuỗi có số hạng dương \\(u_n = \\left(\\frac{4n + 7}{5n + 3}\\right)^n\\). Áp dụng tiêu chuẩn Cauchy:<br>\\(C = \\lim_{n \\to +\\infty} \\sqrt[n]{u_n} = \\lim_{n \\to +\\infty} \\frac{4n + 7}{5n + 3} = \\frac{4}{5} < 1\\).<br>Vậy chuỗi hội tụ theo tiêu chuẩn Cauchy."
+  },
+  {
+    "id": "CK_161",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 6)",
+    "question": "Tìm miền hội tụ của \\(\\sum_{n=1}^{+\\infty} n!\\,(x + 1)^n\\)",
+    "options": [
+      "\\(\\{-1\\}\\)",
+      "\\(\\{0\\}\\)",
+      "\\((-2, 0)\\)",
+      "\\([-2, 0]\\)"
+    ],
+    "correct": 0,
+    "explanation": "Chuỗi lũy thừa tâm \\(x_0 = -1\\) có hệ số \\(a_n = n!\\). Bán kính hội tụ \\(R = \\lim_{n \\to +\\infty} \\frac{a_n}{a_{n+1}} = \\lim_{n \\to +\\infty} \\frac{1}{n + 1} = 0\\). Do đó chuỗi chỉ hội tụ tại tâm \\(x = -1\\), miền hội tụ là \\(\\{-1\\}\\)."
+  },
+  {
+    "id": "CK_162",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 33)",
+    "question": "Miền hội tụ của chuỗi hàm \\(\\sum_{n=2}^{+\\infty} \\frac{1}{n\\ln n}(x - 2)^n\\) là",
+    "options": [
+      "\\((1, 3)\\)",
+      "\\(\\{2\\}\\)",
+      "\\([1, 3)\\)",
+      "\\((-2, 2)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Chuỗi lũy thừa tâm \\(x_0 = 2\\) có bán kính hội tụ \\(R = \\lim_{n \\to +\\infty} \\frac{(n + 1)\\ln(n + 1)}{n\\ln n} = 1\\), nên khoảng hội tụ là \\((1, 3)\\). Tại \\(x = 1\\), chuỗi \\(\\sum_{n=2}^{+\\infty} \\frac{(-1)^n}{n\\ln n}\\) hội tụ theo tiêu chuẩn Leibniz. Tại \\(x = 3\\), chuỗi \\(\\sum_{n=2}^{+\\infty} \\frac{1}{n\\ln n}\\) phân kỳ theo tiêu chuẩn tích phân (\\(\\int_{2}^{+\\infty} \\frac{dx}{x\\ln x} = +\\infty\\)). Vậy miền hội tụ là \\([1, 3)\\)."
+  },
+  {
+    "id": "CK_163",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 34)",
+    "question": "Miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n 3^n} x^n\\) là",
+    "options": [
+      "\\([-3, 3)\\)",
+      "\\([-3, 3]\\)",
+      "\\((-3, 3]\\)",
+      "\\((-3, 3)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Chuỗi lũy thừa tâm \\(x_0 = 0\\) có \\(a_n = \\frac{1}{n 3^n}\\), suy ra bán kính hội tụ \\(R = \\lim_{n \\to +\\infty} \\frac{a_n}{a_{n+1}} = \\lim_{n \\to +\\infty} \\frac{3(n + 1)}{n} = 3\\). Tại \\(x = -3\\), chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{n}\\) hội tụ theo tiêu chuẩn Leibniz; tại \\(x = 3\\), chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n}\\) phân kỳ. Vậy miền hội tụ là \\([-3, 3)\\)."
+  },
+  {
+    "id": "CK_164",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 10)",
+    "question": "Cho chuỗi hàm \\(\\sum_{n=0}^{+\\infty} u_n(x)\\). Giả sử tồn tại \\(f(x) = \\lim_{n\\to\\infty} \\sqrt[n]{|u_n(x)|}\\). Miền hội tụ của chuỗi đã cho luôn chứa tập nào trong các tập",
+    "options": [
+      "\\(\\{x \\in \\mathbb{R} : f(x) > 1\\}\\)",
+      "\\(\\{x \\in \\mathbb{R} : f(x) = -1\\}\\)",
+      "\\(\\{x \\in \\mathbb{R} : f(x) < 1\\}\\)",
+      "\\(\\{x \\in \\mathbb{R} : f(x) = 1\\}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Theo tiêu chuẩn căn Cauchy cho chuỗi số ứng với mỗi giá trị cố định \\(x \\in \\mathbb{R}\\), nếu \\(f(x) = \\lim_{n\\to\\infty} \\sqrt[n]{|u_n(x)|} < 1\\) thì chuỗi \\(\\sum_{n=0}^{+\\infty} u_n(x)\\) hội tụ tuyệt đối. Do đó miền hội tụ luôn chứa tập \\(\\{x \\in \\mathbb{R} : f(x) < 1\\}\\)."
+  },
+  {
+    "id": "CK_165",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 22)",
+    "question": "Miền hội tụ của \\(\\sum_{n=1}^{+\\infty} \\frac{n+1}{3^n}(2x - 1)^n\\) là",
+    "options": [
+      "\\((-3, 3]\\)",
+      "\\([-1, 2]\\)",
+      "\\((-1, 2)\\)",
+      "\\((-2, 1)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đặt \\(X = 2x - 1\\), hệ số \\(a_n = \\frac{n+1}{3^n}\\). Bán kính hội tụ \\(R = \\lim_{n\\to\\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\lim_{n\\to\\infty} \\frac{3(n+1)}{n+2} = 3\\). Khoảng hội tụ: \\(|2x - 1| < 3 \\iff -1 < x < 2\\). Tại hai đầu mút \\(x = 2\\) và \\(x = -1\\), số hạng tổng quát có trị tuyệt đối \\(n + 1 \\not\\to 0\\) nên chuỗi phân kỳ. Vậy miền hội tụ là \\((-1, 2)\\)."
+  },
+  {
+    "id": "CK_166",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 3)",
+    "question": "Chuỗi \\(\\sum_{n=0}^{+\\infty} (x+1)^n\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(x + 1 < 1\\)",
+      "\\(x < 1\\)",
+      "\\(|x + 1| < 1\\)",
+      "\\(|x| < 1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đây là chuỗi hình học có công bội \\(q = x + 1\\). Chuỗi hình học \\(\\sum_{n=0}^{+\\infty} q^n\\) hội tụ khi và chỉ khi \\(|q| < 1\\), tức là \\(|x + 1| < 1\\)."
+  },
+  {
+    "id": "CK_167",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 24)",
+    "question": "Biết miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{\\infty} a_n x^n\\) là khoảng \\((-1, 1)\\). Khi đó miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{\\infty} a_n \\left(\\frac{x - 1}{2}\\right)^n\\) là",
+    "options": [
+      "\\((-1, 0)\\)",
+      "\\((2, 3)\\)",
+      "\\((-1, 3)\\)",
+      "\\((-2, 0)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đặt \\(X = \\frac{x - 1}{2}\\). Chuỗi \\(\\sum_{n=1}^{\\infty} a_n X^n\\) hội tụ khi và chỉ khi \\(X \\in (-1, 1)\\).<br>Suy ra \\(-1 < \\frac{x - 1}{2} < 1 \\Leftrightarrow -2 < x - 1 < 2 \\Leftrightarrow -1 < x < 3\\), vậy miền hội tụ là \\((-1, 3)\\)."
+  },
+  {
+    "id": "CK_168",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 34)",
+    "question": "Miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{+\\infty} \\frac{(x + 1)^n}{n\\sqrt{n}\\,2^n}\\) là",
+    "options": [
+      "\\((-3, 1)\\)",
+      "\\([-1, 3]\\)",
+      "\\((-1, 3)\\)",
+      "\\([-3, 1]\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đặt \\(X = x + 1\\), hệ số \\(a_n = \\frac{1}{n^{3/2} 2^n}\\). Bán kính hội tụ \\(R = \\lim_{n \\to +\\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\lim_{n \\to +\\infty} 2\\left(\\frac{n + 1}{n}\\right)^{3/2} = 2\\).<br>Khoảng hội tụ: \\(|x + 1| < 2 \\Leftrightarrow -3 < x < 1\\).<br>Tại \\(x = 1\\) được \\(\\sum \\frac{1}{n^{3/2}}\\) hội tụ (\\(p = \\frac{3}{2} > 1\\)); tại \\(x = -3\\) được \\(\\sum \\frac{(-1)^n}{n^{3/2}}\\) hội tụ tuyệt đối. Vậy miền hội tụ là \\([-3, 1]\\)."
+  },
+  {
+    "id": "CK_169",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 21)",
+    "question": "Tìm miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{+\\infty} \\frac{(x + 2)^n}{\\sqrt{n}}\\)",
+    "options": [
+      "\\((-3, -1]\\)",
+      "\\([-3, -1]\\)",
+      "\\([-3, -1)\\)",
+      "\\((-3, -1)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đặt \\(X = x + 2\\), hệ số \\(a_n = \\frac{1}{\\sqrt{n}}\\). Bán kính hội tụ \\(R = \\lim_{n \\to +\\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\lim_{n \\to +\\infty} \\sqrt{\\frac{n + 1}{n}} = 1\\), nên khoảng hội tụ là \\(-3 < x < -1\\).<br>Tại \\(x = -1\\): chuỗi \\(\\sum \\frac{1}{\\sqrt{n}}\\) phân kỳ (\\(p = \\frac{1}{2} \\le 1\\)). Tại \\(x = -3\\): chuỗi đan dấu \\(\\sum \\frac{(-1)^n}{\\sqrt{n}}\\) hội tụ theo tiêu chuẩn Leibniz. Vậy miền hội tụ là \\([-3, -1)\\)."
+  },
+  {
+    "id": "CK_170",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 8)",
+    "question": "Xét chuỗi hàm \\(S(x) = \\sum_{n=1}^{+\\infty} (x + 2)^{n - 1}\\). Khi đó \\(S(-2)\\) có giá trị bằng",
+    "options": [
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(-1\\)",
+      "\\(2\\)"
+    ],
+    "correct": 0,
+    "explanation": "Khai triển chuỗi lũy thừa theo quy ước \\((x + 2)^0 \\equiv 1\\): \\(S(x) = 1 + (x + 2) + (x + 2)^2 + \\dots\\)<br>Thay \\(x = -2\\), mọi số hạng từ \\(n = 2\\) trở đi đều bằng \\(0\\), nên \\(S(-2) = 1\\)."
+  },
+  {
+    "id": "CK_171",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 33)",
+    "question": "Miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{+\\infty} \\frac{(\\ln x)^n}{n}\\) là",
+    "options": [
+      "\\((0, +\\infty)\\)",
+      "\\(\\left[\\frac{1}{e}, e\\right)\\)",
+      "\\((-e, e)\\)",
+      "\\((-1, 1)\\)"
+    ],
+    "correct": 1,
+    "explanation": "Điều kiện \\(x > 0\\). Đặt \\(t = \\ln x\\), chuỗi trở thành \\(\\sum_{n=1}^{+\\infty} \\frac{t^n}{n}\\) có bán kính hội tụ \\(R = \\lim_{n \\to +\\infty} \\frac{n + 1}{n} = 1\\). Tại \\(t = -1\\) chuỗi \\(\\sum \\frac{(-1)^n}{n}\\) hội tụ (Leibniz); tại \\(t = 1\\) chuỗi \\(\\sum \\frac{1}{n}\\) phân kỳ. Vậy \\(-1 \\le \\ln x < 1 \\Leftrightarrow \\frac{1}{e} \\le x < e\\)."
+  },
+  {
+    "id": "CK_172",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 1)",
+    "question": "Chuỗi \\(\\sum_{n=0}^{+\\infty} \\left(\\frac{x}{3}\\right)^n\\) hội tụ nếu",
+    "options": [
+      "\\(x \\in (-3, 3]\\)",
+      "\\(x\\) tùy ý",
+      "\\(x \\in (-3, 3)\\)",
+      "\\(x \\in [-3, 3)\\)"
+    ],
+    "correct": 2,
+    "explanation": "Đây là chuỗi hình học có công bội \\(q = \\frac{x}{3}\\). Chuỗi hội tụ khi và chỉ khi \\(|q| < 1 \\iff \\left|\\frac{x}{3}\\right| < 1 \\iff x \\in (-3, 3)\\)."
+  },
+  {
+    "id": "CK_173",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 1)",
+    "question": "Chuỗi hàm \\(\\sum_{n=0}^{+\\infty} x^n\\) có miền hội tụ là",
+    "options": [
+      "\\([-1, 1)\\)",
+      "\\([-1, 1]\\)",
+      "\\((-1, 1]\\)",
+      "\\((-1, 1)\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đây là chuỗi cấp số nhân công bội \\(q = x\\). Chuỗi hội tụ khi và chỉ khi \\(|x| < 1 \\Leftrightarrow x \\in (-1, 1)\\)."
+  },
+  {
+    "id": "CK_174",
+    "chapter": 4,
+    "methodId": "c4_power",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 22)",
+    "question": "Tìm miền hội tụ của chuỗi hàm \\(\\sum_{n=1}^{+\\infty} (-1)^{n-1}\\frac{n+1}{3^n}(x-1)^n\\) là",
+    "options": [
+      "\\((-1, 5)\\)",
+      "\\((-1, 4)\\)",
+      "\\((1, 7)\\)",
+      "\\((-2, 4)\\)"
+    ],
+    "correct": 3,
+    "explanation": "Bán kính hội tụ là \\(R = \\lim_{n \\to \\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\lim_{n \\to \\infty} \\frac{3(n+1)}{n+2} = 3\\), suy ra khoảng hội tụ \\(|x - 1| < 3 \\Leftrightarrow -2 < x < 4\\). Tại \\(x = -2\\) và \\(x = 4\\), ta có \\(|u_n| = n + 1 \\to +\\infty \\ne 0\\) nên chuỗi phân kỳ ở cả hai đầu mút. Vậy miền hội tụ là \\((-2, 4)\\)."
+  },
+  {
+    "id": "CK_175",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 13)",
+    "question": "Cho \\(\\alpha > -3\\), chuỗi \\(\\sum_{n=1}^{+\\infty} \\ln\\left(1 + \\frac{1}{n^{\\alpha + 3}}\\right)\\) hội tụ nếu",
+    "options": [
+      "\\(\\alpha > -3\\)",
+      "\\(\\alpha < 3\\)",
+      "\\(\\alpha > -2\\)",
+      "\\(\\alpha < -3\\)"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(\\alpha > -3\\) nên \\(\\alpha + 3 > 0\\), suy ra \\(\\frac{1}{n^{\\alpha + 3}} \\to 0^+\\) khi \\(n \\to +\\infty\\). Khi đó \\(\\ln\\left(1 + \\frac{1}{n^{\\alpha + 3}}\\right) \\sim \\frac{1}{n^{\\alpha + 3}}\\). Chuỗi hội tụ khi và chỉ khi \\(\\alpha + 3 > 1 \\Leftrightarrow \\alpha > -2\\)."
+  },
+  {
+    "id": "CK_176",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 15)",
+    "question": "Cho \\(\\sum_{n=0}^{+\\infty} a_n = A\\), \\(\\sum_{n=0}^{+\\infty} b_n = B\\), khi đó \\(\\sum_{n=0}^{+\\infty} (2a_n - 3b_n) =\\)",
+    "options": [
+      "\\(2A + 3B\\)",
+      "\\(2A - 3B\\)",
+      "\\(-2A - 3B\\)",
+      "\\(-2A + 3B\\)"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng tính chất tuyến tính của chuỗi hội tụ: \\(\\sum_{n=0}^{+\\infty} (2a_n - 3b_n) = 2\\sum_{n=0}^{+\\infty} a_n - 3\\sum_{n=0}^{+\\infty} b_n = 2A - 3B\\)."
+  },
+  {
+    "id": "CK_177",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 20)",
+    "question": "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^\\alpha}\\), phát biểu nào sau đây đúng?",
+    "options": [
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{3n^2 + 2}{2n^3 + 3}\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n + 2}{n^{7/3} + n}\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n + 1}{\\sqrt{n^5 + 2}}\\) phân kỳ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{2n + 3}{3n^3 + 2}\\) phân kỳ"
+    ],
+    "correct": 1,
+    "explanation": "Xét chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n + 2}{n^{7/3} + n}\\): khi \\(n \\to +\\infty\\), \\(\\frac{n + 2}{n^{7/3} + n} \\sim \\frac{n}{n^{7/3}} = \\frac{1}{n^{4/3}}\\). Vì \\(\\alpha = \\frac{4}{3} > 1\\) nên chuỗi này hội tụ."
+  },
+  {
+    "id": "CK_178",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 23)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n + 1}{n^\\beta + n^2 + 1}\\) hội tụ nếu và chỉ nếu",
+    "options": [
+      "\\(\\beta > 1\\)",
+      "\\(\\beta > 3\\)",
+      "\\(\\beta > 2\\)",
+      "\\(\\beta < 3\\)"
+    ],
+    "correct": 2,
+    "explanation": "Khi \\(n \\to +\\infty\\), nếu \\(\\beta \\le 2\\) thì \\(u_n \\sim \\frac{c}{n}\\) (\\(c \\in \\left\\{\\frac{1}{2}, 1\\right\\}\\)) nên chuỗi phân kỳ. Nếu \\(\\beta > 2\\) thì \\(u_n \\sim \\frac{n}{n^\\beta} = \\frac{1}{n^{\\beta - 1}}\\), chuỗi hội tụ vì \\(\\beta - 1 > 1\\). Vậy chuỗi hội tụ khi và chỉ khi \\(\\beta > 2\\)."
+  },
+  {
+    "id": "CK_179",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 26)",
+    "question": "Với \\(\\alpha, \\beta > 0\\), chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1 + n^\\alpha}{n^\\beta}\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\beta + \\alpha > 1\\)",
+      "\\(\\beta - \\alpha < 1\\)",
+      "\\(\\beta - \\alpha > 1\\)",
+      "\\(\\beta > 1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(\\alpha > 0\\), khi \\(n \\to +\\infty\\) ta có \\(1 + n^\\alpha \\sim n^\\alpha\\), suy ra \\(\\frac{1 + n^\\alpha}{n^\\beta} \\sim \\frac{n^\\alpha}{n^\\beta} = \\frac{1}{n^{\\beta - \\alpha}}\\). Chuỗi số dương này hội tụ khi và chỉ khi \\(\\beta - \\alpha > 1\\)."
+  },
+  {
+    "id": "CK_180",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ câu lẻ 2022 (Câu 9)",
+    "question": "Với \\(\\alpha < 0\\), chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{\\ln(1 + n^\\alpha)}{n^\\beta}\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\beta + \\alpha > 1\\)",
+      "\\(\\beta - \\alpha < 1\\)",
+      "\\(\\beta - \\alpha > 1\\)",
+      "\\(\\beta > 1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(\\alpha < 0\\) nên khi \\(n \\to +\\infty\\), \\(n^\\alpha \\to 0^+\\), suy ra \\(\\ln(1 + n^\\alpha) \\sim n^\\alpha\\). Do đó \\(u_n = \\frac{\\ln(1 + n^\\alpha)}{n^\\beta} \\sim \\frac{n^\\alpha}{n^\\beta} = \\frac{1}{n^{\\beta - \\alpha}}\\). Chuỗi dương này hội tụ khi và chỉ khi \\(\\beta - \\alpha > 1\\)."
+  },
+  {
+    "id": "CK_181",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 2)",
+    "question": "Cho chuỗi số \\(\\sum_{n=1}^{+\\infty} \\frac{n}{n^\\alpha}\\). Khi đó chuỗi hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha \\ge 2\\)",
+      "\\(\\alpha > 1\\)",
+      "\\(\\alpha > 2\\)",
+      "\\(\\alpha < 1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Ta có \\(\\sum_{n=1}^{+\\infty} \\frac{n}{n^\\alpha} = \\sum_{n=1}^{+\\infty} \\frac{1}{n^{\\alpha - 1}}\\). Đây là chuỗi Riemann, hội tụ khi và chỉ khi \\(\\alpha - 1 > 1 \\Leftrightarrow \\alpha > 2\\)."
+  },
+  {
+    "id": "CK_182",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 25)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n^2}{n^3 + \\sqrt{n^9 + 1}}\\)",
+    "options": [
+      "phân kỳ theo tiêu chuẩn tích phân",
+      "phân kỳ theo tiêu chuẩn Cauchy",
+      "hội tụ theo tiêu chuẩn so sánh",
+      "phân kỳ theo tiêu chuẩn D'Alembert"
+    ],
+    "correct": 2,
+    "explanation": "Đây là chuỗi số dương. Khi \\(n \\to +\\infty\\), \\(\\sqrt{n^9 + 1} \\sim n^{9/2}\\) bậc lớn hơn \\(n^3\\), suy ra \\(u_n = \\frac{n^2}{n^3 + \\sqrt{n^9 + 1}} \\sim \\frac{n^2}{n^{9/2}} = \\frac{1}{n^{5/2}}\\). Vì \\(\\frac{5}{2} > 1\\) nên chuỗi hội tụ theo tiêu chuẩn so sánh."
+  },
+  {
+    "id": "CK_183",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Cuối kỳ đề 40 câu (Câu 3)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{2^n}\\) có tổng bằng",
+    "options": [
+      "\\(+\\infty\\)",
+      "\\(\\frac{3}{2}\\)",
+      "\\(\\frac{1}{2}\\)",
+      "\\(1\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đây là chuỗi cấp số nhân lùi vô hạn có số hạng đầu \\(u_1 = \\frac{1}{2}\\) và công bội \\(q = \\frac{1}{2}\\) (\\(|q| < 1\\)). Tổng của chuỗi là \\(S = \\frac{u_1}{1 - q} = \\frac{1/2}{1 - 1/2} = 1\\)."
+  },
+  {
+    "id": "CK_184",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 1)",
+    "question": "Chuỗi \\(\\sum_{n=0}^{+\\infty} a_n\\). Mệnh đề nào sau đây đúng?",
+    "options": [
+      "Nếu chuỗi \\(\\sum_{n=0}^{+\\infty} a_n\\) hội tụ thì \\(\\sum_{n=0}^{+\\infty} \\alpha a_n\\) phân kỳ với hằng số \\(\\alpha \\neq 0\\)",
+      "Nếu \\(\\lim_{n\\to\\infty} a_n = 0\\) thì chuỗi trên hội tụ",
+      "Nếu \\(\\lim_{n\\to\\infty} a_n = 1\\) thì chuỗi phân kỳ",
+      "Nếu chuỗi \\(\\sum_{n=0}^{+\\infty} a_n\\) phân kỳ thì \\(\\sum_{n=0}^{+\\infty} \\alpha a_n\\) hội tụ với \\(\\alpha \\neq 0\\)"
+    ],
+    "correct": 2,
+    "explanation": "Theo điều kiện cần để chuỗi số \\(\\sum_{n=0}^{+\\infty} a_n\\) hội tụ thì \\(\\lim_{n\\to\\infty} a_n = 0\\). Do \\(\\lim_{n\\to\\infty} a_n = 1 \\neq 0\\) nên chuỗi đã cho phân kỳ."
+  },
+  {
+    "id": "CK_185",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 14)",
+    "question": "Chuỗi \\(\\sum_{n=2}^{+\\infty} \\frac{1}{(2n+1)(2n+3)}\\) có tổng riêng thứ 2021 là",
+    "options": [
+      "\\(S_{2021} = \\frac{1}{2}\\left(\\frac{1}{5} - \\frac{1}{4045}\\right)\\)",
+      "\\(S_{2021} = \\frac{1}{5} - \\frac{1}{4048}\\)",
+      "\\(S_{2021} = \\frac{1}{5} - \\frac{1}{4045}\\)",
+      "\\(S_{2021} = \\frac{1}{2}\\left(\\frac{1}{5} - \\frac{1}{4047}\\right)\\)"
+    ],
+    "correct": 3,
+    "explanation": "Phân tích \\(u_n = \\frac{1}{(2n+1)(2n+3)} = \\frac{1}{2}\\left(\\frac{1}{2n+1} - \\frac{1}{2n+3}\\right)\\). Vì chuỗi bắt đầu từ \\(n = 2\\) nên tổng riêng thứ \\(2021\\) là tổng của \\(2021\\) số hạng đầu tiên, tương ứng với \\(n\\) chạy từ \\(2\\) đến \\(2022\\): \\(S_{2021} = \\sum_{n=2}^{2022} u_n = \\frac{1}{2}\\left(\\frac{1}{5} - \\frac{1}{2\\cdot 2022 + 3}\\right) = \\frac{1}{2}\\left(\\frac{1}{5} - \\frac{1}{4047}\\right)\\)."
+  },
+  {
+    "id": "CK_186",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 15)",
+    "question": "Cho \\(\\alpha > 0\\). Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n^{\\alpha}}{n^{20} + n^2 + 5}\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha < 19\\)",
+      "\\(\\alpha < 20\\)",
+      "\\(\\alpha > 19\\)",
+      "\\(\\alpha \\le 19\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đây là chuỗi số dương. Khi \\(n \\to +\\infty\\), ta có \\(u_n = \\frac{n^{\\alpha}}{n^{20} + n^2 + 5} \\sim \\frac{n^{\\alpha}}{n^{20}} = \\frac{1}{n^{20 - \\alpha}}\\). Theo tiêu chuẩn so sánh dạng giới hạn với chuỗi Riemann \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^{20 - \\alpha}}\\), chuỗi hội tụ khi và chỉ khi \\(20 - \\alpha > 1 \\iff \\alpha < 19\\)."
+  },
+  {
+    "id": "CK_187",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 7)",
+    "question": "Cho hai chuỗi dương \\(S = \\sum_{n=1}^{+\\infty} a_n\\) và \\(T = \\sum_{n=1}^{+\\infty} b_n\\). Khẳng định nào dưới đây luôn đúng",
+    "options": [
+      "\\(S + T\\) là chuỗi hội tụ",
+      "\\(S + T\\) là chuỗi đan dấu",
+      "\\(2S + T\\) là chuỗi dương",
+      "\\(T - S\\) là chuỗi phân kì"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(S\\) và \\(T\\) là hai chuỗi dương nên \\(a_n > 0\\) và \\(b_n > 0\\) với mọi \\(n \\ge 1\\). Suy ra số hạng tổng quát \\(2a_n + b_n > 0\\) với mọi \\(n \\ge 1\\), do đó \\(2S + T = \\sum_{n=1}^{+\\infty} (2a_n + b_n)\\) luôn là chuỗi dương."
+  },
+  {
+    "id": "CK_188",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2608 (Câu 8)",
+    "question": "Chuỗi nào sau đây hội tụ",
+    "options": [
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{n(n+1)}{4n^2 - 1}\\)",
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{2022}{\\sqrt{n+1}}\\)",
+      "\\(\\sum_{n=1}^{+\\infty} \\left(1 - \\frac{1}{n}\\right)^{2022}\\)",
+      "\\(\\sum_{n=1}^{+\\infty} \\frac{8^n}{9^n}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{8^n}{9^n} = \\sum_{n=1}^{+\\infty} \\left(\\frac{8}{9}\\right)^n\\) là chuỗi hình học có công bội \\(q = \\frac{8}{9}\\) thỏa mãn \\(|q| < 1\\) nên hội tụ. Ba chuỗi còn lại đều phân kỳ (hai chuỗi A, C có số hạng tổng quát không tiến về \\(0\\); chuỗi B tương đương \\(\\frac{2022}{n^{1/2}}\\) với \\(p = \\frac{1}{2} \\le 1\\))."
+  },
+  {
+    "id": "CK_189",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 16)",
+    "question": "Cho chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{x^n}\\). Nhận định nào sau đây đúng?",
+    "options": [
+      "Chuỗi phân kỳ khi và chỉ khi \\(x \\in (-1, 1) \\setminus \\{0\\}\\)",
+      "Chuỗi phân kỳ khi và chỉ khi \\(x \\ge 1\\) hoặc \\(x \\le -1\\)",
+      "Chuỗi phân kỳ khi và chỉ khi \\(x > 1\\) hoặc \\(x < -1\\)",
+      "Chuỗi phân kỳ khi và chỉ khi \\(x \\in [-1, 1] \\setminus \\{0\\}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Điều kiện xác định là \\(x \\ne 0\\). Chuỗi cấp số nhân công bội \\(q = \\frac{1}{x}\\) phân kỳ khi và chỉ khi \\(|q| \\ge 1 \\Leftrightarrow \\left|\\frac{1}{x}\\right| \\ge 1 \\Leftrightarrow 0 < |x| \\le 1 \\Leftrightarrow x \\in [-1, 1] \\setminus \\{0\\}\\)."
+  },
+  {
+    "id": "CK_190",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 17)",
+    "question": "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^\\alpha}\\), phát biểu nào sau đây đúng",
+    "options": [
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{3n^2+2}{2n^3+3}\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{2n+1}{n^2+4}\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n+1}{n(\\sqrt{n^3}+2)}\\) phân kỳ",
+      "Chuỗi \\(\\sum_{n=0}^{+\\infty} \\frac{n+1}{\\sqrt{n^5+1}}\\) hội tụ"
+    ],
+    "correct": 3,
+    "explanation": "Khi \\(n \\to \\infty\\), số hạng tổng quát của chuỗi ở phương án đúng là \\(\\frac{n+1}{\\sqrt{n^5+1}} \\sim \\frac{n}{n^{5/2}} = \\frac{1}{n^{3/2}}\\). Vì \\(\\alpha = \\frac{3}{2} > 1\\) nên chuỗi hội tụ (các chuỗi còn lại lần lượt tương đương \\(\\frac{3}{2n}\\), \\(\\frac{2}{n}\\) phân kỳ và \\(\\frac{1}{n^{3/2}}\\) hội tụ)."
+  },
+  {
+    "id": "CK_191",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 22)",
+    "question": "Tất cả giá trị của \\(x\\) trong đoạn \\(\\left[0, \\frac{\\pi}{2}\\right]\\) sao cho chuỗi \\(\\sum_{n=1}^{+\\infty} (\\cos x)^n\\) hội tụ là",
+    "options": [
+      "\\(\\left(0, \\frac{\\pi}{2}\\right]\\)",
+      "\\(\\left[0, \\frac{\\pi}{2}\\right]\\)",
+      "\\(\\left[0, \\frac{\\pi}{4}\\right]\\)",
+      "\\(\\left(0, \\frac{\\pi}{2}\\right)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đây là chuỗi cấp số nhân công bội \\(q = \\cos x\\), hội tụ khi và chỉ khi \\(|\\cos x| < 1\\). Trên đoạn \\(\\left[0, \\frac{\\pi}{2}\\right]\\), ta có \\(0 \\le \\cos x \\le 1\\) và \\(\\cos x = 1 \\Leftrightarrow x = 0\\). Vậy các giá trị thỏa mãn là \\(x \\in \\left(0, \\frac{\\pi}{2}\\right]\\)."
+  },
+  {
+    "id": "CK_192",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 8)",
+    "question": "Cho chuỗi \\(\\sum_{n=2021}^{+\\infty} a_n\\) (I) và \\(\\sum_{k=2022}^{+\\infty} a_k\\) (II). Mệnh đề nào sau đây đúng?",
+    "options": [
+      "Cả hai chuỗi trên luôn hội tụ.",
+      "Cả hai chuỗi trên luôn phân kỳ.",
+      "Nếu chuỗi (I) hội tụ thì chuỗi (II) phân kỳ.",
+      "Nếu chuỗi (I) hội tụ thì chuỗi (II) hội tụ."
+    ],
+    "correct": 3,
+    "explanation": "Bỏ đi một số hữu hạn số hạng đầu (ở đây là số hạng \\(a_{2021}\\)) không làm thay đổi tính hội tụ hay phân kỳ của chuỗi số. Do đó nếu chuỗi (I) hội tụ thì chuỗi (II) cũng hội tụ."
+  },
+  {
+    "id": "CK_193",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26127 (Câu 9)",
+    "question": "Cho chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n^2+1}{n^{\\alpha-1}}\\); (\\(\\alpha\\) là tham số). Mệnh đề nào sau đây đúng?",
+    "options": [
+      "Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 2\\)",
+      "Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha > 4\\)",
+      "Chuỗi trên hội tụ khi và chỉ khi \\(\\alpha < 4\\)",
+      "Chuỗi trên phân kỳ."
+    ],
+    "correct": 1,
+    "explanation": "Chuỗi số dương có \\(u_n = \\frac{n^2+1}{n^{\\alpha-1}} \\sim \\frac{n^2}{n^{\\alpha-1}} = \\frac{1}{n^{\\alpha-3}}\\) khi \\(n \\to \\infty\\). Theo tiêu chuẩn so sánh dạng giới hạn với chuỗi Riemann, chuỗi hội tụ khi và chỉ khi \\(\\alpha - 3 > 1 \\Leftrightarrow \\alpha > 4\\)."
+  },
+  {
+    "id": "CK_194",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 1)",
+    "question": "Chuỗi số dương \\(\\sum_{n=0}^{+\\infty} a_n\\) hội tụ nếu và chỉ nếu dãy tổng riêng \\(\\{S_n\\}\\) thỏa mãn điều kiện nào sau đây",
+    "options": [
+      "Đơn điệu tăng",
+      "Bị chặn dưới",
+      "Không bị chặn trên",
+      "Bị chặn trên"
+    ],
+    "correct": 3,
+    "explanation": "Vì \\(a_n > 0\\) nên dãy tổng riêng \\(\\{S_n\\}\\) luôn đơn điệu tăng. Theo định lý dãy đơn điệu, \\(\\{S_n\\}\\) có giới hạn hữu hạn (chuỗi hội tụ) khi và chỉ khi nó bị chặn trên."
+  },
+  {
+    "id": "CK_195",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 16)",
+    "question": "Phát biểu nào sau đây đúng",
+    "options": [
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} n\\arctan\\left(\\frac{1}{n}\\right)\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n+1}{3n-7}\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=0}^{+\\infty} \\cos n\\) hội tụ",
+      "Chuỗi \\(\\sum_{n=0}^{+\\infty} \\frac{3n}{\\sqrt{n^5+1}}\\) hội tụ"
+    ],
+    "correct": 3,
+    "explanation": "Xét chuỗi \\(\\sum_{n=0}^{+\\infty} \\frac{3n}{\\sqrt{n^5+1}}\\): khi \\(n \\to \\infty\\), \\(\\frac{3n}{\\sqrt{n^5+1}} \\sim \\frac{3}{n^{3/2}}\\) có số mũ \\(\\frac{3}{2} > 1\\) nên hội tụ. Ba chuỗi còn lại đều vi phạm điều kiện cần \\(\\lim_{n \\to \\infty} u_n = 0\\) nên phân kỳ."
+  },
+  {
+    "id": "CK_196",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 17)",
+    "question": "Chuỗi \\(\\sum_{n=2}^{+\\infty} \\frac{1}{(n-1)n}\\) có",
+    "options": [
+      "tổng riêng thứ \\(n\\) là \\(S_n = 1 - \\frac{1}{n+1}\\)",
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{2}\\left(\\frac{1}{2} - \\frac{1}{n+1}\\right)\\)",
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{2} - \\frac{1}{n+1}\\)",
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{2}\\left(1 - \\frac{1}{n+1}\\right)\\)"
+    ],
+    "correct": 0,
+    "explanation": "Tách số hạng \\(\\frac{1}{(k-1)k} = \\frac{1}{k-1} - \\frac{1}{k}\\). Do chuỗi bắt đầu từ \\(k = 2\\), tổng riêng thứ \\(n\\) gồm \\(n\\) số hạng đầu (từ \\(k = 2\\) đến \\(k = n+1\\)): \\(S_n = \\sum_{k=2}^{n+1}\\left(\\frac{1}{k-1} - \\frac{1}{k}\\right) = 1 - \\frac{1}{n+1}\\)."
+  },
+  {
+    "id": "CK_197",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 2)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{\\infty} (4a)^n\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(-\\frac{1}{4} < a < \\frac{1}{4}\\)",
+      "\\(-4 \\le a \\le 4\\)",
+      "\\(-4 < a < 4\\)",
+      "\\(-4 < a \\le 4\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đây là chuỗi cấp số nhân công bội \\(q = 4a\\), hội tụ khi và chỉ khi \\(|4a| < 1 \\Leftrightarrow -\\frac{1}{4} < a < \\frac{1}{4}\\)."
+  },
+  {
+    "id": "CK_198",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 22)",
+    "question": "Với giá trị nào dưới đây của \\(k\\) thì chuỗi \\(S = \\sum_{n=1}^{+\\infty} \\frac{\\ln(n+2)}{n^k + 7n}\\) hội tụ",
+    "options": [
+      "Các đáp án khác đều sai",
+      "\\(k = 2/3\\)",
+      "\\(k = 1\\)",
+      "\\(k = 0\\)"
+    ],
+    "correct": 0,
+    "explanation": "Với mọi \\(k \\le 1\\), ta có \\(n^k + 7n \\le 8n\\) và \\(\\ln(n+2) \\ge \\ln 3 > 1\\), nên \\(\\frac{\\ln(n+2)}{n^k + 7n} > \\frac{1}{8n}\\), chuỗi phân kỳ. Do đó các giá trị \\(k = 2/3\\), \\(k = 1\\), \\(k = 0\\) đều làm chuỗi phân kỳ (chuỗi chỉ hội tụ khi \\(k > 1\\))."
+  },
+  {
+    "id": "CK_199",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 7)",
+    "question": "Cho chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^\\alpha + 2n + 1}\\) (\\(\\alpha\\) là tham số dương). Mệnh đề nào sau đây đúng?",
+    "options": [
+      "Với \\(\\alpha = \\frac{5}{3}\\) thì chuỗi trên hội tụ.",
+      "Với \\(\\alpha = 2\\) thì chuỗi trên phân kì.",
+      "Với \\(\\alpha = 1\\) thì chuỗi trên hội tụ",
+      "Chuỗi trên luôn luôn phân kỳ."
+    ],
+    "correct": 0,
+    "explanation": "Với \\(\\alpha = \\frac{5}{3} > 1\\), ta có \\(u_n = \\frac{1}{n^{5/3} + 2n + 1} \\sim \\frac{1}{n^{5/3}}\\) khi \\(n \\to \\infty\\). Theo tiêu chuẩn so sánh dạng giới hạn với chuỗi Riemann (\\(\\frac{5}{3} > 1\\)), chuỗi hội tụ."
+  },
+  {
+    "id": "CK_200",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26162 (Câu 8)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\sin^\\alpha\\left(\\frac{\\pi}{n}\\right)\\), (\\(\\alpha > 0\\)) hội tụ nếu",
+    "options": [
+      "\\(\\alpha < -1\\)",
+      "\\(\\alpha \\ge 1\\)",
+      "\\(\\alpha < 1\\)",
+      "\\(\\alpha > 1\\)"
+    ],
+    "correct": 3,
+    "explanation": "Với \\(n \\ge 2\\), các số hạng đều dương và khi \\(n \\to \\infty\\) ta có \\(\\sin^\\alpha\\left(\\frac{\\pi}{n}\\right) \\sim \\left(\\frac{\\pi}{n}\\right)^\\alpha = \\frac{\\pi^\\alpha}{n^\\alpha}\\). Theo tiêu chuẩn so sánh dạng giới hạn, chuỗi hội tụ khi và chỉ khi \\(\\alpha > 1\\)."
+  },
+  {
+    "id": "CK_201",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 1)",
+    "question": "Cho chuỗi số \\(\\sum_{n=1}^{+\\infty} (5a)^n\\). Khi đó chuỗi hội tụ khi và chỉ khi",
+    "options": [
+      "\\(-\\frac{1}{5} \\le a < \\frac{1}{5}\\)",
+      "\\(-\\frac{1}{5} \\le a \\le \\frac{1}{5}\\)",
+      "\\(-\\frac{1}{5} < a \\le \\frac{1}{5}\\)",
+      "\\(-\\frac{1}{5} < a < \\frac{1}{5}\\)"
+    ],
+    "correct": 3,
+    "explanation": "Đây là chuỗi cấp số nhân có công bội \\(q = 5a\\).<br>Chuỗi hội tụ khi và chỉ khi \\(|q| < 1 \\Leftrightarrow |5a| < 1 \\Leftrightarrow -\\frac{1}{5} < a < \\frac{1}{5}\\)."
+  },
+  {
+    "id": "CK_202",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 13)",
+    "question": "Bằng cách so sánh với chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^\\alpha}\\) ta có thể kết luận chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n + 1}{n^2 + 3}\\) là",
+    "options": [
+      "chuỗi phân kỳ",
+      "chuỗi hội tụ",
+      "chuỗi đan dấu",
+      "số hạng tổng quát của chuỗi tiến về 1"
+    ],
+    "correct": 0,
+    "explanation": "Chuỗi đã cho là chuỗi số dương. Khi \\(n \\to +\\infty\\), \\(\\frac{n + 1}{n^2 + 3} \\sim \\frac{n}{n^2} = \\frac{1}{n}\\).<br>Vì chuỗi điều hòa \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n}\\) phân kỳ (\\(\\alpha = 1 \\le 1\\)), nên theo tiêu chuẩn so sánh, chuỗi đã cho phân kỳ."
+  },
+  {
+    "id": "CK_203",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 14)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{\\infty} (a - 1)^n\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(0 < a < 2\\)",
+      "\\(0 < a < 1\\)",
+      "\\(0 \\le a \\le 2\\)",
+      "\\(-1 < a < 1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Đây là chuỗi cấp số nhân với công bội \\(q = a - 1\\).<br>Chuỗi hội tụ khi và chỉ khi \\(|a - 1| < 1 \\Leftrightarrow -1 < a - 1 < 1 \\Leftrightarrow 0 < a < 2\\)."
+  },
+  {
+    "id": "CK_204",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 23)",
+    "question": "Cho chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n + 1}{n^2 + \\alpha n + 1}\\) (\\(\\alpha\\) là tham số). Mệnh đề nào sau đây đúng?",
+    "options": [
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha \\le 0\\)",
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha > 0\\)",
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha < 0\\)",
+      "Chuỗi trên luôn phân kỳ"
+    ],
+    "correct": 3,
+    "explanation": "Với mọi tham số \\(\\alpha\\), khi \\(n\\) đủ lớn thì \\(u_n = \\frac{n + 1}{n^2 + \\alpha n + 1} > 0\\) và \\(u_n \\sim \\frac{n}{n^2} = \\frac{1}{n}\\) khi \\(n \\to +\\infty\\).<br>Vì chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n}\\) phân kỳ nên theo tiêu chuẩn so sánh, chuỗi đã cho luôn phân kỳ."
+  },
+  {
+    "id": "CK_205",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 3)",
+    "question": "Nếu \\(\\sum_{n=1}^{+\\infty} a_n\\) là chuỗi số dương thì dãy tổng riêng \\(\\{S_n\\}\\) của chuỗi là dãy",
+    "options": [
+      "giảm",
+      "không tăng",
+      "tăng",
+      "không đổi"
+    ],
+    "correct": 2,
+    "explanation": "Vì chuỗi số dương có \\(a_n > 0\\) với mọi \\(n \\ge 1\\), ta có \\(S_{n+1} - S_n = a_{n+1} > 0\\), suy ra dãy tổng riêng \\(\\{S_n\\}\\) là dãy tăng."
+  },
+  {
+    "id": "CK_206",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26176 (Câu 33)",
+    "question": "Cho hai chuỗi \\(\\sum_{n=1}^{+\\infty} \\sin\\frac{1}{\\sqrt{n}}\\) (I); \\(\\sum_{n=1}^{+\\infty} \\arcsin\\frac{1}{n^2}\\) (II). Chọn khẳng định đúng.",
+    "options": [
+      "(I) hội tụ, (II) phân kỳ",
+      "(I) và (II) cùng hội tụ",
+      "(I) phân kỳ, (II) hội tụ",
+      "(I) và (II) cùng phân kỳ"
+    ],
+    "correct": 2,
+    "explanation": "Cả hai đều là chuỗi số dương. Khi \\(n \\to +\\infty\\):<br>- Với (I): \\(\\sin\\frac{1}{\\sqrt{n}} \\sim \\frac{1}{n^{1/2}}\\), mà \\(\\sum \\frac{1}{n^{1/2}}\\) phân kỳ (\\(\\alpha = \\frac{1}{2} \\le 1\\)) nên (I) phân kỳ.<br>- Với (II): \\(\\arcsin\\frac{1}{n^2} \\sim \\frac{1}{n^2}\\), mà \\(\\sum \\frac{1}{n^2}\\) hội tụ (\\(\\alpha = 2 > 1\\)) nên (II) hội tụ."
+  },
+  {
+    "id": "CK_207",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 17)",
+    "question": "Cho chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{3}{4^n + 6\\alpha n - 4}\\) (\\(\\alpha\\) là tham số). Mệnh đề nào đúng?",
+    "options": [
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha \\le 0\\)",
+      "Chuỗi trên luôn hội tụ.",
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha < 0\\)",
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha > 0\\)"
+    ],
+    "correct": 1,
+    "explanation": "Với mọi tham số \\(\\alpha\\), do \\(\\lim_{n \\to +\\infty} \\frac{6\\alpha n - 4}{4^n} = 0\\) nên khi \\(n\\) đủ lớn ta có \\(u_n > 0\\) và \\(u_n \\sim \\frac{3}{4^n}\\).<br>Vì chuỗi cấp số nhân \\(\\sum_{n=1}^{+\\infty} \\frac{3}{4^n}\\) hội tụ (\\(q = \\frac{1}{4} < 1\\)), theo tiêu chuẩn so sánh chuỗi đã cho luôn hội tụ."
+  },
+  {
+    "id": "CK_208",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 2)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{3}{n^{\\alpha + 2}}\\) phân kỳ nếu",
+    "options": [
+      "\\(\\alpha \\le -1\\)",
+      "\\(\\alpha \\ge -1\\)",
+      "\\(\\alpha \\ne -1\\)",
+      "\\(\\alpha > 0\\)"
+    ],
+    "correct": 0,
+    "explanation": "Chuỗi Riemann \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^p}\\) phân kỳ khi và chỉ khi \\(p \\le 1\\).<br>Với \\(p = \\alpha + 2\\), chuỗi đã cho phân kỳ khi \\(\\alpha + 2 \\le 1 \\Leftrightarrow \\alpha \\le -1\\)."
+  },
+  {
+    "id": "CK_209",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 3)",
+    "question": "Chuỗi số \\(\\frac{1}{3} + \\frac{1}{8} + \\frac{1}{15} + \\frac{1}{24} + \\dots\\) có số hạng tổng quát là",
+    "options": [
+      "\\(\\frac{1}{n^2 - 1}\\)",
+      "\\(\\frac{1}{n}\\)",
+      "\\(\\frac{1}{2n + 1}\\)",
+      "\\(\\frac{1}{2n}\\)"
+    ],
+    "correct": 0,
+    "explanation": "Các mẫu số lần lượt là \\(3 = 2^2 - 1\\), \\(8 = 3^2 - 1\\), \\(15 = 4^2 - 1\\), \\(24 = 5^2 - 1\\), ..., nên số hạng tổng quát (với \\(n \\ge 2\\)) là \\(u_n = \\frac{1}{n^2 - 1}\\)."
+  },
+  {
+    "id": "CK_210",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26188 (Câu 7)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{2n(2n + 2)}\\) có",
+    "options": [
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{2}\\left(1 - \\frac{1}{n + 1}\\right)\\)",
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{2}\\left(\\frac{1}{2} + \\frac{1}{2n + 2}\\right)\\)",
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{4}\\left(1 - \\frac{1}{n + 1}\\right)\\)",
+      "tổng riêng thứ \\(n\\) là \\(S_n = \\frac{1}{2} + \\frac{1}{2n + 2}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Phân tích số hạng tổng quát: \\(u_k = \\frac{1}{4k(k + 1)} = \\frac{1}{4}\\left(\\frac{1}{k} - \\frac{1}{k + 1}\\right)\\).<br>Rút gọn tổng sai phân: \\(S_n = \\sum_{k=1}^n u_k = \\frac{1}{4}\\left(1 - \\frac{1}{n + 1}\\right)\\)."
+  },
+  {
+    "id": "CK_211",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 1)",
+    "question": "Khẳng định nào sau đây đúng?",
+    "options": [
+      "Tổng của hai chuỗi phân kỳ là một chuỗi phân kỳ.",
+      "Tổng của hai chuỗi hội tụ là một chuỗi phân kỳ.",
+      "Tổng của một chuỗi hội tụ và một chuỗi phân kỳ là một chuỗi hội tụ.",
+      "Tổng của hai chuỗi hội tụ là một chuỗi hội tụ."
+    ],
+    "correct": 3,
+    "explanation": "Theo tính chất tuyến tính của chuỗi hội tụ, nếu \\(\\sum a_n = A\\) và \\(\\sum b_n = B\\) cùng hội tụ thì chuỗi tổng \\(\\sum (a_n + b_n)\\) cũng hội tụ và có tổng bằng \\(A + B\\)."
+  },
+  {
+    "id": "CK_212",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 13)",
+    "question": "Chuỗi số \\(\\sum_{n=16}^{+\\infty} \\arcsin^a\\left(\\frac{\\pi}{\\sqrt{n}}\\right)\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(a > 1\\)",
+      "\\(a > 2\\)",
+      "\\(a < 2\\)",
+      "\\(a < 1\\)"
+    ],
+    "correct": 1,
+    "explanation": "Với \\(n \\ge 16\\), \\(\\frac{\\pi}{\\sqrt{n}} \\in \\left(0, \\frac{\\pi}{4}\\right] \\subset (0, 1)\\) nên chuỗi dương. Khi \\(n \\to +\\infty\\), \\(\\arcsin^a\\left(\\frac{\\pi}{\\sqrt{n}}\\right) \\sim \\left(\\frac{\\pi}{\\sqrt{n}}\\right)^a = \\frac{\\pi^a}{n^{a/2}}\\). Theo tiêu chuẩn so sánh với chuỗi Riemann \\(\\sum \\frac{1}{n^{a/2}}\\), chuỗi hội tụ khi và chỉ khi \\(\\frac{a}{2} > 1 \\Leftrightarrow a > 2\\)."
+  },
+  {
+    "id": "CK_213",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 2)",
+    "question": "Nếu chuỗi số \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ thì giá trị của \\(\\lim_{n \\to +\\infty} (1 + a_n)\\) bằng",
+    "options": [
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(+\\infty\\)",
+      "\\(-1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Theo điều kiện cần để chuỗi \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ, ta có \\(\\lim_{n \\to +\\infty} a_n = 0\\). Suy ra \\(\\lim_{n \\to +\\infty} (1 + a_n) = 1 + 0 = 1\\)."
+  },
+  {
+    "id": "CK_214",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 24)",
+    "question": "Chuỗi \\(\\sum_{n=2}^{+\\infty} \\frac{1}{n(\\ln n)^2}\\)",
+    "options": [
+      "phân kỳ theo tiêu chuẩn tích phân",
+      "hội tụ theo tiêu chuẩn tích phân",
+      "hội tụ theo tiêu chuẩn D'Alembert",
+      "hội tụ theo tiêu chuẩn Cauchy"
+    ],
+    "correct": 1,
+    "explanation": "Hàm \\(f(x) = \\frac{1}{x(\\ln x)^2}\\) dương, liên tục và giảm trên \\([2, +\\infty)\\). Ta có \\(\\int_{2}^{+\\infty} \\frac{dx}{x(\\ln x)^2} = \\left[-\\frac{1}{\\ln x}\\right]_{2}^{+\\infty} = \\frac{1}{\\ln 2} < +\\infty\\), nên chuỗi hội tụ theo tiêu chuẩn tích phân."
+  },
+  {
+    "id": "CK_215",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 26247 (Câu 25)",
+    "question": "Miền hội tụ của chuỗi \\(\\sum_{n=1}^{+\\infty} \\sqrt{n} \\ln\\left(1 + \\sin\\frac{1}{n^x}\\right)\\) là",
+    "options": [
+      "\\(\\left(-\\infty, \\frac{3}{2}\\right)\\)",
+      "\\(\\left(\\frac{3}{2}, +\\infty\\right)\\)",
+      "\\((-\\infty, 1)\\)",
+      "\\((1, +\\infty)\\)"
+    ],
+    "correct": 1,
+    "explanation": "Nếu \\(x \\le 0\\) thì số hạng tổng quát không tiến về \\(0\\) nên chuỗi phân kỳ. Với \\(x > 0\\), khi \\(n \\to +\\infty\\) ta có \\(\\frac{1}{n^x} \\to 0^+\\), suy ra \\(\\sqrt{n}\\ln\\left(1 + \\sin\\frac{1}{n^x}\\right) \\sim \\sqrt{n} \\cdot \\frac{1}{n^x} = \\frac{1}{n^{x - \\frac{1}{2}}}\\). Chuỗi hội tụ khi và chỉ khi \\(x - \\frac{1}{2} > 1 \\Leftrightarrow x > \\frac{3}{2}\\)."
+  },
+  {
+    "id": "CK_216",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 14)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{\\infty} \\left(\\frac{1}{n^{7 - \\alpha}} + \\frac{1}{n^{\\alpha - 3}}\\right)\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(3 < \\alpha < 7\\)",
+      "\\(4 < \\alpha < 6\\)",
+      "\\(4 \\le \\alpha \\le 6\\)",
+      "\\(4 \\le \\alpha < 6\\)"
+    ],
+    "correct": 1,
+    "explanation": "Vì hai số hạng đều dương nên tổng hai chuỗi dương hội tụ khi và chỉ khi cả hai chuỗi Riemann \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^{7 - \\alpha}}\\) và \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^{\\alpha - 3}}\\) cùng hội tụ, tức là \\(7 - \\alpha > 1\\) và \\(\\alpha - 3 > 1 \\iff 4 < \\alpha < 6\\)."
+  },
+  {
+    "id": "CK_217",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 16)",
+    "question": "Cho chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n}{n^2 + \\alpha\\ln n}\\) (\\(\\alpha\\) là tham số). Mệnh đề nào đúng?",
+    "options": [
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha > 0\\)",
+      "Chuỗi trên luôn phân kỳ",
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha < 0\\)",
+      "Chuỗi hội tụ khi và chỉ khi \\(\\alpha \\le 0\\)"
+    ],
+    "correct": 1,
+    "explanation": "Với mọi tham số \\(\\alpha \\in \\mathbb{R}\\), khi \\(n \\to +\\infty\\) ta có \\(\\frac{\\alpha\\ln n}{n^2} \\to 0\\), suy ra số hạng tổng quát dương với \\(n\\) đủ lớn và \\(\\frac{n}{n^2 + \\alpha\\ln n} \\sim \\frac{n}{n^2} = \\frac{1}{n}\\). Vì chuỗi điều hòa \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n}\\) phân kỳ nên theo tiêu chuẩn so sánh dạng giới hạn, chuỗi đã cho luôn phân kỳ."
+  },
+  {
+    "id": "CK_218",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 17)",
+    "question": "Chuỗi số \\(\\sum_{n=1}^{\\infty} \\ln\\left(1 + \\frac{1}{n^{k - 1}}\\right)\\) (\\(k\\) là hằng số nào đó) hội tụ nếu và chỉ nếu",
+    "options": [
+      "\\(k < \\sqrt{3}\\)",
+      "\\(k > 2\\)",
+      "\\(k < 2\\)",
+      "\\(k > \\sqrt{3}\\)"
+    ],
+    "correct": 1,
+    "explanation": "Đây là chuỗi dương. Nếu \\(k \\le 1\\) thì \\(\\ln\\left(1 + \\frac{1}{n^{k - 1}}\\right) \\ge \\ln 2 \\not\\to 0\\) nên chuỗi phân kỳ. Nếu \\(k > 1\\) thì \\(\\frac{1}{n^{k - 1}} \\to 0\\), suy ra \\(\\ln\\left(1 + \\frac{1}{n^{k - 1}}\\right) \\sim \\frac{1}{n^{k - 1}}\\). Theo tiêu chuẩn so sánh dạng giới hạn, chuỗi hội tụ khi và chỉ khi \\(k - 1 > 1 \\iff k > 2\\)."
+  },
+  {
+    "id": "CK_219",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 2)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^{1 + 2p - p^2}}\\) hội tụ nếu và chỉ nếu",
+    "options": [
+      "\\(p > 2\\)",
+      "\\(0 \\le p < 2\\)",
+      "\\(p \\in (-\\infty, 0) \\cup (2, +\\infty)\\)",
+      "\\(0 < p < 2\\)"
+    ],
+    "correct": 3,
+    "explanation": "Chuỗi Riemann \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^s}\\) hội tụ khi và chỉ khi \\(s > 1\\). Ở đây \\(1 + 2p - p^2 > 1 \\iff p(2 - p) > 0 \\iff 0 < p < 2\\)."
+  },
+  {
+    "id": "CK_220",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 21)",
+    "question": "Số thực \\(x\\) thỏa mãn \\(\\sum_{n=1}^{+\\infty} x^n = \\frac{4}{9}\\) thuộc khoảng nào sau đây?",
+    "options": [
+      "\\(\\left(0, \\frac{1}{4}\\right)\\)",
+      "\\(\\left(\\frac{1}{4}, \\frac{1}{3}\\right)\\)",
+      "\\((1, 2)\\)",
+      "\\(\\left(\\frac{1}{3}, \\frac{2}{3}\\right)\\)"
+    ],
+    "correct": 1,
+    "explanation": "Chuỗi hình học \\(\\sum_{n=1}^{+\\infty} x^n\\) hội tụ khi \\(|x| < 1\\) và có tổng bằng \\(\\frac{x}{1 - x}\\). Giải phương trình \\(\\frac{x}{1 - x} = \\frac{4}{9} \\iff 9x = 4 - 4x \\iff x = \\frac{4}{13}\\). Vì \\(\\frac{1}{4} < \\frac{4}{13} < \\frac{1}{3}\\) nên \\(x \\in \\left(\\frac{1}{4}, \\frac{1}{3}\\right)\\)."
+  },
+  {
+    "id": "CK_221",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 22)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{\\arctan(n^{\\alpha} + 1)}{n^{2\\beta - 3} + n + 1}\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\beta > 2\\)",
+      "\\(\\alpha < 1\\)",
+      "\\(\\beta > 1\\)",
+      "\\(\\beta - \\alpha > 1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Với mọi \\(\\alpha \\in \\mathbb{R}\\) và \\(n \\ge 1\\), ta có \\(n^{\\alpha} + 1 > 1 \\implies \\frac{\\pi}{4} < \\arctan(n^{\\alpha} + 1) < \\frac{\\pi}{2}\\). Do đó chuỗi dương đã cho có cùng tính chất hội tụ với \\(\\sum_{n=1}^{+\\infty} \\frac{1}{n^{2\\beta - 3} + n + 1}\\). Nếu \\(2\\beta - 3 \\le 1\\) thì \\(\\frac{1}{n^{2\\beta - 3} + n + 1} \\ge \\frac{1}{3n}\\) nên chuỗi phân kỳ; nếu \\(2\\beta - 3 > 1 \\iff \\beta > 2\\) thì \\(\\frac{1}{n^{2\\beta - 3} + n + 1} \\sim \\frac{1}{n^{2\\beta - 3}}\\) hội tụ. Vậy điều kiện là \\(\\beta > 2\\)."
+  },
+  {
+    "id": "CK_222",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 8)",
+    "question": "Gọi \\(S_n\\) là tổng riêng thứ \\(n\\) của chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n - 1}{2}\\); khi đó \\(S_{2021} - S_{2020} =\\)",
+    "options": [
+      "\\(\\frac{4039}{2}\\)",
+      "\\(\\frac{2019}{2}\\)",
+      "\\(1010\\)",
+      "\\(\\frac{1}{2}\\)"
+    ],
+    "correct": 2,
+    "explanation": "Với chuỗi bắt đầu từ \\(n = 1\\), hiệu hai tổng riêng liên tiếp là số hạng thứ \\(2021\\): \\(S_{2021} - S_{2020} = u_{2021} = \\frac{2021 - 1}{2} = 1010\\)."
+  },
+  {
+    "id": "CK_223",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2664 (Câu 9)",
+    "question": "Chuỗi số \\(\\sum_{n=1}^{\\infty} \\sin\\left(\\frac{n\\pi}{2}\\right)\\) có tổng riêng \\(S_8\\) bằng",
+    "options": [
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(-1\\)"
+    ],
+    "correct": 0,
+    "explanation": "Liệt kê \\(8\\) số hạng đầu tiên của chuỗi với \\(n = 1, 2, \\dots, 8\\): \\(1, 0, -1, 0, 1, 0, -1, 0\\). Cộng lại ta được \\(S_8 = (1 + 0 - 1 + 0) + (1 + 0 - 1 + 0) = 0\\)."
+  },
+  {
+    "id": "CK_224",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 14)",
+    "question": "Biết rằng \\(|b_n| < a_n\\), \\(\\forall n = 1, 2, 3\\ldots\\) Khẳng định nào đúng?",
+    "options": [
+      "Nếu \\(\\sum_{n=1}^{+\\infty} a_n\\) phân kỳ thì chuỗi \\(\\sum_{n=1}^{+\\infty} b_n\\) cũng phân kỳ",
+      "Nếu chuỗi \\(\\sum_{n=1}^{+\\infty} b_n\\) hội tụ tuyệt đối thì chuỗi \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ",
+      "Nếu chuỗi \\(\\sum_{n=1}^{+\\infty} b_n\\) hội tụ thì chuỗi \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ",
+      "Nếu \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ thì \\(\\sum_{n=1}^{+\\infty} b_n\\) hội tụ tuyệt đối"
+    ],
+    "correct": 3,
+    "explanation": "Vì \\(0 \\le |b_n| < a_n\\) với mọi \\(n \\ge 1\\), theo tiêu chuẩn so sánh cho chuỗi số không âm, nếu \\(\\sum_{n=1}^{+\\infty} a_n\\) hội tụ thì \\(\\sum_{n=1}^{+\\infty} |b_n|\\) hội tụ, tức là \\(\\sum_{n=1}^{+\\infty} b_n\\) hội tụ tuyệt đối."
+  },
+  {
+    "id": "CK_225",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 17)",
+    "question": "Cho \\(\\alpha > 3\\). Chuỗi \\(\\sum_{n=1}^{\\infty} n^2 \\sin\\frac{1}{n^{\\alpha-3}}\\) hội tụ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha > 5\\)",
+      "\\(\\alpha > 4\\)",
+      "\\(\\alpha > 6\\)",
+      "\\(\\alpha \\ge 6\\)"
+    ],
+    "correct": 2,
+    "explanation": "Vì \\(\\alpha > 3\\) nên \\(\\frac{1}{n^{\\alpha-3}} \\to 0^+\\) khi \\(n \\to \\infty\\), suy ra \\(\\sin\\frac{1}{n^{\\alpha-3}} \\sim \\frac{1}{n^{\\alpha-3}}\\). Do đó \\(u_n \\sim \\frac{n^2}{n^{\\alpha-3}} = \\frac{1}{n^{\\alpha-5}}\\). Theo tiêu chuẩn so sánh dạng giới hạn, chuỗi hội tụ khi và chỉ khi \\(\\alpha - 5 > 1 \\Leftrightarrow \\alpha > 6\\)."
+  },
+  {
+    "id": "CK_226",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 3)",
+    "question": "Điều kiện cần để chuỗi \\(\\sum_{n=0}^{+\\infty} a_n\\) hội tụ là",
+    "options": [
+      "\\(\\lim_{n \\to \\infty} a_n = 1\\)",
+      "\\(\\lim_{n \\to \\infty} a_n = e\\)",
+      "\\(\\lim_{n \\to \\infty} a_n = 0\\)",
+      "\\(\\lim_{n \\to \\infty} a_n = -1\\)"
+    ],
+    "correct": 2,
+    "explanation": "Theo điều kiện cần của sự hội tụ, nếu chuỗi số \\(\\sum_{n=0}^{+\\infty} a_n\\) hội tụ thì số hạng tổng quát phải tiến về \\(0\\), tức là \\(\\lim_{n \\to \\infty} a_n = 0\\)."
+  },
+  {
+    "id": "CK_227",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 7)",
+    "question": "Chuỗi \\(\\sum_{n=1}^{+\\infty} \\frac{n^2+n+1}{n^\\alpha}\\) phân kỳ khi và chỉ khi",
+    "options": [
+      "\\(\\alpha > 2\\)",
+      "\\(\\alpha \\le 3\\)",
+      "\\(\\alpha < 2\\)",
+      "\\(\\alpha > 3\\)"
+    ],
+    "correct": 1,
+    "explanation": "Chuỗi số dương có \\(u_n = \\frac{n^2+n+1}{n^\\alpha} \\sim \\frac{n^2}{n^\\alpha} = \\frac{1}{n^{\\alpha-2}}\\) khi \\(n \\to \\infty\\). Theo tiêu chuẩn so sánh dạng giới hạn với chuỗi Riemann, chuỗi phân kỳ khi và chỉ khi \\(\\alpha - 2 \\le 1 \\Leftrightarrow \\alpha \\le 3\\)."
+  },
+  {
+    "id": "CK_228",
+    "chapter": 4,
+    "methodId": "c4_sum_comp",
+    "isVariant": false,
+    "isFinalExam": true,
+    "source": "Cuối kỳ - Mã đề 2693 (Câu 9)",
+    "question": "Chuỗi số \\(\\sum_{n=1}^{+\\infty} \\frac{(0{,}5)^n}{n^\\alpha}\\) (\\(\\alpha > 0\\)). Mệnh đề nào sau đây đúng?",
+    "options": [
+      "Phân kỳ với mọi \\(\\alpha \\le 1\\).",
+      "Phân kỳ với mọi \\(2 < \\alpha < 3\\).",
+      "Hội tụ với mọi \\(\\alpha > 0\\).",
+      "Phân kỳ với mọi \\(1 < \\alpha < 2\\)."
+    ],
+    "correct": 2,
+    "explanation": "Với mọi \\(\\alpha > 0\\) và \\(n \\ge 1\\), ta có \\(n^\\alpha \\ge 1\\) nên \\(0 < \\frac{(0{,}5)^n}{n^\\alpha} \\le (0{,}5)^n\\). Chuỗi cấp số nhân \\(\\sum_{n=1}^{+\\infty} (0{,}5)^n\\) hội tụ (công bội \\(0{,}5 < 1\\)), nên theo tiêu chuẩn so sánh chuỗi đã cho hội tụ với mọi \\(\\alpha > 0\\)."
   }
 ];
 
@@ -8908,201 +12784,248 @@ window.PRESET_EXAMS = [
       "C4_06",
       "C4_TL18"
     ]
-  },
+  }
+];
+
+window.FINAL_EXAMS = [
   {
-    "id": "de_7",
-    "number": 7,
-    "title": "Đề thi số 7",
-    "course_code": "BS0.101.3-1-1-26(N60)",
+    "id": "ck_de_1",
+    "number": 1,
+    "title": "Đề cuối kỳ tổng hợp số 1",
     "duration_minutes": 50,
     "question_ids": [
-      "C2_TL19",
-      "C3_TL25",
-      "C4_TL22",
-      "C3_TL20",
-      "C4_57",
-      "C3_35",
-      "C2_TL44",
-      "C2_TL52",
-      "C4_41",
-      "C1_TL13",
-      "C1_TL35",
-      "C1_15",
-      "C3_23",
-      "C1_TL11",
-      "C2_TL14",
-      "C4_45",
-      "C1_30",
-      "C2_TL12",
-      "C3_49",
-      "C1_16",
-      "C3_17",
-      "C4_53",
-      "C3_TL29",
-      "C2_TL18",
-      "C1_35",
-      "C2_03",
-      "C2_TL05",
-      "C4_TL27",
-      "C4_TL42",
-      "C4_39",
-      "C2_14",
-      "C1_20",
-      "C1_TL16",
-      "C4_TL25",
-      "C3_TL16",
-      "C4_TL23",
-      "C3_TL34",
-      "C1_TL18",
-      "C4_18",
-      "C3_21"
+      "CK_036",
+      "CK_104",
+      "CK_079",
+      "CK_199",
+      "CK_119",
+      "CK_018",
+      "CK_107",
+      "CK_221",
+      "CK_097",
+      "CK_069",
+      "CK_186",
+      "CK_182",
+      "CK_002",
+      "CK_052",
+      "CK_095",
+      "CK_162",
+      "CK_026",
+      "CK_147",
+      "CK_012",
+      "CK_158",
+      "CK_070",
+      "CK_149",
+      "CK_058",
+      "CK_045",
+      "CK_164",
+      "CK_187",
+      "CK_136",
+      "CK_209",
+      "CK_029",
+      "CK_008",
+      "CK_048",
+      "CK_067",
+      "CK_087",
+      "CK_123",
+      "CK_219",
+      "CK_152",
+      "CK_061",
+      "CK_041",
+      "CK_090",
+      "CK_165"
     ]
   },
   {
-    "id": "de_8",
-    "number": 8,
-    "title": "Đề thi số 8",
-    "course_code": "BS0.101.3-1-1-26(N60)",
+    "id": "ck_de_2",
+    "number": 2,
+    "title": "Đề cuối kỳ tổng hợp số 2",
     "duration_minutes": 50,
     "question_ids": [
-      "C4_01",
-      "C4_TL20",
-      "C4_21",
-      "C4_61",
-      "C3_TL24",
-      "C4_34",
-      "C4_35",
-      "C1_TL42",
-      "C1_TL19",
-      "C2_TL02",
-      "C1_TL24",
-      "C4_TL35",
-      "C3_TL06",
-      "C1_TL38",
-      "C2_TL34",
-      "C1_TL27",
-      "C2_TL32",
-      "C2_TL08",
-      "C4_TL44",
-      "C3_12",
-      "C2_17",
-      "C1_17",
-      "C3_01",
-      "C3_48",
-      "C3_39",
-      "C2_TL07",
-      "C3_26",
-      "C4_50",
-      "C2_TL42",
-      "C2_TL41",
-      "C4_15",
-      "C1_TL26",
-      "C3_TL32",
-      "C1_31",
-      "C2_TL23",
-      "C1_TL33",
-      "C1_04",
-      "C4_09",
-      "C3_06",
-      "C3_47"
+      "CK_039",
+      "CK_159",
+      "CK_023",
+      "CK_077",
+      "CK_080",
+      "CK_191",
+      "CK_055",
+      "CK_049",
+      "CK_027",
+      "CK_092",
+      "CK_014",
+      "CK_075",
+      "CK_173",
+      "CK_091",
+      "CK_169",
+      "CK_145",
+      "CK_050",
+      "CK_179",
+      "CK_006",
+      "CK_143",
+      "CK_185",
+      "CK_033",
+      "CK_117",
+      "CK_201",
+      "CK_177",
+      "CK_025",
+      "CK_065",
+      "CK_141",
+      "CK_214",
+      "CK_172",
+      "CK_176",
+      "CK_072",
+      "CK_126",
+      "CK_155",
+      "CK_131",
+      "CK_053",
+      "CK_116",
+      "CK_115",
+      "CK_001",
+      "CK_101"
     ]
   },
   {
-    "id": "de_9",
-    "number": 9,
-    "title": "Đề thi số 9",
-    "course_code": "BS0.101.3-1-1-26(N60)",
+    "id": "ck_de_3",
+    "number": 3,
+    "title": "Đề cuối kỳ tổng hợp số 3",
     "duration_minutes": 50,
     "question_ids": [
-      "C1_09",
-      "C2_TL38",
-      "C2_TL47",
-      "C4_40",
-      "C1_TL36",
-      "C1_33",
-      "C4_TL34",
-      "C4_TL01",
-      "C3_TL31",
-      "C3_40",
-      "C3_TL22",
-      "C1_TL30",
-      "C2_TL36",
-      "C3_TL15",
-      "C4_TL08",
-      "C3_TL08",
-      "C3_TL12",
-      "C4_04",
-      "C2_19",
-      "C2_TL39",
-      "C1_01",
-      "C1_11",
-      "C1_TL39",
-      "C2_TL49",
-      "C3_TL13",
-      "C2_TL17",
-      "C2_21",
-      "C4_16",
-      "C3_31",
-      "C4_36",
-      "C1_25",
-      "C1_TL40",
-      "C4_13",
-      "C1_21",
-      "C4_28",
-      "C3_38",
-      "C4_29",
-      "C2_TL51",
-      "C4_TL33",
-      "C3_09"
+      "CK_156",
+      "CK_083",
+      "CK_170",
+      "CK_105",
+      "CK_020",
+      "CK_125",
+      "CK_071",
+      "CK_137",
+      "CK_015",
+      "CK_040",
+      "CK_178",
+      "CK_203",
+      "CK_153",
+      "CK_188",
+      "CK_078",
+      "CK_057",
+      "CK_042",
+      "CK_227",
+      "CK_114",
+      "CK_134",
+      "CK_139",
+      "CK_144",
+      "CK_167",
+      "CK_194",
+      "CK_190",
+      "CK_215",
+      "CK_013",
+      "CK_007",
+      "CK_037",
+      "CK_021",
+      "CK_085",
+      "CK_004",
+      "CK_051",
+      "CK_109",
+      "CK_031",
+      "CK_154",
+      "CK_113",
+      "CK_062",
+      "CK_168",
+      "CK_073"
     ]
   },
   {
-    "id": "de_10",
-    "number": 10,
-    "title": "Đề thi số 10",
-    "course_code": "BS0.101.3-1-1-26(N60)",
+    "id": "ck_de_4",
+    "number": 4,
+    "title": "Đề cuối kỳ tổng hợp số 4",
     "duration_minutes": 50,
     "question_ids": [
-      "C1_03",
-      "C2_TL46",
-      "C3_TL04",
-      "C4_07",
-      "C3_TL02",
-      "C3_05",
-      "C2_TL30",
-      "C4_44",
-      "C3_32",
-      "C4_47",
-      "C4_58",
-      "C1_TL37",
-      "C4_26",
-      "C3_42",
-      "C4_60",
-      "C1_TL06",
-      "C4_02",
-      "C2_TL22",
-      "C2_TL31",
-      "C1_02",
-      "C2_TL24",
-      "C4_10",
-      "C2_TL06",
-      "C1_36",
-      "C3_TL36",
-      "C3_TL33",
-      "C4_TL19",
-      "C1_TL31",
-      "C1_18",
-      "C2_TL45",
-      "C4_TL17",
-      "C1_TL32",
-      "C3_TL19",
-      "C4_30",
-      "C1_07",
-      "C1_TL14",
-      "C2_TL48",
-      "C3_TL03",
-      "C3_TL21",
-      "C2_23"
+      "CK_142",
+      "CK_211",
+      "CK_146",
+      "CK_030",
+      "CK_103",
+      "CK_047",
+      "CK_157",
+      "CK_197",
+      "CK_108",
+      "CK_120",
+      "CK_056",
+      "CK_112",
+      "CK_074",
+      "CK_093",
+      "CK_099",
+      "CK_124",
+      "CK_163",
+      "CK_161",
+      "CK_216",
+      "CK_068",
+      "CK_046",
+      "CK_089",
+      "CK_028",
+      "CK_038",
+      "CK_010",
+      "CK_151",
+      "CK_082",
+      "CK_005",
+      "CK_059",
+      "CK_224",
+      "CK_195",
+      "CK_122",
+      "CK_193",
+      "CK_003",
+      "CK_183",
+      "CK_084",
+      "CK_205",
+      "CK_064",
+      "CK_034",
+      "CK_024"
+    ]
+  },
+  {
+    "id": "ck_de_5",
+    "number": 5,
+    "title": "Đề cuối kỳ tổng hợp số 5",
+    "duration_minutes": 50,
+    "question_ids": [
+      "CK_228",
+      "CK_022",
+      "CK_110",
+      "CK_200",
+      "CK_174",
+      "CK_127",
+      "CK_035",
+      "CK_171",
+      "CK_210",
+      "CK_160",
+      "CK_148",
+      "CK_130",
+      "CK_166",
+      "CK_111",
+      "CK_217",
+      "CK_016",
+      "CK_220",
+      "CK_128",
+      "CK_208",
+      "CK_081",
+      "CK_086",
+      "CK_076",
+      "CK_044",
+      "CK_054",
+      "CK_019",
+      "CK_140",
+      "CK_009",
+      "CK_098",
+      "CK_032",
+      "CK_088",
+      "CK_121",
+      "CK_206",
+      "CK_184",
+      "CK_063",
+      "CK_066",
+      "CK_150",
+      "CK_011",
+      "CK_060",
+      "CK_017",
+      "CK_043"
     ]
   }
 ];

@@ -47,10 +47,10 @@
   let state = {
     mode: "lobby", // "lobby" | "taking" | "submitted" | "review"
     topTab: "exams", // "exams" | "retry" (trên thanh Taskbar)
-    blockFilter: "all", // "all" | "practice" | "ch1" | "ch2" | "ch3" | "ch4"
+    blockFilter: "all", // "all" | "practice" | "final" | "ch1" | "ch2" | "ch3" | "ch4"
     selectedExamId: "de_1",
     currentExamId: "de_1",
-    currentExamTitle: "Giải tích 1 - Đề tổng hợp số 1",
+    currentExamTitle: "Giải tích 1 - Đề trọng tâm số 1",
     isCurrentRandomNew: false,
     isCurrentRetry: false,
     currentRetryQuestionIds: [],
@@ -143,9 +143,23 @@
     (window.PRESET_EXAMS || []).forEach((ex) => {
       list.push({
         id: ex.id,
-        title: `Giải tích 1 - Đề tổng hợp số ${ex.number}`,
+        title: `Giải tích 1 - Đề trọng tâm số ${ex.number}`,
         shortTitle: ex.title,
         category: "full",
+        chapter: null,
+        questionCount: ex.question_ids.length,
+        durationMinutes: ex.duration_minutes || 50,
+        question_ids: ex.question_ids,
+        isCustom: false
+      });
+    });
+
+    (window.FINAL_EXAMS || []).forEach((ex) => {
+      list.push({
+        id: ex.id,
+        title: `Giải tích 1 - Đề cuối kỳ tổng hợp số ${ex.number}`,
+        shortTitle: ex.title,
+        category: "final",
         chapter: null,
         questionCount: ex.question_ids.length,
         durationMinutes: ex.duration_minutes || 50,
@@ -870,8 +884,9 @@
   // Tính toán thông số tổng quan cho Ô 2
   function computeGlobalAnalytics() {
     const presetFullIds = (window.PRESET_EXAMS || []).map((e) => e.id);
+    const presetFinalIds = (window.FINAL_EXAMS || []).map((e) => e.id);
     const presetChapIds = (window.CHAPTER_EXAMS || []).map((e) => e.id);
-    const allFixedIds = [...presetFullIds, ...presetChapIds];
+    const allFixedIds = [...presetFullIds, ...presetFinalIds, ...presetChapIds];
 
     let fixedDoneCount = 0;
     allFixedIds.forEach((id) => {
@@ -1030,10 +1045,19 @@
     const customNote =
       customList.length > 0
         ? ` | Đã làm thêm: ${customList.length} bài tự luyện ngẫu nhiên`
-        : " | Không tính bài tự luyện ngẫu nhiên";
+        : randomBtnId
+        ? " | Không tính bài tự luyện ngẫu nhiên"
+        : "";
 
     const allCardsInBlock = [...fixedList, ...customList];
     const cardsHtml = allCardsInBlock.map((item) => buildExamCardHtml(item)).join("");
+    const randomActionHtml = randomBtnId
+      ? `<div class="exam-block-actions">
+              <button type="button" class="btn-create-random" data-pick-random-id="${randomBtnId}">
+                ${randomBtnLabel}
+              </button>
+            </div>`
+      : "";
 
     return `
       <div class="exam-block-section">
@@ -1043,11 +1067,7 @@
               <div class="exam-block-title">${title}</div>
               <div class="exam-block-subtitle">${subtitle}</div>
             </div>
-            <div class="exam-block-actions">
-              <button type="button" class="btn-create-random" data-pick-random-id="${randomBtnId}">
-                ${randomBtnLabel}
-              </button>
-            </div>
+            ${randomActionHtml}
           </div>
 
           <div class="block-progress-wrap">
@@ -1447,20 +1467,30 @@
       return;
     }
 
-    // Chuẩn bị dữ liệu cho 5 khối: Khối Tự luyện & Đề tổng hợp + Khối Chương 1, 2, 3, 4
+    // Chuẩn bị dữ liệu cho 6 khối: Đề trọng tâm & Tự luyện + Đề cuối kỳ tổng hợp + Khối Chương 1, 2, 3, 4
     const allDescriptors = getAllExamDescriptors();
     const fixedFullList = allDescriptors.filter((d) => d.category === "full");
+    const fixedFinalList = allDescriptors.filter((d) => d.category === "final");
     const customFullList = allDescriptors.filter((d) => d.category === "custom" && !d.chapter);
 
     const allBlocksData = [
       {
         key: "practice",
-        title: "KHỐI TỰ LUYỆN & ĐỀ TỔNG HỢP 4 CHƯƠNG (40 CÂU - 50 PHÚT)",
-        subtitle: "10 đề tổng hợp đề cương + chế độ tự luyện ngẫu nhiên ưu tiên kho 180 câu biến thể mới",
+        title: "KHỐI ĐỀ TRỌNG TÂM & TỰ LUYỆN 4 CHƯƠNG (6 ĐỀ - 40 CÂU - 50 PHÚT)",
+        subtitle: "6 đề tổng hợp trọng tâm bao quát đề cương + chế độ tự luyện ngẫu nhiên ưu tiên kho 180 câu biến thể mới",
         fixedList: fixedFullList,
         customList: customFullList,
         randomBtnId: "random_full",
         randomBtnLabel: "Chọn đề ngẫu nhiên 40 câu (Biến thể mới)"
+      },
+      {
+        key: "final",
+        title: "KHỐI ĐỀ CUỐI KỲ TỔNG HỢP (5 ĐỀ - 40 CÂU - 50 PHÚT)",
+        subtitle: "5 đề tổng hợp chuẩn hóa từ 11 mã đề cuối kỳ thực tế (đã lọc trùng, đưa về 4 đáp án hợp lý và phân bổ đều 4 chương)",
+        fixedList: fixedFinalList,
+        customList: [],
+        randomBtnId: null,
+        randomBtnLabel: null
       },
       {
         key: "ch1",
@@ -1533,10 +1563,13 @@
       <!-- Hàng Tab chọn nhanh từng khối -->
       <div class="portal-category-tabs">
         <button type="button" class="portal-tab-btn ${state.blockFilter === "all" ? "active" : ""}" data-block-tab="all">
-          TẤT CẢ CÁC KHỐI (5 KHỐI)
+          TẤT CẢ CÁC KHỐI (6 KHỐI)
         </button>
         <button type="button" class="portal-tab-btn ${state.blockFilter === "practice" ? "active" : ""}" data-block-tab="practice">
-          KHỐI TỰ LUYỆN & ĐỀ TỔNG HỢP
+          KHỐI ĐỀ TRỌNG TÂM & TỰ LUYỆN
+        </button>
+        <button type="button" class="portal-tab-btn ${state.blockFilter === "final" ? "active" : ""}" data-block-tab="final">
+          KHỐI ĐỀ CUỐI KỲ (5 ĐỀ)
         </button>
         <button type="button" class="portal-tab-btn ${state.blockFilter === "ch1" ? "active" : ""}" data-block-tab="ch1">
           KHỐI CHƯƠNG 1
